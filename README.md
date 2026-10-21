@@ -1,87 +1,111 @@
 # Koray Öner
 
-**Yazılım geliştirici. Türkiye mevzuatına göre çalışan, açık kaynak ve testli hesaplama araçları yazıyorum.**
+Türkiye'de maaş, vergi, SGK ve emeklilik hesaplarını yapan ücretsiz araçlar yazıyorum. Araçlar ve onları anlatan yazılar [korayoner.dev](https://korayoner.dev) üzerinde; hesap motoru ayrı bir paket olarak açık kaynak.
 
-[korayoner.dev](https://korayoner.dev) · [Koray Öner kimdir?](https://korayoner.dev/hakkimda/) · [Çalışma dizini](https://korayoner.dev/koray-oner/) · [Yayınlar (DOI)](https://korayoner.dev/yayinlar/) · [ORCID 0009-0005-8730-3577](https://orcid.org/0009-0005-8730-3577)
+[korayoner.dev](https://korayoner.dev) · [Hakkımda](https://korayoner.dev/hakkimda/) · [In English](https://korayoner.dev/en/) · [Yayınlar (DOI)](https://korayoner.dev/yayinlar/) · [ORCID 0009-0005-8730-3577](https://orcid.org/0009-0005-8730-3577)
 
----
+## Neden her rakamın bir testi var
 
-## Ne yapıyorum
+Bir hesaplama aracındaki hata ses çıkarmaz. SGK tavanını ya da bir vergi dilimini yanlış girerseniz sayfa yine açılır, tablo yine düzgün görünür; yalnızca sonuç yanlıştır ve bunu kimse fark etmez.
 
-[korayoner.dev](https://korayoner.dev) üzerinde maaş, vergi, SGK, emeklilik ve kredi için ücretsiz hesaplama araçları ve bu araçların arkasındaki mevzuatı anlatan yazılar yayımlıyorum. Güncel sayılar ve tam liste [çalışma dizininde](https://korayoner.dev/koray-oner/).
+Bu yüzden sitede her yasal parametrenin tek bir kaynağı var. Araçlardaki ve yazılardaki rakamlar o kaynaktan, motor üzerinden yeniden hesaplanıp testle sabitleniyor. Kanun değişip parametre güncellendiğinde eski rakamı taşıyan test kırılıyor, sayfa sessizce eskimiyor.
 
-Bu araçların ortak derdi şu: bir hesaplama aracında hata **sessizdir**. Yanlış bir parametre girilirse sayfa açılmaya devam eder, tablo hizalı görünür, kimse uyarı almaz; yalnızca sonuç yanlıştır. Bu yüzden her yasal parametrenin tek bir kaynağı var, motorlar ve yazılardaki her rakam otomatik testlerle sabitli. Kanun değiştiğinde testler kırılıyor; sayfa sessizce eskimiyor.
+Bunu öğrenmenin bedeli de oldu: Eylül 2026'da testi olmayan 17 yazıya test yazdım, beşinde toplam altı yanlış ya da tutarsız rakam çıktı. O günden beri testi olmayan yazı yayına girmiyor.
 
-- **Bağımlılık yok, derleme adımı yok.** Aynı kod hem tarayıcıda hem Node.js'te çalışıyor.
-- **Hesap yöntemi açık.** Her aracın yöntemi ve testleri herkese açık.
-- **Veri cihazdan çıkmıyor.** Hesaplar tarayıcıda yapılıyor; girdiler sunucuya gitmiyor.
+## Bir örnek: maaş neden Temmuz'da artıyor?
 
-### Öne çıkan araçlar
-
-| Araç | Ne yapıyor |
-|---|---|
-| [Brüt Net Maaş Hesaplama](https://korayoner.dev/maas-hesaplama/) | 12 aylık bordro, kümülatif vergi dilimi etkisiyle |
-| [Ne Zaman Emekli Olurum?](https://korayoner.dev/ne-zaman-emekli-olurum/) | EYT, 1999–2008 ve 2008 sonrası; borçlanmanın etkisi |
-| [Rapor Parası Hesaplama](https://korayoner.dev/rapor-parasi-hesaplama/) | Hastalık, iş kazası ve doğum raporunda SGK ödeneği ve raporlu ayın neti |
-| [Engelli Araç ÖTV İstisnası](https://korayoner.dev/engelli-arac-otv-istisnasi-hesaplama/) | Uygunluk, fiyat sınırı, yerli katkı, on yıl kuralı ve MTV |
-| [Kıdem ve İhbar Tazminatı](https://korayoner.dev/kidem-tazminati-hesaplama/) | Tavan sınırı ve damga vergisi dahil |
-| [İşten Ayrılma Paketi](https://korayoner.dev/isten-ayrilma-hesaplama/) | Kıdem, ihbar, izin ve işsizlik ödeneği birlikte |
-| [Bordro Denetimi](https://korayoner.dev/bordro-denetim/) | Bordronuzdaki rakamları yeniden hesaplayıp farkı gösterir |
-| [Araç ÖTV](https://korayoner.dev/otv-hesaplama/) ve [MTV](https://korayoner.dev/mtv-hesaplama/) | Hibrit, şarj edilebilir hibrit ve elektrikli satırları dahil |
-| [Kira Geliri Vergisi](https://korayoner.dev/kira-geliri-vergisi-hesaplama/) | İstisna, beyan sınırı, götürü ve gerçek gider |
-| [Kredi Maliyeti](https://korayoner.dev/kredi-hesaplama/) | Yıllık maliyet oranı ve gerçek toplam ödeme |
-
-Tamamı: [korayoner.dev](https://korayoner.dev/#projects)
-
-### Yazılar
-
-Mevzuat değiştiğinde ne olduğunu, aracın verdiği sayının **neden** o sayı olduğunu anlatıyorum. Yazılardaki her rakam testle yeniden hesaplanıyor.
-
-- [Doğum Parası Ne Kadar? 24 Haftalık İznin Hesabı](https://korayoner.dev/makaleler/dogum-parasi-ne-kadar/)
-- [Ocak 2027'yi Meclis mi Belirleyecek?](https://korayoner.dev/makaleler/ocak-2027-meclis-mi-belirleyecek/)
-- [Torba Yasa: Ne Var, Ne Yok](https://korayoner.dev/makaleler/torba-yasa-ne-var-ne-yok/)
-- [Kademeli Emeklilik Son Durum](https://korayoner.dev/makaleler/kademeli-emeklilik-son-durum/)
-- [Maaşım Neden Düştü?](https://korayoner.dev/makaleler/maasim-neden-dustu/)
-- [Hepsi →](https://korayoner.dev/makaleler/)
-
-### Yayımlanmış çalışmalar
-
-Vergi kaması, dilim kayması, emeklilik finansmanı ve banka kârlılığı üzerine DOI'li, açık erişimli çalışmalar: [korayoner.dev/yayinlar](https://korayoner.dev/yayinlar/).
-
----
-
-## Açık kaynak
-
-**[hesap-cekirdegi](https://github.com/onerkoray/hesap-cekirdegi)**: sitedeki araçların altında çalışan hesap motoru, ayrı bir paket olarak.
-
-```bash
-npm install hesap-cekirdegi
-```
+Brüt 60.000 TL, 2026, hiç zam yok. Net her ay aynı olmaz:
 
 ```js
 const Bordro = require("hesap-cekirdegi/bordro/motor.js");
 
-const yil = Bordro.hesaplaYil(60000, 2026);   // 60.000 TL brüt
-yil.aylar[0].net;    // Ocak neti
-yil.aylar[11].net;   // Aralık neti: kümülatif vergi yüzünden daha düşük
+Bordro.hesaplaYil(60000, 2026).aylar.map((a) => Math.round(a.net));
+// [47357, 47357, 47357, 46657, 44807, 44807, 45133, 45650, 42640, 42640, 42640, 42640]
 ```
 
-Bağımlılıksız, MIT lisanslı, testlerle sabitli. Bordro, tazminat, emeklilik, kira geliri, kredi ve vergi hesapları.
+| Ay | Ne oluyor | Net |
+|---|---|---:|
+| Ocak – Mart | Birikmiş matrah %15 diliminde | 47.357 TL |
+| Nisan | Matrah 190.000 TL'yi geçiyor, ayın bir kısmı %20'den | 46.657 TL |
+| Mayıs – Haziran | Tamamı %20 diliminde | 44.807 TL |
+| Temmuz | Asgari ücret istisnası büyüyor (4.211 → 4.538 TL) | 45.133 TL |
+| Ağustos | Matrah 400.000 TL'yi geçip %27'ye giriyor, ama istisna 5.615 TL'ye çıktığı için net yine artıyor | 45.650 TL |
+| Eylül – Aralık | Tamamı %27 diliminde | 42.640 TL |
 
----
+Yıllık toplam net 539.685 TL. Bordrosunda Eylül'de 3.000 TL düşüş gören biri için cevap bu tabloda; [Maaşım neden düştü?](https://korayoner.dev/makaleler/maasim-neden-dustu/) yazısı aynı hesabı daha uzun anlatıyor.
 
-## About me
+## Nasıl kurulu
 
-I'm **Koray Öner**, a software developer building **open-source calculation tools for Turkish tax and labour legislation**: payroll, severance, retirement, sick and maternity pay, income tax, vehicle tax, rental income and credit cost.
+- **Tek kaynak.** Asgari ücret, SGK taban ve tavanı, vergi dilimleri, istisnalar: hepsi tek bir parametre dosyasında, resmî kaynağıyla. Aynı değerin ikinci bir kopyası CI'da kırmızı.
+- **Motor ve test.** Bordro, kıdem, emeklilik, rapor parası, kira geliri ve kredi hesapları bağımlılıksız JavaScript; aynı kod tarayıcıda ve Node.js'te çalışıyor.
+- **Her değişiklikte iki yüzü aşkın kontrol.** Mülga maddeye atıf, süresi geçmiş tarihli iddia, birbirine fazla benzeyen sayfa, bozuk yapısal veri: hepsi yayından önce yakalanıyor.
+- **Statik site.** Çatı (framework) yok, derleme adımı yok. Python ve Node üreteçleri sayfaları içerik manifestinden yazıyor.
+- **Veri cihazdan çıkmıyor.** Hesaplar tarayıcıda yapılıyor. Paylaşılabilir hesap bağlantısı girdiyi adresin `#` kısmında tutuyor; o kısım sunucuya da ölçüme de gitmiyor.
+- **Düzeltmeler açık.** Bulunan hatalar tarihiyle [yayın ilkeleri](https://korayoner.dev/yayin-ilkeleri/) sayfasındaki düzeltme günlüğüne yazılıyor.
 
-The problem these tools solve is that errors in a calculator are **silent**: get one legal parameter wrong and the page still renders, the table still lines up, and only the answer is wrong. So every legal parameter has a single source and the engines are pinned by automated tests that break when the law changes.
+## Depolar
 
-The engine is published as [`hesap-cekirdegi`](https://www.npmjs.com/package/hesap-cekirdegi): dependency-free, no build step, the same code in the browser and in Node.js, MIT licensed. Research notes with DOIs: [korayoner.dev/yayinlar](https://korayoner.dev/yayinlar/).
+| Depo | Ne |
+|---|---|
+| [hesap-cekirdegi](https://github.com/onerkoray/hesap-cekirdegi) | Sitedeki araçların altında çalışan hesap motoru. [npm](https://www.npmjs.com/package/hesap-cekirdegi)'de, MIT lisanslı. |
+| [onerkoray.github.io](https://github.com/onerkoray/onerkoray.github.io) | korayoner.dev'in kaynağı: sayfalar, üreteçler, testler ve CI. |
 
----
+```bash
+npm install hesap-cekirdegi
+npm test --prefix node_modules/hesap-cekirdegi
+```
 
-## Bağlantılar
+## Araçlardan birkaçı
 
-[Web sitesi](https://korayoner.dev) · [Hakkımda](https://korayoner.dev/hakkimda/) · [ORCID iD 0009-0005-8730-3577](https://orcid.org/0009-0005-8730-3577) · [LinkedIn](https://www.linkedin.com/in/korayoner/) · [X](https://x.com/korayonerdev) · [YouTube](https://www.youtube.com/@onerkoray) · [Substack](https://korayoner.substack.com/) · [Medium](https://onerkoray.medium.com/) · [Instagram](https://www.instagram.com/korayonerv/)
+| Araç | Sorduğu soru |
+|---|---|
+| [Brüt Net Maaş](https://korayoner.dev/maas-hesaplama/) | 12 ayın neti, dilim geçişleri ve istisnayla |
+| [Bordro Denetimi](https://korayoner.dev/bordro-denetim/) | Bordromdaki rakamlar doğru mu? |
+| [Ne Zaman Emekli Olurum?](https://korayoner.dev/ne-zaman-emekli-olurum/) | EYT, 1999–2008 ve 2008 sonrası; borçlanmanın etkisi |
+| [Kıdem ve İhbar Tazminatı](https://korayoner.dev/kidem-tazminati-hesaplama/) | Tavan ve damga vergisiyle |
+| [Rapor Parası](https://korayoner.dev/rapor-parasi-hesaplama/) | Hastalık, iş kazası ve doğum raporunda SGK ödeneği |
+| [Dilim Kayması](https://korayoner.dev/dilim-kaymasi-hesaplama/) | Vergi dilimleri enflasyonun gerisinde kalınca ne kadar fazla vergi ödüyorum? |
+| [Kira Geliri Vergisi](https://korayoner.dev/kira-geliri-vergisi-hesaplama/) | İstisna, beyan sınırı, götürü ve gerçek gider |
+| [Engelli Araç ÖTV İstisnası](https://korayoner.dev/engelli-arac-otv-istisnasi-hesaplama/) | Uygunluk, fiyat sınırı, yerli katkı, on yıl kuralı |
 
-İletişim: [iletisim@korayoner.dev](mailto:iletisim@korayoner.dev)
+Hepsi: [korayoner.dev/araclar](https://korayoner.dev/araclar/) (60'tan fazla).
+
+## Son yazılar
+
+- [SGK'ya devlet katkısı kalktı: ne değişti?](https://korayoner.dev/makaleler/sgk-devlet-katkisi-kalkti/)
+- [Ocak 2027 zammı en düşük emekli aylığına yansır mı?](https://korayoner.dev/makaleler/en-dusuk-emekli-ayligi-ocak-2027/)
+- [Torba yasa 2026–2027: ne var, ne yok](https://korayoner.dev/makaleler/torba-yasa-ne-var-ne-yok/)
+- [Doğum parası ne kadar? 24 haftalık iznin hesabı](https://korayoner.dev/makaleler/dogum-parasi-ne-kadar/)
+- [Yılın en düşük maaşı hangi ay?](https://korayoner.dev/makaleler/yilin-en-dusuk-maasi-hangi-ay/)
+
+Hepsi: [korayoner.dev/makaleler](https://korayoner.dev/makaleler/)
+
+## Yayımlanmış çalışmalar
+
+Zenodo'da, açık erişimli, DOI'li:
+
+- [Endekslemenin Aritmetiği: Türkiye'de Ücret Vergisi Tarifesinde Dilim Kayması](https://doi.org/10.5281/zenodo.22818390)
+- [Ücret Üzerindeki Zorunlu Yükün Biçimi: Türkiye'de Vergi Kamasının Prim Tavanında Kırılması](https://doi.org/10.5281/zenodo.22819021)
+- [Türkiye'de Emekliliğin Finansal Matematiği](https://doi.org/10.5281/zenodo.22819909)
+- [Akış ve Stok: BES Devlet Katkısının Efektif Getirisi ve 2026 İndiriminin Ufuk Etkisi](https://doi.org/10.5281/zenodo.22852165)
+- [Faiz Oranı Değişimlerinin Banka Kârlılığı ve Kredi Büyümesine Etkisi](https://doi.org/10.5281/zenodo.22852342)
+- [OECD Verileriyle Türkiye Ekonomisinin Finansal Haritası](https://doi.org/10.5281/zenodo.22819842)
+- [Yüksek Enflasyon Ortamında Sermaye Yapısı Kararları ve Finansal Kaldıracın Ölçümü](https://doi.org/10.5281/zenodo.22972368)
+- [Gelişmekte Olan Hisse Senedi Piyasalarında Yatırımcı Duyarlılığı ve Arbitraj Sınırları](https://doi.org/10.5281/zenodo.22972569)
+
+## Şu sıralar (Ekim 2026)
+
+- TÜİK enflasyonu açıkladığı saatte emekli ve memur zammı araçlarını kendiliğinden güncelleyen bir hat. Bugün araçlar açıklamadan birkaç saat sonra güncelleniyor; hedef yarım saat.
+- 2027'ye geçiş: asgari ücret ve vergi tarifesi açıklandığı gün bütün araçların aynı saatte 2027'ye geçmesi için prova.
+
+## In English
+
+I build free calculators for Turkish payroll, income tax, social security and pensions, and write the articles that explain the rules behind them. The site is in Turkish; there is a short [English overview](https://korayoner.dev/en/).
+
+Every legal parameter lives in a single source file, and every number in the tools and articles is recomputed by the engine and pinned by a test, so a rate that changes in law breaks a test instead of silently going stale. The engine is published as [`hesap-cekirdegi`](https://www.npmjs.com/package/hesap-cekirdegi): dependency-free, no build step, MIT.
+
+## İletişim
+
+Hata bildirimi, öneri ya da iş birliği için: iletisim@korayoner.dev
+
+[LinkedIn](https://www.linkedin.com/in/korayoner/) · [X](https://x.com/korayonerdev) · [YouTube](https://www.youtube.com/@onerkoray) · [Substack](https://korayoner.substack.com/) · [Medium](https://medium.com/@onerkoray) · [ORCID](https://orcid.org/0009-0005-8730-3577)
