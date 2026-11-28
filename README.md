@@ -1,8 +1,8 @@
 # Koray Öner
 
-Türkiye'de maaş, vergi, SGK ve emeklilik hesaplarını yapan ücretsiz araçlar yazıyorum. Araçlar ve onları anlatan yazılar [korayoner.dev](https://korayoner.dev) üzerinde; hesap motoru ayrı bir paket olarak açık kaynak.
+Türkiye'de maaş, vergi, SGK ve emeklilik hesaplarını yapan, her rakamı testle sabitlenmiş araçlar ve onları anlatan yazılar yayımlıyorum ([korayoner.dev](https://korayoner.dev)). Uluslararası kurumların Türkiye verilerini kaynağı, lisansı ve revizyon geçmişiyle derleyen ikinci bir site de yürütüyorum ([veri.korayoner.dev](https://veri.korayoner.dev)). Hesap motoru ayrı bir paket olarak açık kaynak.
 
-[korayoner.dev](https://korayoner.dev) · [Hakkımda](https://korayoner.dev/hakkimda/) · [In English](https://korayoner.dev/en/) · [Yayınlar (DOI)](https://korayoner.dev/yayinlar/) · [ORCID 0009-0005-8730-3577](https://orcid.org/0009-0005-8730-3577)
+[korayoner.dev](https://korayoner.dev) · [veri.korayoner.dev](https://veri.korayoner.dev) · [Hakkımda](https://korayoner.dev/hakkimda/) · [In English](https://korayoner.dev/en/) · [Yayınlar (DOI)](https://korayoner.dev/yayinlar/) · [ORCID 0009-0005-8730-3577](https://orcid.org/0009-0005-8730-3577)
 
 ## Neden her rakamın bir testi var
 
@@ -40,8 +40,18 @@ Yıllık toplam net 539.685 TL. Bordrosunda Eylül'de 3.000 TL düşüş gören 
 - **Motor ve test.** Bordro, kıdem, emeklilik, rapor parası, kira geliri ve kredi hesapları bağımlılıksız JavaScript; aynı kod tarayıcıda ve Node.js'te çalışıyor.
 - **Her değişiklikte iki yüzü aşkın kontrol.** Mülga maddeye atıf, süresi geçmiş tarihli iddia, birbirine fazla benzeyen sayfa, bozuk yapısal veri: hepsi yayından önce yakalanıyor.
 - **Statik site.** Çatı (framework) yok, derleme adımı yok. Python ve Node üreteçleri sayfaları içerik manifestinden yazıyor.
-- **Veri cihazdan çıkmıyor.** Hesaplar tarayıcıda yapılıyor. Paylaşılabilir hesap bağlantısı girdiyi adresin `#` kısmında tutuyor; o kısım sunucuya da ölçüme de gitmiyor.
+- **İz bırakmayan bağlantı.** Hesaplar tarayıcıda yapılıyor. Paylaşılabilir hesap bağlantısı girdiyi adresin `#` kısmında tutuyor; sorgu dizesi kurulmuyor. Ayrıntı [gizlilik](https://korayoner.dev/gizlilik/) sayfasında.
 - **Düzeltmeler açık.** Bulunan hatalar tarihiyle [yayın ilkeleri](https://korayoner.dev/yayin-ilkeleri/) sayfasındaki düzeltme günlüğüne yazılıyor.
+
+## veri.korayoner.dev
+
+[veri.korayoner.dev](https://veri.korayoner.dev): BIS, Dünya Bankası, OECD, Eurostat ve ILO'nun Türkiye serileri (67 seri), her biri kaynağı, birimi, çekildiği gün ve lisansıyla.
+
+- **Lisans kapısı.** Bir kurumun verisi, resmî kullanım şartı okunup kanıt adresi kayda yazılmadan yayımlanmıyor. Seri izni kurumunkini yalnız daraltabilir.
+- **Revizyon geçmişi.** Veri hattı her gece çalışıyor ve her commit o günün vintage'ı: bir gözlemin ilk açıklanan değeri ve her düzeltmesi `git log` ile okunuyor.
+- **Açık API.** `/api/v1` altında statik JSON (izinliyse CSV); v1'de alan silinmez, yalnız eklenir.
+- **Okuma araçları.** Panorama, veri gezgini ve emsal ülkelerle karşılaştırma; görünüm durumu adresin `#` kısmında.
+- **Yığın.** Python veri hattı (uv, pytest, ruff), Astro + Observable Plot, üç tarayıcı motorunda uçtan uca test.
 
 ## Depolar
 
@@ -49,6 +59,7 @@ Yıllık toplam net 539.685 TL. Bordrosunda Eylül'de 3.000 TL düşüş gören 
 |---|---|
 | [hesap-cekirdegi](https://github.com/onerkoray/hesap-cekirdegi) | Sitedeki araçların altında çalışan hesap motoru. [npm](https://www.npmjs.com/package/hesap-cekirdegi)'de, MIT lisanslı. |
 | [onerkoray.github.io](https://github.com/onerkoray/onerkoray.github.io) | korayoner.dev'in kaynağı: sayfalar, üreteçler, testler ve CI. |
+| [veri-korayoner](https://github.com/onerkoray/veri-korayoner) | veri.korayoner.dev'in kaynağı: veri hattı, lisans kaydı, statik API ve site. |
 
 ```bash
 npm install hesap-cekirdegi
@@ -72,6 +83,7 @@ Hepsi: [korayoner.dev/araclar](https://korayoner.dev/araclar/) (60'tan fazla).
 
 ## Son yazılar
 
+- [SGK kapsamı 1,5 milyon azaldı mı? Ağustos 2026](https://korayoner.dev/makaleler/sgk-kapsami-agustos-2026/)
 - [SGK'ya devlet katkısı kalktı: ne değişti?](https://korayoner.dev/makaleler/sgk-devlet-katkisi-kalkti/)
 - [Ocak 2027 zammı en düşük emekli aylığına yansır mı?](https://korayoner.dev/makaleler/en-dusuk-emekli-ayligi-ocak-2027/)
 - [Torba yasa 2026–2027: ne var, ne yok](https://korayoner.dev/makaleler/torba-yasa-ne-var-ne-yok/)
@@ -93,14 +105,14 @@ Zenodo'da, açık erişimli, DOI'li:
 - [Yüksek Enflasyon Ortamında Sermaye Yapısı Kararları ve Finansal Kaldıracın Ölçümü](https://doi.org/10.5281/zenodo.22972368)
 - [Gelişmekte Olan Hisse Senedi Piyasalarında Yatırımcı Duyarlılığı ve Arbitraj Sınırları](https://doi.org/10.5281/zenodo.22972569)
 
-## Şu sıralar (Ekim 2026)
+## Şu sıralar (Kasım 2026)
 
-- TÜİK enflasyonu açıkladığı saatte emekli ve memur zammı araçlarını kendiliğinden güncelleyen bir hat. Bugün araçlar açıklamadan birkaç saat sonra güncelleniyor; hedef yarım saat.
 - 2027'ye geçiş: asgari ücret ve vergi tarifesi açıklandığı gün bütün araçların aynı saatte 2027'ye geçmesi için prova.
+- veri.korayoner.dev'e yeni kurumlar: her biri lisans kapısından geçtikçe.
 
 ## In English
 
-I build free calculators for Turkish payroll, income tax, social security and pensions, and write the articles that explain the rules behind them. The site is in Turkish; there is a short [English overview](https://korayoner.dev/en/).
+I build tested calculators for Turkish payroll, income tax, social security and pensions, and write the articles that explain the rules behind them. The site is in Turkish; there is a short [English overview](https://korayoner.dev/en/). A second site, [veri.korayoner.dev](https://veri.korayoner.dev), compiles Turkey series from BIS, the World Bank, OECD, Eurostat and ILO with source, licence and revision history, behind a licence gate.
 
 Every legal parameter lives in a single source file, and every number in the tools and articles is recomputed by the engine and pinned by a test, so a rate that changes in law breaks a test instead of silently going stale. The engine is published as [`hesap-cekirdegi`](https://www.npmjs.com/package/hesap-cekirdegi): dependency-free, no build step, MIT.
 
@@ -108,4 +120,4 @@ Every legal parameter lives in a single source file, and every number in the too
 
 Hata bildirimi, öneri ya da iş birliği için: iletisim@korayoner.dev
 
-[LinkedIn](https://www.linkedin.com/in/korayoner/) · [X](https://x.com/korayonerdev) · [YouTube](https://www.youtube.com/@onerkoray) · [Substack](https://korayoner.substack.com/) · [Medium](https://medium.com/@onerkoray) · [ORCID](https://orcid.org/0009-0005-8730-3577)
+[ORCID](https://orcid.org/0009-0005-8730-3577) · [SSRN](https://ssrn.com/author=13261728) · [RePEc](https://ideas.repec.org/f/pko1242.html) · [Web of Science](https://www.webofscience.com/wos/author/record/RJD-0222-2026) · [OSF](https://osf.io/7y3tn/) · [Figshare](https://figshare.com/authors/Koray_ner/26062677) · [LinkedIn](https://www.linkedin.com/in/korayoner/)
