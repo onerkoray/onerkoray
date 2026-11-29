@@ -1,6 +1,6 @@
 # Koray Öner
 
-Türkiye'de maaş, vergi, SGK ve emeklilik hesaplarını yapan, her rakamı testle sabitlenmiş araçlar ve onları anlatan yazılar yayımlıyorum ([korayoner.dev](https://korayoner.dev)). Uluslararası kurumların Türkiye verilerini kaynağı, lisansı ve revizyon geçmişiyle derleyen ikinci bir site de yürütüyorum ([veri.korayoner.dev](https://veri.korayoner.dev)). Hesap motoru ayrı bir paket olarak açık kaynak.
+Türkiye'de maaş, vergi, SGK ve emeklilik hesaplarını yapan, her rakamı testle sabitlenmiş araçlar ve onları anlatan yazılar yayımlıyorum ([korayoner.dev](https://korayoner.dev)). Uluslararası kurumların Türkiye verilerini kaynağı, lisansı ve revizyon geçmişiyle derleyen ikinci bir site de yürütüyorum ([veri.korayoner.dev](https://veri.korayoner.dev)). Hesap motoru ayrı bir paket olarak açık kaynak. Üçüncü proje veritabanı tarafında: üretim verisini KVKK'ya uygun test verisine çeviren açık kaynak [CloakDB](https://github.com/onerkoray/cloakdb).
 
 [korayoner.dev](https://korayoner.dev) · [veri.korayoner.dev](https://veri.korayoner.dev) · [Hakkımda](https://korayoner.dev/hakkimda/) · [In English](https://korayoner.dev/en/) · [Yayınlar (DOI)](https://korayoner.dev/yayinlar/) · [ORCID 0009-0005-8730-3577](https://orcid.org/0009-0005-8730-3577)
 
@@ -53,6 +53,16 @@ Yıllık toplam net 539.685 TL. Bordrosunda Eylül'de 3.000 TL düşüş gören 
 - **Okuma araçları.** Panorama, veri gezgini ve emsal ülkelerle karşılaştırma; görünüm durumu adresin `#` kısmında.
 - **Yığın.** Python veri hattı (uv, pytest, ruff), Astro + Observable Plot, üç tarayıcı motorunda uçtan uca test.
 
+## CloakDB
+
+[CloakDB](https://github.com/onerkoray/cloakdb), üretim veritabanının staging ve geliştirme ortamları için maskelenmiş bir kopyasını çıkarıyor: PostgreSQL, MySQL, MariaDB ve SQL Server. Neosync'in modelini (bağlantılar → işler → çalıştırmalar) ticari ve operasyonel veriye uyarlıyor.
+
+- **İlişkiler bozulmuyor.** Kodlar biçim koruyan şifrelemeyle (FF1) birebir karıştırılıyor; aynı değer her tabloda aynı sahte değere dönüşüyor, yabancı anahtarlar tutuyor.
+- **Anlam korunuyor.** Fiyatlar ürün anahtarıyla aynı oranda kayıyor, tarihler sipariş anahtarıyla birlikte kayıyor: marjlar ve teslim süreleri birebir kalıyor.
+- **Eşleştirme tablosu yok.** Her çalıştırma geçici bir anahtarla yapılıyor ve imzalı bir sonuç belgesi bırakıyor; yeniden tanımlama riski ölçülüyor.
+- **Kurumsal akış.** Roller, dört göz onayı, şema değişikliği tespiti, zamanlama, sentetik veri, maskeli önizleme, WebAssembly eklentileri. İnternetsiz çalışan tek bir 15 MB dosya; Rust.
+- **Tarayıcıda deneme.** Kural motoru WebAssembly'ye derlenmiş hâlde: [cloakdb.korayoner.dev](https://cloakdb.korayoner.dev).
+
 ## Depolar
 
 | Depo | Ne |
@@ -60,6 +70,7 @@ Yıllık toplam net 539.685 TL. Bordrosunda Eylül'de 3.000 TL düşüş gören 
 | [hesap-cekirdegi](https://github.com/onerkoray/hesap-cekirdegi) | Sitedeki araçların altında çalışan hesap motoru. [npm](https://www.npmjs.com/package/hesap-cekirdegi)'de, MIT lisanslı. |
 | [onerkoray.github.io](https://github.com/onerkoray/onerkoray.github.io) | korayoner.dev'in kaynağı: sayfalar, üreteçler, testler ve CI. |
 | [veri-korayoner](https://github.com/onerkoray/veri-korayoner) | veri.korayoner.dev'in kaynağı: veri hattı, lisans kaydı, statik API ve site. |
+| [cloakdb](https://github.com/onerkoray/cloakdb) | Test verisi platformu: maskeleme, alt küme, imzalı kayıt. Rust, Apache-2.0. |
 
 ```bash
 npm install hesap-cekirdegi
@@ -109,12 +120,15 @@ Zenodo'da, açık erişimli, DOI'li:
 
 - 2027'ye geçiş: asgari ücret ve vergi tarifesi açıklandığı gün bütün araçların aynı saatte 2027'ye geçmesi için prova.
 - veri.korayoner.dev'e yeni kurumlar: her biri lisans kapısından geçtikçe.
+- CloakDB: istemci sertifikalı TLS ve sentetik veride UNIQUE/CHECK kısıtları.
 
 ## In English
 
 I build tested calculators for Turkish payroll, income tax, social security and pensions, and write the articles that explain the rules behind them. The site is in Turkish; there is a short [English overview](https://korayoner.dev/en/). A second site, [veri.korayoner.dev](https://veri.korayoner.dev), compiles Turkey series from BIS, the World Bank, OECD, Eurostat and ILO with source, licence and revision history, behind a licence gate.
 
 Every legal parameter lives in a single source file, and every number in the tools and articles is recomputed by the engine and pinned by a test, so a rate that changes in law breaks a test instead of silently going stale. The engine is published as [`hesap-cekirdegi`](https://www.npmjs.com/package/hesap-cekirdegi): dependency-free, no build step, MIT.
+
+[CloakDB](https://github.com/onerkoray/cloakdb) is an open-source test data platform: masked, subsetted, foreign-key-consistent copies of PostgreSQL, MySQL, MariaDB and SQL Server databases, with signed run records and four-eyes approval. Written in Rust, runs offline; the policy engine also runs in the browser at [cloakdb.korayoner.dev](https://cloakdb.korayoner.dev).
 
 ## İletişim
 
