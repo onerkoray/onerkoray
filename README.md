@@ -1,5 +1,8 @@
 # Koray Öner
 
+<!-- project-logo -->
+<img src="brand/logo.svg" alt="Koray Öner logo" width="72">
+
 Türkiye'de maaş, vergi, SGK ve emeklilik hesaplarını yapan, her rakamı testle sabitlenmiş araçlar ve onları anlatan yazılar yayımlıyorum ([korayoner.dev](https://korayoner.dev)). Uluslararası kurumların Türkiye verilerini kaynağı, lisansı ve revizyon geçmişiyle derleyen ikinci bir site de yürütüyorum ([veri.korayoner.dev](https://veri.korayoner.dev)). Hesap motoru ayrı bir paket olarak açık kaynak. Üçüncü proje veritabanı tarafında: üretim verisini KVKK'ya uygun test verisine çeviren açık kaynak [CloakDB](https://github.com/onerkoray/cloakdb).
 
 [korayoner.dev](https://korayoner.dev) · [veri.korayoner.dev](https://veri.korayoner.dev) · [Hakkımda](https://korayoner.dev/hakkimda/) · [In English](https://korayoner.dev/en/) · [Yayınlar (DOI)](https://korayoner.dev/yayinlar/) · [ORCID 0009-0005-8730-3577](https://orcid.org/0009-0005-8730-3577)
