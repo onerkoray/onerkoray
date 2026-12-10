@@ -41,6 +41,7 @@ marks three regions, which `kit.mjs` fills:
   "csp": "default-src 'self'; …",        // optional; the page's Content-Security-Policy
   "lang": "en",                          // optional
   "brand_href": "./",                    // optional
+  "logo": "../brand/logo.svg",           // optional: also write the logo for the README
   "i18n": { "tagline": "key", "built_by": "key", "source": "key", "projects": "key" }  // optional: data-i18n keys for bilingual pages
 }
 ```
