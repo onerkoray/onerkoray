@@ -37,7 +37,7 @@ I build open-source tools in Rust and TypeScript for database reliability, test 
 | config-replay | [![config-replay on crates.io](https://img.shields.io/crates/v/config-replay)](https://crates.io/crates/config-replay) | `cargo install --locked config-replay --version 0.2.0` |
 | locale-cases | [![locale-cases on npm](https://img.shields.io/npm/v/locale-cases)](https://www.npmjs.com/package/locale-cases) | `npm install --save-dev locale-cases@0.2.0` |
 | stunt-cli | [![stunt-cli on crates.io](https://img.shields.io/crates/v/stunt-cli)](https://crates.io/crates/stunt-cli) | `cargo install --locked stunt-cli --version 0.6.0` |
-| trueup-cli | [![trueup-cli on crates.io](https://img.shields.io/crates/v/trueup-cli)](https://crates.io/crates/trueup-cli) | `cargo install --locked trueup-cli --version 0.8.0` |
+| trueup-cli | [![trueup-cli on crates.io](https://img.shields.io/crates/v/trueup-cli)](https://crates.io/crates/trueup-cli) | `cargo install --locked trueup-cli --version 0.8.1` |
 | wordtrail | [![wordtrail on crates.io](https://img.shields.io/crates/v/wordtrail)](https://crates.io/crates/wordtrail) | `cargo install --locked wordtrail --version 0.1.0` |
 <!-- packages:end -->
 
