@@ -34,7 +34,7 @@ I build open-source tools in Rust and TypeScript for database reliability, test 
 | asof-contract | [![asof-contract on crates.io](https://img.shields.io/crates/v/asof-contract)](https://crates.io/crates/asof-contract) | `cargo install --locked asof-contract --version 0.4.0` |
 | blastmap | [![blastmap on crates.io](https://img.shields.io/crates/v/blastmap)](https://crates.io/crates/blastmap) | `cargo install --locked blastmap --version 0.1.0` |
 | claimtrace | [![claimtrace on npm](https://img.shields.io/npm/v/claimtrace)](https://www.npmjs.com/package/claimtrace) | `npm install --save-dev claimtrace@0.2.0` |
-| cloakdb | [![cloakdb on crates.io](https://img.shields.io/crates/v/cloakdb)](https://crates.io/crates/cloakdb) | `cargo install --locked cloakdb --version 0.8.1` |
+| cloakdb | [![cloakdb on crates.io](https://img.shields.io/crates/v/cloakdb)](https://crates.io/crates/cloakdb) | `cargo install --locked cloakdb --version 0.8.2` |
 | config-replay | [![config-replay on crates.io](https://img.shields.io/crates/v/config-replay)](https://crates.io/crates/config-replay) | `cargo install --locked config-replay --version 0.2.0` |
 | locale-cases | [![locale-cases on npm](https://img.shields.io/npm/v/locale-cases)](https://www.npmjs.com/package/locale-cases) | `npm install --save-dev locale-cases@0.2.0` |
 | stunt-cli | [![stunt-cli on crates.io](https://img.shields.io/crates/v/stunt-cli)](https://crates.io/crates/stunt-cli) | `cargo install --locked stunt-cli --version 0.6.0` |
