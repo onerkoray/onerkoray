@@ -103,6 +103,15 @@ for [Inter](fonts/OFL-Inter.txt) and [JetBrains Mono](fonts/OFL-JetBrainsMono.tx
 
 Keep release versions in [packages.mjs](packages.mjs). Run `node site-kit/sync.mjs` after changing a version to refresh the profile. Update the matching project README files and deploy the directory before checking production.
 
-[Published package audit](https://github.com/onerkoray/onerkoray/actions/workflows/packages.yml) runs on Mondays at 05:17 UTC, on changes to the audit implementation and on manual dispatch. Run `node site-kit/audit.mjs` from the repository root for the same read-only check.
+[Published package audit](https://github.com/onerkoray/onerkoray/actions/workflows/packages.yml) runs on Mondays at 05:17 UTC, on changes to the package list or audit implementation and on manual dispatch. Run `node site-kit/audit.mjs` from the repository root for the same read-only check.
 
-It compares the latest stable crates.io release or npm latest tag, repository, executable, Shields badge, English and available Turkish installation sections, profile row and live directory. No installation commands are executed. The job summary lists each package and any differences. Network failures also fail the check after retries. Check registry and badge cache freshness before editing a version. No tokens or additional dependencies are required.
+It compares the latest stable crates.io release or npm latest tag, repository, executable, Shields badge, English and available Turkish installation sections, profile row and live directory. The metadata check itself runs no installation commands. The job summary lists each package and any differences. Network failures also fail the check after retries. Check registry and badge cache freshness before editing a version. No tokens or additional dependencies are required.
+
+### Clean installations
+
+The same workflow builds its installation matrix from [packages.mjs](packages.mjs) via [install-matrix.mjs](install-matrix.mjs). Each pinned release gets a fresh Ubuntu 24.04 runner. The installation jobs have no repository permissions, checkout, publishing credentials, persistent cache or artifact uploads. One failed install does not cancel the others.
+
+- Cargo installs from crates.io with the published lockfile. The installed executable must report the expected version and produce help text.
+- npm installs into a temporary project under Node 22 with lifecycle scripts disabled. The job checks the installed name and version. Locale Cases runs its Turkish and German packs. ClaimTrace fixes the bundled example and checks it again for drift.
+
+Open the failed installation job to inspect its logs. A manual dispatch runs the full set again. A successful run covers Linux installations only.

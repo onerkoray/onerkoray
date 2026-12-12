@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['.github/workflows/packages.yml', 'site-kit/audit.mjs']
+    paths: ['.github/workflows/packages.yml', 'site-kit/audit.mjs', 'site-kit/packages.mjs', 'site-kit/install-matrix.mjs']
 permissions:
   contents: read
 concurrency:
@@ -26,3 +26,90 @@ jobs:
           package-manager-cache: false
       - run: node --test site-kit/audit.test.mjs
       - run: node site-kit/audit.mjs
+
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      matrix: ${{ steps.packages.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - id: packages
+        shell: bash
+        run: |
+          matrix=$(node site-kit/install-matrix.mjs)
+          echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
+
+  install:
+    needs: plan
+    name: Install ${{ matrix.name }} ${{ matrix.version }}
+    permissions: {}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    env:
+      PACKAGE: ${{ matrix.name }}
+      VERSION: ${{ matrix.version }}
+      CLI: ${{ matrix.binary }}
+    steps:
+      # No checkout, saved credentials, package caches or uploaded artifacts.
+      - name: Install from crates.io and run the installed binary
+        if: matrix.registry == 'crates.io'
+        shell: bash
+        run: |
+          set -euo pipefail
+          work=$(mktemp -d "$RUNNER_TEMP/crate.XXXXXXXX")
+          trap 'rm -rf -- "$work"' EXIT
+          cd "$work"
+          export CARGO_HOME="$work/cargo"
+          export CARGO_TARGET_DIR="$work/target"
+          cargo install --locked "$PACKAGE" --version "$VERSION"
+          exe="$CARGO_HOME/bin/$CLI"
+          test -x "$exe"
+          actual=$("$exe" --version)
+          printf '%s\n' "$actual"
+          [[ "$actual" == "$CLI $VERSION" || "$actual" == "$PACKAGE $VERSION" ]]
+          "$exe" --help > help.txt
+          test -s help.txt
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        if: matrix.registry == 'npm'
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - name: Install from npm and run packaged examples
+        if: matrix.registry == 'npm'
+        shell: bash
+        run: |
+          set -euo pipefail
+          work=$(mktemp -d "$RUNNER_TEMP/npm.XXXXXXXX")
+          trap 'rm -rf -- "$work"' EXIT
+          cd "$work"
+          export npm_config_cache="$work/cache"
+          export npm_config_ignore_scripts=true npm_config_audit=false npm_config_fund=false
+          echo '{"name":"install-check","private":true}' > package.json
+          npm install --save-dev "$PACKAGE@$VERSION"
+          node -e 'const {PACKAGE, VERSION} = process.env; const p = require("./node_modules/" + PACKAGE + "/package.json"); require("node:assert/strict").deepEqual([p.name,p.version],[PACKAGE,VERSION])'
+          exe="$work/node_modules/.bin/$CLI"
+          test -x "$exe"
+          cd "node_modules/$PACKAGE"
+          case "$PACKAGE" in
+            locale-cases)
+              "$exe" --pack packs/tr-core.v1.json
+              "$exe" --pack packs/de-core.v1.json
+              ;;
+            claimtrace)
+              "$exe" --manifest examples/claimtrace.json --fix
+              "$exe" --manifest examples/claimtrace.json --fail-on drift
+              ;;
+            *) exit 1 ;;
+          esac
+      - name: Record verified installation
+        shell: bash
+        run: |
+          printf 'Verified `%s@%s` with executable `%s` on Ubuntu 24.04.\n' "$PACKAGE" "$VERSION" "$CLI" >> "$GITHUB_STEP_SUMMARY"
