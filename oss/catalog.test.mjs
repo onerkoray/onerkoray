@@ -40,7 +40,7 @@ test("local identity drift fails before stamping",()=>{
 test("only released packages have matching install commands and registry links",()=>{
   const profile=readFileSync("README.md","utf8");
   const packages=FAMILY.map(installation).filter(Boolean);
-  assert.equal(new Set(packages.map(p=>p.url)).size,8);
+  assert.equal(new Set(packages.map(p=>p.url)).size,9);
   for(const p of FAMILY){
     const section=html.split('<section id="'+p.id+'"')[1].split('</section>')[0];
     const pkg=installation(p);

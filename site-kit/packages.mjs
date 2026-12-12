@@ -5,6 +5,7 @@ const releases = {
   "claimtrace": ["npm", "claimtrace", "0.2.0"],
   "asof-contract": ["crates.io", "asof-contract", "0.4.0"],
   "config-replay": ["crates.io", "config-replay", "0.2.0"],
+  "cloakdb": ["crates.io", "cloakdb", "0.8.1"],
   "stuntdb": ["crates.io", "stunt-cli", "0.6.0"],
   "blastmap": ["crates.io", "blastmap", "0.1.0"],
   "wordtrail": ["crates.io", "wordtrail", "0.1.0"],

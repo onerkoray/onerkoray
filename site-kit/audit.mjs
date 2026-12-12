@@ -8,9 +8,9 @@ import { installation } from "./packages.mjs";
 export const packages = FAMILY.flatMap(project => {
   const pkg = installation(project);
   if (!pkg) return [];
-  const binary = pkg.name.replace(/-cli$/, "");
+  const binary = pkg.name === "cloakdb" ? "cloak" : pkg.name.replace(/-cli$/, "");
   const docs = ["README.md"];
-  if (["trueup", "stuntdb"].includes(project.repo.split("/")[1])) docs.push("README.tr.md");
+  if (["trueup", "stuntdb", "cloakdb"].includes(project.repo.split("/")[1])) docs.push("README.tr.md");
   return [{ ...pkg, binary, docs, id: project.id, repo: project.repo }];
 });
 
@@ -109,7 +109,7 @@ async function audit() {
     if (!npm) await sleep(1050);
   }
   if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, rows.join("\n") + "\n");
-  if (failures || packages.length !== 8) process.exitCode = 1;
+  if (failures || packages.length !== 9) process.exitCode = 1;
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) await audit();

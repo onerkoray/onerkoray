@@ -5,10 +5,13 @@ import { packages, registryProblems, siteProblems, badgeProblems, readmeProblems
 const rust = packages.find(p => p.name === "stunt-cli");
 const npm = packages.find(p => p.name === "claimtrace");
 
-test("eight distinct packages, including both Turkish README files", () => {
-  assert.equal(packages.length, 8);
-  assert.equal(new Set(packages.map(p => p.name)).size, 8);
-  assert.equal(packages.flatMap(p => p.docs).length, 10);
+test("nine distinct packages, including three Turkish README files", () => {
+  assert.equal(packages.length, 9);
+  assert.equal(new Set(packages.map(p => p.name)).size, 9);
+  assert.equal(packages.flatMap(p => p.docs).length, 12);
+  const cloak = packages.find(p => p.name === "cloakdb");
+  assert.equal(cloak.binary, "cloak");
+  assert.deepEqual(cloak.docs, ["README.md", "README.tr.md"]);
   assert.equal(rust.binary, "stunt");
   assert.equal(packages.find(p => p.name === "trueup-cli").binary, "trueup");
   for (const p of packages) {
