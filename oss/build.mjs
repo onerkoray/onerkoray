@@ -1,3 +1,4 @@
+import { installation } from "../site-kit/packages.mjs";
 import { FAMILY, HUB, tile, regions, config, esc, faviconSvg, iconKey } from "../site-kit/kit.mjs";
 import { readFileSync, writeFileSync, cpSync, mkdirSync } from "node:fs";
 import assert from "node:assert/strict";
@@ -17,15 +18,22 @@ const link = (p, label) => `<a href="${source(p)}">${label}</a>`;
 const arrow = '<svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg>';
 const icon = (project, slot) => tile(project.mark.replaceAll("kd-tr", "kd-tr-"+slot));
 const functions = projects.map(p=>{
+  const pkg = installation(p);
+  const install = pkg ? `<div class="install">
+      <div class="install-title">Install <a class="registry" href="${pkg.url}" aria-label="${pkg.name} on ${pkg.registry}, version ${pkg.version}"><span>${pkg.registry}</span><b>v${pkg.version}</b></a></div>
+      <div class="command"><code>${esc(pkg.command)}</code><button type="button" hidden aria-label="Copy install command for ${esc(p.name)}">Copy</button></div>
+      <span class="copy-status" role="status"></span>
+    </div>` : "";
   const related=projects.find(x=>x.id===p.related);
   const name=p.lang==='tr' ? 'Open site (TR)' : p.group==='Research' ? 'Open explorer' : 'Open demo';
-  return `<section id="${p.id}" data-group="${p.group}" data-keywords="${esc([p.name,p.line,p.tags,p.detail,p.repo].join(' '))}">
+  return `<section id="${p.id}" data-group="${p.group}" data-keywords="${esc([p.name,p.line,p.tags,p.detail,p.repo,pkg?.registry,pkg?.command].join(' '))}">
   <h2><a class="item" href="#${p.id}">${icon(p,"list")}<span>${esc(p.name)}<small>${esc(p.line)}</small></span><span class="chev" aria-hidden="true">›</span></a></h2>
   <article aria-label="${esc(p.name)} overview">
     <div class="kicker">${groups[p.group]}<span>${esc(p.licence)}</span></div>
     <h3>${icon(p,"preview")}${esc(p.name)}</h3>
     <p>${esc(p.detail)}</p>
     <div class="actions"><a class="primary" href="${p.url}">${name} ${arrow}</a>${link(p,'GitHub '+arrow)}</div>
+    ${install}
     <div class="demo">
     <h4>${p.sample}<span>Example</span></h4>
     <table><thead><tr>${p.columns.map(c=>'<th>'+c+'</th>').join('')}</tr></thead>

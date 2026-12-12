@@ -72,3 +72,30 @@ narrow.onchange=()=>show(selected);
 show(sections.find(s=>'#'+s.id===location.hash)||sections[0]);
 theme.hidden=$('.controls').hidden=false;
 document.body.classList.add('ready');
+
+for(const button of document.querySelectorAll('.command button')){
+  const box = button.closest('.install');
+  const code = box.querySelector('code');
+  const status = box.querySelector('.copy-status');
+  let timer;
+  button.hidden = false;
+  button.onclick = async () => {
+    clearTimeout(timer);
+    try {
+      await navigator.clipboard.writeText(code.textContent);
+      button.textContent = 'Copied';
+      status.textContent = 'Command copied.';
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(code);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      status.textContent = 'Command selected. Use your device’s copy action.';
+    }
+    timer = setTimeout(() => {
+      status.textContent = '';
+      button.textContent = 'Copy';
+    }, 3000);
+  };
+}

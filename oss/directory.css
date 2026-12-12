@@ -65,3 +65,18 @@ tr:last-child td{border:none}
   h3{margin-top:12px;font-size:21px}h3 svg{width:32px}
   th,td{padding:8px 6px;font-size:11px;overflow-wrap:anywhere}.related{flex-wrap:wrap}
 }
+
+.install{margin:-6px 0 22px}
+.install-title,.registry,.command{display:flex;align-items:center}
+.install-title{gap:10px;justify-content:space-between;font-weight:550;font-size:13px;margin-bottom:8px}
+.registry{font:500 11.5px var(--kd-mono);border-radius:5px;border:1px solid var(--kd-line2);overflow:hidden}
+.registry span,.registry b{padding:2px 7px}
+.registry span{color:var(--kd-muted);background:var(--kd-bg)}
+.registry b{background:var(--kd-accent-bg);font-weight:600}
+.registry:hover{border-color:var(--kd-accent)}
+.command{border:1px solid var(--kd-line2);border-radius:8px;background:var(--kd-bg);padding:6px 6px 6px 12px;gap:8px}
+.command code{flex:1;min-width:0;overflow-wrap:anywhere;user-select:all;font:12px/1.6 var(--kd-mono)}
+.command button{padding:7px 10px;border-radius:5px;background:var(--kd-panel);border:1px solid var(--kd-line2);font-size:12px;font-weight:550}
+.command button:hover{color:var(--kd-accent);border-color:currentColor}
+.copy-status:not(:empty){display:block;margin-top:5px;font-size:12px;color:var(--kd-muted)}
+.actions{flex-wrap:wrap}

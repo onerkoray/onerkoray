@@ -25,6 +25,24 @@ I build open-source tools in Rust and TypeScript for database reliability, test 
 | [Translationum](https://github.com/onerkoray/translationum) | Explore translated works across national library catalogues. Inspect matching evidence and coverage limits. | [Catalogue explorer](https://translationum.korayoner.dev/) |
 | [Türkiye Verisi](https://github.com/onerkoray/veri-korayoner) | Compare international indicators for Türkiye with peer countries. Inspect sources, dates and revisions for each series. | [Veri gezgini](https://veri.korayoner.dev/) |
 
+<details>
+<summary>Install from crates.io or npm</summary>
+
+<!-- packages:start -->
+| Package | Registry | Install |
+| --- | --- | --- |
+| asof-contract | [![asof-contract on crates.io](https://img.shields.io/crates/v/asof-contract)](https://crates.io/crates/asof-contract) | `cargo install --locked asof-contract --version 0.4.0` |
+| blastmap | [![blastmap on crates.io](https://img.shields.io/crates/v/blastmap)](https://crates.io/crates/blastmap) | `cargo install --locked blastmap --version 0.1.0` |
+| claimtrace | [![claimtrace on npm](https://img.shields.io/npm/v/claimtrace)](https://www.npmjs.com/package/claimtrace) | `npm install --save-dev claimtrace@0.2.0` |
+| config-replay | [![config-replay on crates.io](https://img.shields.io/crates/v/config-replay)](https://crates.io/crates/config-replay) | `cargo install --locked config-replay --version 0.2.0` |
+| locale-cases | [![locale-cases on npm](https://img.shields.io/npm/v/locale-cases)](https://www.npmjs.com/package/locale-cases) | `npm install --save-dev locale-cases@0.2.0` |
+| stunt-cli | [![stunt-cli on crates.io](https://img.shields.io/crates/v/stunt-cli)](https://crates.io/crates/stunt-cli) | `cargo install --locked stunt-cli --version 0.6.0` |
+| trueup-cli | [![trueup-cli on crates.io](https://img.shields.io/crates/v/trueup-cli)](https://crates.io/crates/trueup-cli) | `cargo install --locked trueup-cli --version 0.8.0` |
+| wordtrail | [![wordtrail on crates.io](https://img.shields.io/crates/v/wordtrail)](https://crates.io/crates/wordtrail) | `cargo install --locked wordtrail --version 0.1.0` |
+<!-- packages:end -->
+
+</details>
+
 ## Türkiye’de bordro, sosyal güvenlik ve finans
 
 - [korayoner.dev](https://korayoner.dev/) — hesaplama araçları, mevzuat rehberleri ve araştırmalar. [Site kaynak kodu](https://github.com/onerkoray/onerkoray.github.io)

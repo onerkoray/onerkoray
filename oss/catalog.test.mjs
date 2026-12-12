@@ -1,3 +1,4 @@
+import {installation} from "../site-kit/packages.mjs";
 import {test} from "node:test";
 import assert from "node:assert/strict";
 import {mkdtempSync, rmdirSync, readFileSync, rmSync, writeFileSync} from "node:fs";
@@ -33,5 +34,21 @@ test("local identity drift fails before stamping",()=>{
   } finally {
     rmSync(join(dir,"kit.json"),{force:true});
     rmdirSync(dir);
+  }
+});
+
+test("only released packages have matching install commands and registry links",()=>{
+  const profile=readFileSync("README.md","utf8");
+  const packages=FAMILY.map(installation).filter(Boolean);
+  assert.equal(new Set(packages.map(p=>p.url)).size,8);
+  for(const p of FAMILY){
+    const section=html.split('<section id="'+p.id+'"')[1].split('</section>')[0];
+    const pkg=installation(p);
+    assert.equal(section.includes('class="install"'),Boolean(pkg));
+    if(!pkg) continue;
+    assert.match(pkg.version,/^\d+\.\d+\.\d+$/);
+    assert(section.includes('href="'+pkg.url+'"'));
+    assert(section.includes('<code>'+pkg.command+'</code>'));
+    assert(profile.includes(pkg.badge) && profile.includes(pkg.command));
   }
 });

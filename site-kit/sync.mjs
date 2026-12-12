@@ -1,3 +1,4 @@
+import { installation } from "./packages.mjs";
 // Run from the profile repository. Arguments are local project checkouts.
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
 import { join, dirname } from "node:path";
@@ -24,6 +25,16 @@ for(const p of FAMILY){
   next=lines.join("\n");
 }
 if(!next.includes("[Open source directory]("+HUB.url+")")) throw new Error("Missing directory link");
+const packages = FAMILY.map(installation).filter(Boolean);
+const marker = /<!-- packages:start -->[\s\S]*?<!-- packages:end -->/;
+if(!marker.test(next)) throw new Error("Missing profile installation table");
+next = next.replace(marker, [
+  "<!-- packages:start -->",
+  "| Package | Registry | Install |",
+  "| --- | --- | --- |",
+  ...packages.map(p => "| "+p.name+" | "+p.badge+" | `"+p.command+"` |"),
+  "<!-- packages:end -->"
+].join("\n"));
 emit("README.md",next);
 for(const root of process.argv.slice(2).filter(x=>!x.startsWith("--"))){
   const folder=["web","site","ui"].find(d=>existsSync(join(root,d,"kit.json")));
