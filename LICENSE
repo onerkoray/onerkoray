@@ -1,0 +1,16 @@
+Licensing by component
+======================
+
+The MIT License in site-kit/LICENSE applies to the source code in
+site-kit/kit.mjs and site-kit/kit.css. This includes the code that
+renders icons and social cards.
+
+Koray Öner reserves all rights in his personal writing, profile text,
+logos and original artwork, including brand/logo.svg and the graphic
+designs embedded in kit.mjs. These materials are excluded from the MIT
+grant. Use your own text and artwork when adapting the kit.
+
+Inter and JetBrains Mono retain their respective SIL Open Font License
+terms. See site-kit/fonts/OFL-Inter.txt and site-kit/fonts/OFL-JetBrainsMono.txt.
+
+Linked projects are governed by the licenses in their own repositories.

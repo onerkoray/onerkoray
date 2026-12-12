@@ -79,3 +79,11 @@ changed since.
    `icons` when a logo or tagline changed), and open the pull requests.
    Every site's footer lists every project, so a new project means a stamp
    everywhere.
+
+## License
+
+The JavaScript and CSS code is available under the [MIT License](LICENSE).
+Koray Öner reserves all rights in his personal text, logos and artwork,
+including the icon designs in the JavaScript source. See the [repository
+licensing notice](../LICENSE) for details and the separate font licenses
+for [Inter](fonts/OFL-Inter.txt) and [JetBrains Mono](fonts/OFL-JetBrainsMono.txt).
