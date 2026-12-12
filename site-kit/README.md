@@ -73,12 +73,22 @@ changed since.
 
 ## Changing the kit
 
-1. Change `kit.css` or `kit.mjs` here (a new project: add it to `FAMILY`,
-   with its logo).
-2. Copy both into every repository's `scripts/kit/`, run `stamp` (and
-   `icons` when a logo or tagline changed), and open the pull requests.
-   Every site's footer lists every project, so a new project means a stamp
-   everywhere.
+Edit FAMILY in site-kit/kit.mjs for project identity, copy, examples,
+repositories and destinations. HUB defines the English directory.
+From the profile repository run:
+
+```sh
+node site-kit/sync.mjs ../trueup ../stuntdb ../veri-korayoner
+node site-kit/sync.mjs --check-profile
+node oss/build.mjs
+```
+
+Pass all affected checkouts to sync. It updates the profile table, mirrors
+the kit and stamps project pages. Türkiye Verisi has an Astro footer slot.
+Review each checkout and run its site checks. Refresh icons after changing
+marks or taglines. Project copies work offline. Their check command rejects
+local overrides that disagree with the catalogue. The profile workflow
+validates the table and publishes only dist/ to GitHub Pages.
 
 ## License
 

@@ -1,0 +1,60 @@
+import { FAMILY, HUB, tile, regions, config, esc, faviconSvg, iconKey } from "../site-kit/kit.mjs";
+import { readFileSync, writeFileSync, cpSync, mkdirSync } from "node:fs";
+import assert from "node:assert/strict";
+
+const cfg = config("oss");
+const {head, brand, foot} = regions(cfg);
+const groups = {Databases:"Databases", Verification:"Verification", Research:"Open data & research"};
+const projects = FAMILY.slice().sort((a,b) => Object.keys(groups).indexOf(a.group)-Object.keys(groups).indexOf(b.group) || Number(b.id==="trueup")-Number(a.id==="trueup"));
+for (const key of ["id","url","repo","name"]) assert.equal(new Set(projects.map(p=>p[key])).size,projects.length);
+for (const p of projects) {
+  assert(groups[p.group] && p.line && p.detail && p.licence && p.url.startsWith("https://") && p.repo.startsWith("onerkoray/"));
+  assert(p.rows.every(row=>row.length===p.columns.length));
+  assert(projects.some(x=>x.id===p.related && x!==p));
+}
+const source = p => "https://github.com/"+p.repo;
+const link = (p, label) => `<a href="${source(p)}">${label}</a>`;
+const arrow = '<svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg>';
+const functions = projects.map(p=>{
+  const related=projects.find(x=>x.id===p.related);
+  const name=p.lang==='tr' ? 'Open site (TR)' : p.group==='Research' ? 'Open explorer' : 'Open demo';
+  return `<section id="${p.id}" data-group="${p.group}" data-keywords="${esc([p.name,p.line,p.tags,p.detail,p.repo].join(' '))}">
+  <h2><a class="item" href="#${p.id}">${tile(p.mark)}<span>${esc(p.name)}<small>${esc(p.line)}</small></span><span class="chev" aria-hidden="true">›</span></a></h2>
+  <article aria-label="${esc(p.name)} overview">
+    <div class="kicker">${groups[p.group]}<span>${esc(p.licence)}</span></div>
+    <h3>${tile(p.mark)}${esc(p.name)}</h3>
+    <p>${esc(p.detail)}</p>
+    <div class="actions"><a class="primary" href="${p.url}">${name} ${arrow}</a>${link(p,'GitHub '+arrow)}</div>
+    <div class="demo">
+    <h4>${p.sample}<span>Example</span></h4>
+    <table><thead><tr>${p.columns.map(c=>'<th>'+c+'</th>').join('')}</tr></thead>
+    <tbody>${p.rows.map(row=>'<tr>'+row.map((x,i)=>'<td'+(i===2&&row[1]!==x?' class="diff"':'')+'>'+esc(x)+'</td>').join('')+'</tr>').join('')}</tbody></table></div>
+    <div class="resources">${p.tags}${['wordtrail','blastmap'].includes(p.id)?' · <a href="'+source(p)+'/releases">Data releases</a>':''}</div>
+    <div class="related">Related project <a href="#${related.id}">${tile(related.mark)}${related.name} →</a></div>
+  </article></section>`;
+});
+const html=`<!doctype html>
+<html lang="en"><head>
+${head}
+<link rel="stylesheet" href="directory.css">
+<script src="directory.js" defer></script>
+</head><body>
+<header>${brand}
+<button id="theme" aria-label="Switch theme" title="Switch theme" hidden><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.5a7.5 7.5 0 0 0 0 15Z" fill="currentColor"/></svg></button>
+<a href="${source(HUB)}" aria-label="View source on GitHub" title="GitHub"><svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.49c-2.23.49-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.81.06 1.24.83 1.24.83.72 1.24 1.89.88 2.35.67.07-.52.28-.88.51-1.08-1.78-.2-3.64-.89-3.64-3.96 0-.88.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.7 7.7 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.08-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.33c0 .21.15.46.55.38A8 8 0 0 0 8 0"/></svg></a></header>
+<main>
+<div class="heading"><h1>Developer tools &amp; open data</h1><span role="status" id="count">${projects.length} projects</span></div>
+<div class="controls" hidden><nav aria-label="Filter projects">${Object.entries({All:'All',...groups}).map(([id,title])=>`<button data-id="${id}" aria-pressed="${id==='All'}">${title}</button>`).join('')}</nav>
+<label><svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" fill="none" stroke-width="1.5" aria-hidden="true"><circle cx="6.5" cy="6.5" r="5"/><path d="m10 10 4 4"/></svg><input type="search" aria-label="Search projects" placeholder="Search projects" autocomplete="off"><kbd>/</kbd></label></div>
+<div class="directory">${functions.join('\n')}<div id="empty" hidden>No matching projects. <button>Clear filters</button></div><aside></aside></div>
+</main>
+${foot.replaceAll('kd-tr','footer-tr')}
+</body></html>`;
+assert.equal(readFileSync('oss/assets/.kit-icons','utf8').trim(),iconKey(cfg),'Refresh icons');
+mkdirSync('dist',{recursive:true});
+cpSync('site-kit/fonts','dist/fonts',{recursive:true});
+for(const name of ['favicon.ico','favicon-96.png','apple-touch-icon.png','og.png']) cpSync('oss/assets/'+name,'dist/'+name);
+for(const name of ['directory.js','directory.css']) cpSync('oss/'+name,'dist/'+name);
+cpSync('site-kit/kit.css','dist/kit.css');
+writeFileSync('dist/favicon.svg',faviconSvg(cfg));
+writeFileSync('dist/index.html',html);

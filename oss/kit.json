@@ -1,0 +1,6 @@
+{
+  "id": "oss",
+  "title": "Open source · developer tools and open data by Koray Öner",
+  "description": "Explore Koray Öner’s open-source database tools, verification utilities and research datasets. Try them in the browser or inspect the source.",
+  "csp": "default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'"
+}

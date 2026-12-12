@@ -1,0 +1,67 @@
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--kd-bg);color:var(--kd-text);font:14px/1.5 var(--kd-sans);min-height:100vh;display:flex;flex-direction:column}
+button,input{font:inherit;color:inherit;background:none;border:0}
+button,a{cursor:pointer}
+a{color:var(--kd-accent);text-decoration:none}
+:focus-visible,label:focus-within{outline:2px solid var(--kd-accent);outline-offset:2px}
+header,.heading,.controls,.actions,label,h3,h4,.related,.kicker,header>a:last-child,#theme,.related a,.actions a{display:flex;align-items:center}
+header{height:56px;border-bottom:1px solid var(--kd-line);padding:0 20px;gap:6px}
+header .brand{margin-right:auto}
+header>a:last-child,#theme{color:var(--kd-muted);width:32px;height:32px;justify-content:center;border-radius:7px}
+header>a:last-child:hover,#theme:hover{color:var(--kd-text);background:var(--kd-panel)}
+main{width:min(1140px,94%);margin:36px auto 44px;flex:1}
+.heading,.controls,h4,.kicker{justify-content:space-between}
+h1,h2,h3,h4,p{margin:0}
+h1{font-size:clamp(22px,3vw,30px);letter-spacing:-.045em;font-weight:650}
+#count,.kicker,h4 span,kbd,table,.resources{font:12px/1.5 var(--kd-mono);color:var(--kd-muted)}
+.controls{margin:19px 0 20px;gap:10px;flex-wrap:wrap}
+.controls nav{display:flex;gap:3px;flex-wrap:wrap}
+.controls button,label,.actions a,#empty button{border:1px solid var(--kd-line2);border-radius:7px;padding:7px 12px;font-size:13px;color:var(--kd-muted);font-weight:500}
+.controls button{border-color:transparent}
+.controls button:hover,.item:hover,.actions a:hover{background:var(--kd-hover);color:var(--kd-text)}
+.controls button[aria-pressed=true]{color:var(--kd-text);background:var(--kd-panel);border-color:var(--kd-line2)}
+label{width:275px;gap:8px;padding:6px 10px}
+input{min-width:0;flex:1;outline:0!important;color:var(--kd-text)}
+kbd{padding:0 6px;border:1px solid var(--kd-line2);border-radius:4px}
+.ready .directory{display:grid;grid-template-columns:1.03fr 1fr;gap:0 28px;align-items:start}
+aside{grid-column:2;grid-row:1/span 12;position:sticky;top:16px}
+section{grid-column:1;scroll-margin-top:8px}
+.item{display:flex;gap:13px;align-items:center;padding:12px 14px;color:var(--kd-text);border-top:1px solid var(--kd-line);font:600 14px/1.4 var(--kd-sans)}
+.item[aria-current=true]{background:var(--kd-sel);border-color:transparent;box-shadow:inset 3px 0 var(--kd-accent);border-radius:7px}
+.item svg{width:34px;flex:none}
+.item small{display:block;font:400 12.5px/1.45 var(--kd-sans);color:var(--kd-muted);margin-top:2px}
+.chev{margin-left:auto;font-size:20px;font-weight:400;color:var(--kd-muted)}
+.item[aria-current=true] .chev,.related a:hover,#empty button{color:var(--kd-accent)}
+article{padding:26px;background:var(--kd-panel);border:1px solid var(--kd-line2);border-radius:10px}
+.kicker,h4 span{font-size:11px;gap:8px;flex-wrap:wrap}
+.kicker{color:var(--kd-accent)}
+.kicker span{color:var(--kd-muted)}
+h3{margin:24px 0 12px;gap:12px;font-size:26px;letter-spacing:-.04em}
+h3 svg{width:46px;border:1px solid var(--kd-line2);border-radius:10px}
+p{line-height:1.65;max-width:52ch}
+.actions{gap:8px;margin:20px 0 26px}
+.actions a{color:var(--kd-text);gap:12px}
+.actions .primary,.actions .primary:hover{background:var(--kd-accent);color:var(--kd-bg);font-weight:600}
+.actions a:hover{text-decoration:underline}
+.demo{background:var(--kd-bg);border:1px solid var(--kd-line2);border-radius:8px;overflow:hidden}
+h4,td,th{padding:9px 14px;border-bottom:1px solid var(--kd-line)}
+h4{font-size:13px;font-weight:550;padding-block:13px}
+table{width:100%;border-collapse:collapse;text-align:left}
+th{font-weight:400}
+td{color:var(--kd-text)}
+tr:last-child td{border:none}
+.diff{color:var(--kd-amber);background:var(--kd-amber-bg)}
+.resources{font-size:11px;margin:14px 0 24px}
+.related{border-top:1px solid var(--kd-line2);padding-top:18px;gap:14px;font-size:13px;color:var(--kd-muted)}
+.related a{gap:6px;color:var(--kd-text)}
+.related svg{width:22px}
+#empty{padding:30px 0}
+@media(max-width:800px){
+  .ready .directory{display:block}aside{display:none}header{padding:0 12px}
+  main{margin:22px auto;width:92%}.heading{align-items:baseline;gap:8px;flex-wrap:wrap}
+  label{width:100%}.controls nav{gap:2px}.controls button{font-size:12px;padding:6px}
+  article{padding:16px;margin:6px 0 12px}.item{padding:10px}
+  h3{margin-top:12px;font-size:21px}h3 svg{width:32px}
+  th,td{padding:8px 6px;font-size:11px;overflow-wrap:anywhere}.related{flex-wrap:wrap}
+}
