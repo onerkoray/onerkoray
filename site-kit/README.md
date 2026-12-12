@@ -98,3 +98,11 @@ Koray Öner reserves all rights in his personal text, logos and artwork,
 including the icon designs in the JavaScript source. See the [repository
 licensing notice](../LICENSE) for details and the separate font licenses
 for [Inter](fonts/OFL-Inter.txt) and [JetBrains Mono](fonts/OFL-JetBrainsMono.txt).
+
+## Published packages
+
+Keep release versions in [packages.mjs](packages.mjs). Run `node site-kit/sync.mjs` after changing a version to refresh the profile. Update the matching project README files and deploy the directory before checking production.
+
+[Published package audit](https://github.com/onerkoray/onerkoray/actions/workflows/packages.yml) runs on Mondays at 05:17 UTC, on changes to the audit implementation and on manual dispatch. Run `node site-kit/audit.mjs` from the repository root for the same read-only check.
+
+It compares the latest stable crates.io release or npm latest tag, repository, executable, Shields badge, English and available Turkish installation sections, profile row and live directory. No installation commands are executed. The job summary lists each package and any differences. Network failures also fail the check after retries. Check registry and badge cache freshness before editing a version. No tokens or additional dependencies are required.

@@ -20,5 +20,5 @@ export function installation(project) {
     : "cargo install --locked " + name + " --version " + version;
   const image = "https://img.shields.io/" + (npm ? "npm" : "crates") + "/v/" + name;
   const badge = "[![" + name + " on " + registry + "](" + image + ")](" + url + ")";
-  return {registry, name, version, url, command, badge};
+  return {registry, name, version, url, command, image, badge};
 }

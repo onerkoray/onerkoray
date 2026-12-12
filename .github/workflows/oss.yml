@@ -23,4 +23,4 @@ jobs:
       - run: node oss/build.mjs
       - run: node site-kit/sync.mjs --check-profile
       - run: node --check oss/directory.js
-      - run: node --test oss/catalog.test.mjs
+      - run: node --test oss/catalog.test.mjs site-kit/audit.test.mjs
