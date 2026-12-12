@@ -1,0 +1,32 @@
+name: Sync published Rust releases
+on:
+  schedule:
+    - cron: '37 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: rust-directory-sync
+jobs:
+  sync:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - run: node site-kit/sync-releases.mjs
+      - name: Update profile and validate the directory before pushing
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- site-kit/packages.mjs; then exit 0; fi
+          node site-kit/sync.mjs
+          node oss/build.mjs
+          node site-kit/sync.mjs --check-profile
+          node --test oss/catalog.test.mjs site-kit/audit.test.mjs
+          node site-kit/install-matrix.mjs
+          git add README.md site-kit/packages.mjs
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Sync verified Rust releases"
+          git push origin HEAD:main

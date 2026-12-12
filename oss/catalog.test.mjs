@@ -1,4 +1,4 @@
-import {installation} from "../site-kit/packages.mjs";
+import {installation, downloadTag} from "../site-kit/packages.mjs";
 import {test} from "node:test";
 import assert from "node:assert/strict";
 import {mkdtempSync, rmdirSync, readFileSync, rmSync, writeFileSync} from "node:fs";
@@ -57,10 +57,10 @@ test("binary downloads stay separate from registry installs and data releases",(
   for (const p of FAMILY) {
     const section = html.split('<section id="'+p.id+'"')[1].split('</section>')[0];
     const repo = 'https://github.com/'+p.repo;
-    assert.equal(section.includes('class="download"'), Boolean(p.binaryTag));
-    if (p.binaryTag) {
-      assert.match(p.binaryTag, /^(v|binaries-)\d+\.\d+\.\d+$/);
-      assert(section.includes('href="'+repo+'/releases/tag/'+p.binaryTag+'"'));
+    assert.equal(section.includes('class="download"'), Boolean(downloadTag(p)));
+    if (downloadTag(p)) {
+      assert.match(downloadTag(p), /^(v|binaries-)\d+\.\d+\.\d+$/);
+      assert(section.includes('href="'+repo+'/releases/tag/'+downloadTag(p)+'"'));
     }
     assert.equal(section.includes('href="'+repo+'/releases"'), Boolean(p.datasets));
     assert.equal((section.match(/class="diff"/g)||[]).length, p.highlight?.length || 0);

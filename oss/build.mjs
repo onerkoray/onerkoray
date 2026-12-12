@@ -1,4 +1,4 @@
-import { installation } from "../site-kit/packages.mjs";
+import { installation, downloadTag } from "../site-kit/packages.mjs";
 import { FAMILY, HUB, tile, regions, config, esc, faviconSvg, iconKey } from "../site-kit/kit.mjs";
 import { readFileSync, writeFileSync, cpSync, mkdirSync } from "node:fs";
 import assert from "node:assert/strict";
@@ -25,11 +25,11 @@ const functions = projects.map(p=>{
       <span class="copy-status" role="status"></span>
     </div>` : "";
   const related=projects.find(x=>x.id===p.related);
-  const download = p.binaryTag
-    ? `<a class="download" href="${source(p)}/releases/tag/${p.binaryTag}"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 1v9m-4-4 4 4 4-4M2 10v4h12v-4"/></svg>Download v${p.binaryTag.replace(/^(v|binaries-)/,'')}</a>`
+  const download = downloadTag(p)
+    ? `<a class="download" href="${source(p)}/releases/tag/${downloadTag(p)}"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 1v9m-4-4 4 4 4-4M2 10v4h12v-4"/></svg>Download v${downloadTag(p).replace(/^(v|binaries-)/,'')}</a>`
     : p.datasets ? `<a href="${source(p)}/releases">Data releases ${arrow}</a>` : "";
   const sql = p.sql ? `<pre id="${p.id}-sql" hidden><code>${esc(p.sql)}</code></pre>` : "";
-  return `<section id="${p.id}" data-group="${p.group}" data-keywords="${esc([p.name,p.line,p.tags,p.detail,p.repo,p.action,p.binaryTag,p.sample,p.insight,p.sql,pkg?.registry,pkg?.command].join(' '))}">
+  return `<section id="${p.id}" data-group="${p.group}" data-keywords="${esc([p.name,p.line,p.tags,p.detail,p.repo,p.action,downloadTag(p),p.sample,p.insight,p.sql,pkg?.registry,pkg?.command].join(' '))}">
   <h2><a class="item" href="#${p.id}">${icon(p,"list")}<span>${esc(p.name)}<small>${esc(p.line)}</small></span><span class="chev" aria-hidden="true"></span></a></h2>
   <article aria-label="${esc(p.name)} overview">
     <div class="kicker">${groups[p.group]}<span>${esc(p.licence)}</span></div>

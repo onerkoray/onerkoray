@@ -23,3 +23,10 @@ export function installation(project) {
   const badge = "[![" + name + " on " + registry + "](" + image + ")](" + url + ")";
   return {registry, name, version, url, command, image, badge};
 }
+
+// CloakDB 0.8.1 has a separate binary release. Subsequent tags bundle all assets.
+export function downloadTag(project) {
+  if (!["trueup", "cloakdb"].includes(project.id)) return project.binaryTag;
+  const {version} = installation(project);
+  return project.id === "cloakdb" && version === "0.8.1" ? "binaries-0.8.1" : "v" + version;
+}
