@@ -1,0 +1,37 @@
+import {test} from "node:test";
+import assert from "node:assert/strict";
+import {mkdtempSync, rmdirSync, readFileSync, rmSync, writeFileSync} from "node:fs";
+import {join} from "node:path";
+import {tmpdir} from "node:os";
+import {config, FAMILY, HUB, regions} from "../site-kit/kit.mjs";
+
+const html = readFileSync("dist/index.html", "utf8");
+test("every entry has a detail section, site, repository and return path",()=>{
+  for(const p of FAMILY){
+    assert.equal(html.split('<section id="'+p.id+'"').length,2);
+    assert(html.includes('class="primary" href="'+p.url+'"'));
+    assert(html.includes('href="https://github.com/'+p.repo+'"'));
+    assert(regions({...p, tagline:p.line, title:p.name, description:p.detail}).foot.includes('href="'+HUB.url+'"'));
+  }
+  assert(html.includes('<link rel="canonical" href="'+HUB.url+'">'));
+  const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]);
+  assert.equal(new Set(ids).size,ids.length);
+});
+test("local identity drift fails before stamping",()=>{
+  const dir=mkdtempSync(join(tmpdir(),'kit-test-'));
+  try {
+    for(const p of FAMILY){
+      const c={id:p.id, title:p.name, description:p.detail};
+      const set = obj => writeFileSync(join(dir,"kit.json"),JSON.stringify(obj));
+      set(c);
+      assert.equal(config(dir).tagline,p.line);
+      for(const key of ["tagline","name","repo","url","licence"]){
+        set({...c,[key]:"drift"});
+        assert.throws(()=>config(dir),/differs from FAMILY/);
+      }
+    }
+  } finally {
+    rmSync(join(dir,"kit.json"),{force:true});
+    rmdirSync(dir);
+  }
+});

@@ -88,7 +88,8 @@ the kit and stamps project pages. Türkiye Verisi has an Astro footer slot.
 Review each checkout and run its site checks. Refresh icons after changing
 marks or taglines. Project copies work offline. Their check command rejects
 local overrides that disagree with the catalogue. The profile workflow
-validates the table and publishes only dist/ to GitHub Pages.
+validates the table. Vercel builds the main branch and serves only dist/
+at https://oss.korayoner.dev/.
 
 ## License
 

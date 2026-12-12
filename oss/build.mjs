@@ -15,14 +15,15 @@ for (const p of projects) {
 const source = p => "https://github.com/"+p.repo;
 const link = (p, label) => `<a href="${source(p)}">${label}</a>`;
 const arrow = '<svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg>';
+const icon = (project, slot) => tile(project.mark.replaceAll("kd-tr", "kd-tr-"+slot));
 const functions = projects.map(p=>{
   const related=projects.find(x=>x.id===p.related);
   const name=p.lang==='tr' ? 'Open site (TR)' : p.group==='Research' ? 'Open explorer' : 'Open demo';
   return `<section id="${p.id}" data-group="${p.group}" data-keywords="${esc([p.name,p.line,p.tags,p.detail,p.repo].join(' '))}">
-  <h2><a class="item" href="#${p.id}">${tile(p.mark)}<span>${esc(p.name)}<small>${esc(p.line)}</small></span><span class="chev" aria-hidden="true">›</span></a></h2>
+  <h2><a class="item" href="#${p.id}">${icon(p,"list")}<span>${esc(p.name)}<small>${esc(p.line)}</small></span><span class="chev" aria-hidden="true">›</span></a></h2>
   <article aria-label="${esc(p.name)} overview">
     <div class="kicker">${groups[p.group]}<span>${esc(p.licence)}</span></div>
-    <h3>${tile(p.mark)}${esc(p.name)}</h3>
+    <h3>${icon(p,"preview")}${esc(p.name)}</h3>
     <p>${esc(p.detail)}</p>
     <div class="actions"><a class="primary" href="${p.url}">${name} ${arrow}</a>${link(p,'GitHub '+arrow)}</div>
     <div class="demo">
@@ -30,7 +31,7 @@ const functions = projects.map(p=>{
     <table><thead><tr>${p.columns.map(c=>'<th>'+c+'</th>').join('')}</tr></thead>
     <tbody>${p.rows.map(row=>'<tr>'+row.map((x,i)=>'<td'+(i===2&&row[1]!==x?' class="diff"':'')+'>'+esc(x)+'</td>').join('')+'</tr>').join('')}</tbody></table></div>
     <div class="resources">${p.tags}${['wordtrail','blastmap'].includes(p.id)?' · <a href="'+source(p)+'/releases">Data releases</a>':''}</div>
-    <div class="related">Related project <a href="#${related.id}">${tile(related.mark)}${related.name} →</a></div>
+    <div class="related">Related project <a href="#${related.id}">${icon(related,"related-"+p.id)}${related.name} →</a></div>
   </article></section>`;
 });
 const html=`<!doctype html>
