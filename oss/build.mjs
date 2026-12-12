@@ -59,9 +59,9 @@ ${head}
 <a href="${source(HUB)}" aria-label="View source on GitHub" title="GitHub"><svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.49c-2.23.49-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.81.06 1.24.83 1.24.83.72 1.24 1.89.88 2.35.67.07-.52.28-.88.51-1.08-1.78-.2-3.64-.89-3.64-3.96 0-.88.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.7 7.7 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.08-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.33c0 .21.15.46.55.38A8 8 0 0 0 8 0"/></svg></a></header>
 <main>
 <div class="heading"><h1>Developer tools &amp; open data</h1><span role="status" id="count">${projects.length} projects</span></div>
-<div class="controls" hidden><nav aria-label="Filter projects">${Object.entries({All:'All',...groups}).map(([id,title])=>`<button data-id="${id}" aria-pressed="${id==='All'}">${title}</button>`).join('')}</nav>
+<div class="controls" hidden><nav aria-label="Filter projects">${Object.entries({All:'All',...groups}).map(([id,title])=>`<button data-id="${id}" aria-pressed="${id==='All'}">${title}<span class="n" aria-hidden="true"></span></button>`).join('')}</nav>
 <label><svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" fill="none" stroke-width="1.5" aria-hidden="true"><circle cx="6.5" cy="6.5" r="5"/><path d="m10 10 4 4"/></svg><input type="search" aria-label="Search projects" placeholder="Search projects" autocomplete="off"><kbd>/</kbd></label></div>
-<div class="directory">${functions.join('\n')}<div id="empty" hidden>No matching projects. <button>Clear filters</button></div><aside></aside></div>
+<div class="directory"><div class="glide" aria-hidden="true"></div>${functions.join('\n')}<div id="empty" hidden>No matching projects. <button>Clear filters</button></div><p class="keys" hidden><kbd>↑</kbd><kbd>↓</kbd> move <kbd>/</kbd> search <kbd>Esc</kbd> clear</p><aside></aside></div>
 </main>
 ${foot.replaceAll('kd-tr','footer-tr')}
 </body></html>`;
