@@ -112,3 +112,27 @@ tr:last-child td{border:none}
   .controls nav{display:grid;grid-template-columns:1fr 1fr}
   .actions a:nth-child(3){flex-basis:100%}
 }
+
+/* Action-driven motion: every effect below answers a click, a key or typing. */
+.directory{position:relative}
+.glide{position:absolute;left:0;top:0;grid-column:1;grid-row:1;pointer-events:none;border-radius:7px;background:var(--kd-sel);box-shadow:inset 3px 0 var(--kd-accent);z-index:0}
+.ready .item[aria-current=true]{background:none;box-shadow:none}
+.item{position:relative;z-index:1}
+.controls button .n{margin-left:6px;font:11px var(--kd-mono);color:var(--kd-muted);opacity:.75}
+.controls button[aria-pressed=true] .n{color:var(--kd-accent);opacity:1}
+mark{background:var(--kd-accent-bg);color:inherit;border-radius:3px;padding:0 1px;box-shadow:0 0 0 1px var(--kd-accent-bg)}
+.keys{grid-column:1;margin:18px 0 0;font:11px/1.6 var(--kd-mono);color:var(--kd-muted);display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.keys kbd{padding:0 5px;font-size:10.5px}
+.copy-status:not(:empty)::before{content:"✓ ";color:var(--kd-accent)}
+@media (prefers-reduced-motion:no-preference){
+  .glide.live{transition:transform .24s cubic-bezier(.2,.7,.2,1),height .24s cubic-bezier(.2,.7,.2,1)}
+  .controls button .n{transition:color .14s}
+  .item svg{transition:transform .18s cubic-bezier(.2,.7,.2,1)}
+  .item:active svg{transform:scale(.94)}
+  .command button:active{transform:translateY(1px)}
+}
+@media(max-width:800px){
+  .glide,.keys{display:none}
+  .ready .item[aria-current=true]{background:var(--kd-sel);box-shadow:inset 3px 0 var(--kd-accent)}
+}
+@media(max-width:480px){.controls button .n{margin-left:3px;font-size:10px}}
