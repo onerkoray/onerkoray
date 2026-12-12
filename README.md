@@ -8,22 +8,22 @@ I build open-source tools in Rust and TypeScript for database reliability, test 
 
 | Project | What it does | Try it |
 | --- | --- | --- |
-| [trueup](https://github.com/onerkoray/trueup) | Compare two databases row by row. Review a SQL plan and choose which changes to apply or undo. | [Browser demo](https://trueup.korayoner.dev/) · [Releases](https://github.com/onerkoray/trueup/releases) |
-| [Stunt](https://github.com/onerkoray/stuntdb) | Make a smaller test database. Keep related rows together, mask sensitive fields and check the copy before writing it. | [SQLite demo](https://stunt.korayoner.dev/) |
-| [CloakDB](https://github.com/onerkoray/cloakdb) | Design a masking policy in Studio. Use the self-hosted service for approvals, access controls and signed reports. | [Policy studio](https://cloakdb.korayoner.dev/) |
-| [asof-contract](https://github.com/onerkoray/asof-contract) | Check which rule applied on a given date and what was known when a decision was made. Catch retroactive edits in CI. | [asof explorer](https://asof.korayoner.dev/) |
-| [Config Replay](https://github.com/onerkoray/config-replay) | Compare effective configuration before and after an upgrade, including defaults you never set. | [Compare settings](https://config-replay.korayoner.dev/) · [CLI and examples](https://github.com/onerkoray/config-replay#readme) |
-| [ClaimTrace](https://github.com/onerkoray/claimtrace) | Check numbers in Markdown against JSON or CSV. See which figures need an update before publishing. | [Browser demo](https://claimtrace.korayoner.dev/) |
-| [Locale Cases](https://github.com/onerkoray/locale-cases) | Run the same text examples across runtimes and databases to compare search, sorting and Unicode behavior. | [Run cases](https://locale-cases.korayoner.dev/) · [Test packs](https://github.com/onerkoray/locale-cases#readme) |
+| [trueup](https://github.com/onerkoray/trueup) | Compare SQLite or CSV files in your browser. Review changed rows, choose which fixes to keep and download the SQL plan. | [Browser demo](https://trueup.korayoner.dev/) · [Releases](https://github.com/onerkoray/trueup/releases) |
+| [Stunt](https://github.com/onerkoray/stuntdb) | Copy a subset of related rows across five database engines. Verify the masked copy before writing, then refresh only what changed. | [SQLite demo](https://stunt.korayoner.dev/) |
+| [CloakDB](https://github.com/onerkoray/cloakdb) | Preview masking rules in Studio. On your own server, approve runs, generate synthetic data from a schema and verify signed reports. | [Policy studio](https://cloakdb.korayoner.dev/) |
+| [asof-contract](https://github.com/onerkoray/asof-contract) | Look up a rule by effective date and recording date. Explain the result, chart its history and catch retroactive edits in CI. | [asof explorer](https://asof.korayoner.dev/) |
+| [Config Replay](https://github.com/onerkoray/config-replay) | Compare effective PostgreSQL, MySQL or MariaDB settings across upgrades. Export the settings you want to keep. | [Compare settings](https://config-replay.korayoner.dev/) · [CLI and examples](https://github.com/onerkoray/config-replay#readme) |
+| [ClaimTrace](https://github.com/onerkoray/claimtrace) | Check figures in Markdown against JSON or CSV. Find every page that cites a stale value and preview the fix. | [Browser demo](https://claimtrace.korayoner.dev/) |
+| [Locale Cases](https://github.com/onerkoray/locale-cases) | Test case mapping, search and sorting with locale-specific examples. Compare browser results with Python and database outputs. | [Run cases](https://locale-cases.korayoner.dev/) · [Test packs](https://github.com/onerkoray/locale-cases#readme) |
 
 ## Open Data & Research
 
 | Project | What it does | Explore |
 | --- | --- | --- |
-| [blastmap](https://github.com/onerkoray/blastmap) | Explore how sites depend on DNS, hosting and CDN providers. Compare measurements and trace shared dependencies. | [Explorer](https://blastmap.korayoner.dev/) · [Data releases](https://github.com/onerkoray/blastmap/releases) |
-| [wordtrail](https://github.com/onerkoray/wordtrail) | Trace a word through languages, compare shared ancestors and inspect the Wiktionary evidence behind each step. | [Explorer](https://wordtrail.korayoner.dev/) · [Data releases](https://github.com/onerkoray/wordtrail/releases) |
-| [Translationum](https://github.com/onerkoray/translationum) | Explore translated works across national library catalogues. Inspect matching evidence and coverage limits. | [Catalogue explorer](https://translationum.korayoner.dev/) |
-| [Türkiye Verisi](https://github.com/onerkoray/veri-korayoner) | Compare international indicators for Türkiye with peer countries. Inspect sources, dates and revisions for each series. | [Veri gezgini](https://veri.korayoner.dev/) |
+| [blastmap](https://github.com/onerkoray/blastmap) | Trace shared DNS, hosting and CDN dependencies. Compare snapshots to see which sites changed providers. | [Explorer](https://blastmap.korayoner.dev/) · [Data releases](https://github.com/onerkoray/blastmap/releases) |
+| [wordtrail](https://github.com/onerkoray/wordtrail) | Trace a word back through Wiktionary, find a shared ancestor and distinguish recorded links from inferred ones. | [Explorer](https://wordtrail.korayoner.dev/) · [Data releases](https://github.com/onerkoray/wordtrail/releases) |
+| [Translationum](https://github.com/onerkoray/translationum) | Compare translated works in the French and German national library catalogues. Follow the evidence from a proposed match to the original records. | [Catalogue explorer](https://translationum.korayoner.dev/) |
+| [Türkiye Verisi](https://github.com/onerkoray/veri-korayoner) | Compare Türkiye with peer countries. In the Data Explorer, check the first archived value against the latest revision and follow the source. | [Veri gezgini](https://veri.korayoner.dev/) |
 
 <details>
 <summary>Install from crates.io or npm</summary>

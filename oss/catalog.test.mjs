@@ -52,3 +52,18 @@ test("only released packages have matching install commands and registry links",
     assert(profile.includes(pkg.badge) && profile.includes(pkg.command));
   }
 });
+
+test("binary downloads stay separate from registry installs and data releases",()=>{
+  for (const p of FAMILY) {
+    const section = html.split('<section id="'+p.id+'"')[1].split('</section>')[0];
+    const repo = 'https://github.com/'+p.repo;
+    assert.equal(section.includes('class="download"'), Boolean(p.binaryTag));
+    if (p.binaryTag) {
+      assert.match(p.binaryTag, /^(v|binaries-)\d+\.\d+\.\d+$/);
+      assert(section.includes('href="'+repo+'/releases/tag/'+p.binaryTag+'"'));
+    }
+    assert.equal(section.includes('href="'+repo+'/releases"'), Boolean(p.datasets));
+    assert.equal((section.match(/class="diff"/g)||[]).length, p.highlight?.length || 0);
+    if (p.sql) assert(section.includes('aria-controls="'+p.id+'-sql"'));
+  }
+});

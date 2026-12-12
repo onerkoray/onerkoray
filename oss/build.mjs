@@ -20,25 +20,31 @@ const icon = (project, slot) => tile(project.mark.replaceAll("kd-tr", "kd-tr-"+s
 const functions = projects.map(p=>{
   const pkg = installation(p);
   const install = pkg ? `<div class="install">
-      <div class="install-title">Install <a class="registry" href="${pkg.url}" aria-label="${pkg.name} on ${pkg.registry}, version ${pkg.version}"><span>${pkg.registry}</span><b>v${pkg.version}</b></a></div>
+      <div class="install-title">Install with ${pkg.registry==="npm"?"npm":"Cargo"} <a class="registry" href="${pkg.url}" aria-label="${pkg.name} on ${pkg.registry}, version ${pkg.version}"><span>${pkg.registry}</span><b>v${pkg.version}</b></a></div>
       <div class="command"><code>${esc(pkg.command)}</code><button type="button" hidden aria-label="Copy install command for ${esc(p.name)}">Copy</button></div>
       <span class="copy-status" role="status"></span>
     </div>` : "";
   const related=projects.find(x=>x.id===p.related);
-  const name=p.lang==='tr' ? 'Open site (TR)' : p.group==='Research' ? 'Open explorer' : 'Open demo';
-  return `<section id="${p.id}" data-group="${p.group}" data-keywords="${esc([p.name,p.line,p.tags,p.detail,p.repo,pkg?.registry,pkg?.command].join(' '))}">
-  <h2><a class="item" href="#${p.id}">${icon(p,"list")}<span>${esc(p.name)}<small>${esc(p.line)}</small></span><span class="chev" aria-hidden="true">›</span></a></h2>
+  const download = p.binaryTag
+    ? `<a class="download" href="${source(p)}/releases/tag/${p.binaryTag}"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 1v9m-4-4 4 4 4-4M2 10v4h12v-4"/></svg>Download v${p.binaryTag.replace(/^(v|binaries-)/,'')}</a>`
+    : p.datasets ? `<a href="${source(p)}/releases">Data releases ${arrow}</a>` : "";
+  const sql = p.sql ? `<pre id="${p.id}-sql" hidden><code>${esc(p.sql)}</code></pre>` : "";
+  return `<section id="${p.id}" data-group="${p.group}" data-keywords="${esc([p.name,p.line,p.tags,p.detail,p.repo,p.action,p.binaryTag,p.sample,p.insight,p.sql,pkg?.registry,pkg?.command].join(' '))}">
+  <h2><a class="item" href="#${p.id}">${icon(p,"list")}<span>${esc(p.name)}<small>${esc(p.line)}</small></span><span class="chev" aria-hidden="true"></span></a></h2>
   <article aria-label="${esc(p.name)} overview">
     <div class="kicker">${groups[p.group]}<span>${esc(p.licence)}</span></div>
     <h3>${icon(p,"preview")}${esc(p.name)}</h3>
     <p>${esc(p.detail)}</p>
-    <div class="actions"><a class="primary" href="${p.url}">${name} ${arrow}</a>${link(p,'GitHub '+arrow)}</div>
+    <div class="actions"><a class="primary" href="${p.url}">${esc(p.action)} ${arrow}</a>${link(p,'GitHub '+arrow)}${download}</div>
     ${install}
     <div class="demo">
-    <h4>${p.sample}<span>Example</span></h4>
-    <table><thead><tr>${p.columns.map(c=>'<th>'+c+'</th>').join('')}</tr></thead>
-    <tbody>${p.rows.map(row=>'<tr>'+row.map((x,i)=>'<td'+(i===2&&row[1]!==x?' class="diff"':'')+'>'+esc(x)+'</td>').join('')+'</tr>').join('')}</tbody></table></div>
-    <div class="resources">${p.tags}${['wordtrail','blastmap'].includes(p.id)?' · <a href="'+source(p)+'/releases">Data releases</a>':''}</div>
+    <h4>${esc(p.sample)}<span>Example</span></h4>
+    <table aria-label="${esc(p.sample)}"><thead><tr>${p.columns.map(c=>'<th scope="col">'+esc(c)+'</th>').join('')}</tr></thead>
+    <tbody>${p.rows.map((row,index)=>'<tr>'+row.map((x,i)=>'<td'+(i===2&&p.highlight?.includes(index)?' class="diff"':'')+'>'+esc(x)+'</td>').join('')+'</tr>').join('')}</tbody></table>
+    ${sql}
+    <div class="insight">${esc(p.insight)}${sql ? `<button type="button" hidden aria-controls="${p.id}-sql" aria-expanded="false">View SQL</button>` : ""}</div>
+    </div>
+    <div class="resources">${esc(p.tags)}</div>
     <div class="related">Related project <a href="#${related.id}">${icon(related,"related-"+p.id)}${related.name} →</a></div>
   </article></section>`;
 });

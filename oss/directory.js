@@ -25,7 +25,10 @@ function show(s){
   selected = s;
   for(const el of sections){
     el.querySelector('article').hidden = el !== s;
-    el.querySelector('.item').setAttribute('aria-current',String(el === s));
+    const item = el.querySelector('.item');
+    item.setAttribute('aria-current',String(el === s));
+    if(narrow.matches) item.setAttribute('aria-expanded',String(el === s));
+    else item.removeAttribute('aria-expanded');
   }
   if(s && !narrow.matches) aside.append(s.querySelector('article'));
 }
@@ -40,7 +43,7 @@ function filter(next, preferred){
   $('#count').textContent = visible.length + (visible.length===1?' project':' projects');
   $('#empty').hidden = visible.length>0;
   show(visible.includes(preferred)?preferred:visible[0]);
-  history.replaceState(null,'',selected?'#'+selected.id:location.pathname);
+  history.replaceState(null,'',selected?'#'+selected.id:location.pathname+location.search);
 }
 function navigate(id,scroll){
   const s = sections.find(el=>el.id === id);
@@ -59,17 +62,31 @@ $('#empty button').onclick=()=>{input.value='';filter('All');input.focus()};
 document.addEventListener('click',event=>{
   const a=event.target.closest('a[href^="#"]');
   if(a && !event.ctrlKey && !event.metaKey && !event.shiftKey){
-    event.preventDefault();navigate(a.hash.slice(1),true);
+    event.preventDefault();
+    if(narrow.matches && a.matches('.item[aria-expanded="true"]')){
+      show(null);
+      history.replaceState(null,'',location.pathname + location.search);
+    } else navigate(a.hash.slice(1),true);
   }
   if(!event.target.closest('details')) $('details').open=false;
 });
 document.addEventListener('keydown',e=>{
+  if(e.target.matches('.item') && ['ArrowUp','ArrowDown'].includes(e.key) && !e.altKey && !e.metaKey && !e.ctrlKey){
+    e.preventDefault();
+    const items=sections.filter(s=>!s.hidden);
+    const index=items.indexOf(e.target.closest('section'));
+    const next=items[index + (e.key==='ArrowDown'?1:-1)];
+    if(next) navigate(next.id,true);
+  }
   if(e.key==='/' && !e.altKey && !e.ctrlKey && !e.metaKey && e.target!==input){e.preventDefault();input.focus()}
-  if(e.key==='Escape'){$('details').open=false;input.value='';filter('All')}
+  if(e.key==='Escape'){
+    $('details').open=false;
+    if(input.value || group!=='All'){input.value='';filter('All',selected)}
+  }
 });
 window.onhashchange=()=>navigate(location.hash.slice(1),true);
-narrow.onchange=()=>show(selected);
-show(sections.find(s=>'#'+s.id===location.hash)||sections[0]);
+narrow.onchange=()=>show(selected || (narrow.matches ? null : sections.find(s=>!s.hidden)));
+show(sections.find(s=>'#'+s.id===location.hash) || (narrow.matches ? null : sections[0]));
 theme.hidden=$('.controls').hidden=false;
 document.body.classList.add('ready');
 
@@ -97,5 +114,17 @@ for(const button of document.querySelectorAll('.command button')){
       status.textContent = '';
       button.textContent = 'Copy';
     }, 3000);
+  };
+}
+
+for(const button of document.querySelectorAll('.insight button')){
+  const sql = document.getElementById(button.getAttribute('aria-controls'));
+  const table = button.closest('.demo').querySelector('table');
+  button.hidden = false;
+  button.onclick = () => {
+    sql.hidden = !sql.hidden;
+    table.hidden = !sql.hidden;
+    button.setAttribute('aria-expanded',String(!sql.hidden));
+    button.textContent = sql.hidden ? 'View SQL' : 'View table';
   };
 }
