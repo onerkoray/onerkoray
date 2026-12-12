@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "Cite the profile repository by commit. Cite individual projects using their own citation files."
+title: "Koray Öner — GitHub portfolio and site kit"
+type: software
+authors:
+  - family-names: "Öner"
+    given-names: "Koray"
+    orcid: "https://orcid.org/0009-0005-8730-3577"
+repository-code: "https://github.com/onerkoray/onerkoray"
+url: "https://korayoner.dev/"
+abstract: "Koray Öner’s open-source portfolio and shared site kit for developer tools and open data projects."
