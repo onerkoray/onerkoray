@@ -1,6 +1,6 @@
 // Registry releases only. The key is the repository slug from FAMILY.
 const releases = {
-  "trueup": ["crates.io", "trueup-cli", "0.8.1"],
+  "trueup": ["crates.io", "trueup-cli", "0.8.2"],
   "locale-cases": ["npm", "locale-cases", "0.2.0"],
   "claimtrace": ["npm", "claimtrace", "0.2.0"],
   "asof-contract": ["crates.io", "asof-contract", "0.4.0"],
