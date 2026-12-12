@@ -10,16 +10,16 @@ I build open-source tools in Rust and TypeScript for database reliability, test 
 | [Stunt](https://github.com/onerkoray/stuntdb) | Create a masked, referentially complete database subset with a validation certificate. | [SQLite demo](https://stunt.korayoner.dev/) |
 | [CloakDB](https://github.com/onerkoray/cloakdb) | Run a self-hosted test data service with role-based approvals and signed run reports. | [Policy studio](https://cloakdb.korayoner.dev/) |
 | [asof-contract](https://github.com/onerkoray/asof-contract) | Check which rule applied on a given date using the information available at the time. Guard retroactive changes in CI. | [asof explorer](https://asof.korayoner.dev/) |
-| [Config Replay](https://github.com/onerkoray/config-replay) | Compare effective settings across application versions and identify changed defaults. | [CLI and examples](https://github.com/onerkoray/config-replay#readme) |
+| [Config Replay](https://github.com/onerkoray/config-replay) | Compare effective settings across application versions and identify changed defaults. | [Compare settings](https://config-replay.korayoner.dev/) · [CLI and examples](https://github.com/onerkoray/config-replay#readme) |
 | [ClaimTrace](https://github.com/onerkoray/claimtrace) | Trace Markdown claims to source data and flag stale values in CI. | [Browser demo](https://claimtrace.korayoner.dev/) |
-| [Locale Cases](https://github.com/onerkoray/locale-cases) | Test locale-aware search, case mapping, sorting, normalization, and CSV handling. | [Test packs](https://github.com/onerkoray/locale-cases#readme) |
+| [Locale Cases](https://github.com/onerkoray/locale-cases) | Test locale-aware search, case mapping, sorting, normalization, and CSV handling. | [Run cases](https://locale-cases.korayoner.dev/) · [Test packs](https://github.com/onerkoray/locale-cases#readme) |
 
 ## Open Data & Research
 
 | Project | What it does | Explore |
 | --- | --- | --- |
-| [blastmap](https://github.com/onerkoray/blastmap) | Publishes reproducible measurements of the web’s DNS, CDN, hosting, and certificate dependencies. | [Data releases](https://github.com/onerkoray/blastmap/releases) |
-| [wordtrail](https://github.com/onerkoray/wordtrail) | Traces words across languages using a versioned etymology graph built from Wiktionary. | [Data releases](https://github.com/onerkoray/wordtrail/releases) |
+| [blastmap](https://github.com/onerkoray/blastmap) | Publishes reproducible measurements of the web’s DNS, CDN, hosting, and certificate dependencies. | [Explorer](https://blastmap.korayoner.dev/) · [Data releases](https://github.com/onerkoray/blastmap/releases) |
+| [wordtrail](https://github.com/onerkoray/wordtrail) | Traces words across languages using a versioned etymology graph built from Wiktionary. | [Explorer](https://wordtrail.korayoner.dev/) · [Data releases](https://github.com/onerkoray/wordtrail/releases) |
 | [Translationum](https://github.com/onerkoray/translationum) | Explores literary translations across national-library catalogues, with evidence and coverage notes. | [Catalogue explorer](https://translationum.korayoner.dev/) |
 | [Türkiye Verisi](https://github.com/onerkoray/veri-korayoner) | Brings together international indicators for Türkiye, with sources, peer comparisons, and revision history. | [Veri gezgini](https://veri.korayoner.dev/) |
 
