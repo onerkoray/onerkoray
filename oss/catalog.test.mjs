@@ -91,3 +91,25 @@ test("GIRD only joins comparable adjacent releases",async()=>{
   assert(page.includes('href="https://gird.korayoner.dev/"'));
   assert(page.includes("connect-src 'none'"));
 });
+test("GIRD public data stays within the reviewed R7 subset",async()=>{
+  const allowed={GCP_FOSSIL_CO2:[9,64833],PWT_POP:[7,68010],gini_disp:[16,94959],gini_mkt:[16,94958]};
+  const {readdirSync}=await import("node:fs");
+  assert.deepEqual(readdirSync("dist/gird/open").sort(),Object.keys(allowed).map(s=>s+".mjs").sort());
+  const {default:codes}=await import("../dist/gird/regions.mjs");
+  for(const [id,[size,count]] of Object.entries(allowed)){
+    const {editions,values}=await import("../dist/gird/open/"+id+".mjs");
+    assert.equal(editions.length,size);
+    assert(editions.every(([name,date,credit,url],i)=>name&&credit&&url.startsWith("https://")&&(!i||date>editions[i-1][1])));
+    let seen=0;
+    for(const [code,years] of Object.entries(values)){
+      assert(codes[code]);
+      for(const row of Object.values(years)){
+        assert.equal(row.length,size);
+        for(const v of row)if(v!==null){assert(v!==""&&Number.isFinite(+v));seen++}
+      }
+    }
+    assert.equal(seen,count);
+    if(id==="GCP_FOSSIL_CO2")assert.deepEqual(values.TUR[2019].slice(-2),["406.567763","407.722643"]);
+    if(id==="PWT_POP")assert.equal(values.TUR[2019][0],null);
+  }
+});

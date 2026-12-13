@@ -41,3 +41,10 @@
 #dashboard td,#dashboard th{padding:10px}
 .dash-head{align-items:flex-start}#openZip{font-size:13px}
 }
+
+#credits{padding:12px 20px;font-size:12px;color:var(--kd-muted);overflow-wrap:anywhere}
+#credits summary{cursor:pointer;color:var(--kd-accent)}
+#credits p{font-size:inherit;max-width:none}
+#dashboard:has(#mode [value=open]:checked) #nameA:before,.second:before{content:"";display:inline-block;width:8px;height:8px;margin-right:6px;background:var(--kd-accent);border-radius:50%}
+.second:before{background:var(--kd-amber);border-radius:0}
+#chart rect{cursor:pointer}

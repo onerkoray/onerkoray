@@ -2,15 +2,16 @@
 <div class="dash-head"><div><div class="label">Research snapshot · 0.9.0</div>
 <h1>Global Indicator Revision Database</h1></div>
 <button id="openZip">Open R7 ZIP ↑</button><input hidden type="file" accept=".zip,application/zip" id="zip"></div>
-<p id="feedback" role="status">Open a main or IMF WEO package for country-level queries. Files stay in this tab.</p>
+<p id="feedback" role="status">Explore open data directly. Optional R7 files stay in this tab.</p>
 <div class="panel">
 <div class="query">
 <label>Analysis<select id="mode">
-<option value="lag">ILO → World Bank · lag</option>
+<option value="open">Compare revisions</option><option value="lag">ILO → World Bank · lag</option>
 <option value="coverage">Editions by year</option>
 </select></label>
 <label><span id="indicatorLabel">Indicator</span><select id="indicator"></select></label>
-<label hidden>Track · area<select id="area"></select></label>
+<label hidden><span id="nameA">Track · area</span><select id="area"></select></label>
+<label hidden><span class="second">Compare with</span><select id="peer"></select></label>
 <label hidden>Reference year<select id="year"></select></label>
 <button id="clearFile" hidden>Unload file</button>
 </div>
@@ -19,4 +20,4 @@
 <div class="reading"><div class="label" id="readTitle"></div><strong id="big"></strong><div id="flow"></div><small id="detail"></small></div></div>
 <div class="caption"><span id="note"></span><a id="method" href="https://github.com/onerkoray/gird/blob/949a22e/docs/V9.md">Method ↗</a></div>
 <div class="scrolltable"><table><thead></thead><tbody></tbody></table></div>
-</div></div></section>
+</div><details hidden id="credits"></details></div></section>
