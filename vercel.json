@@ -31,11 +31,30 @@
         }
       ],
       "destination": "/gird/index.html"
+    },
+    {
+      "source": "/",
+      "destination": "/directory.html"
+    },
+    {
+      "source": "/index.html",
+      "destination": "/directory.html"
     }
   ],
   "redirects": [
     {
       "source": "/gird",
+      "has": [
+        {
+          "type": "host",
+          "value": "oss.korayoner.dev"
+        }
+      ],
+      "destination": "https://gird.korayoner.dev/",
+      "permanent": false
+    },
+    {
+      "source": "/gird/",
       "has": [
         {
           "type": "host",

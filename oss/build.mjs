@@ -1,6 +1,6 @@
 import { installation, downloadTag } from "../site-kit/packages.mjs";
 import { FAMILY, HUB, tile, regions, config, esc, faviconSvg, iconKey } from "../site-kit/kit.mjs";
-import { readFileSync, writeFileSync, cpSync, mkdirSync } from "node:fs";
+import { readFileSync, writeFileSync, cpSync, rmSync, mkdirSync } from "node:fs";
 import assert from "node:assert/strict";
 
 const cfg = config("oss");
@@ -72,6 +72,8 @@ for(const name of ['favicon.ico','favicon-96.png','apple-touch-icon.png','og.png
 for(const name of ['directory.js','directory.css']) cpSync('oss/'+name,'dist/'+name);
 cpSync('site-kit/kit.css','dist/kit.css');
 writeFileSync('dist/favicon.svg',faviconSvg(cfg));
-writeFileSync('dist/index.html',html);
+// A static root index would shadow the host-specific rewrite.
+rmSync('dist/index.html', {force:true});
+writeFileSync('dist/directory.html',html);
 
 await import("./gird/build.mjs");
