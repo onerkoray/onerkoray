@@ -67,3 +67,13 @@ test("binary downloads stay separate from registry installs and data releases",(
     if (p.sql) assert(section.includes('aria-controls="'+p.id+'-sql"'));
   }
 });
+
+test("GIRD lists the public edition metadata without bundling the data",()=>{
+  const page=readFileSync("dist/gird/index.html","utf8");
+  assert.equal((page.match(/class="track"/g)||[]).length,38);
+  assert.equal((page.match(/<li><time>/g)||[]).length,369);
+  assert(page.includes('WDI-2026-07') && page.includes('ILO_UNE'));
+  assert(page.includes('href="/gird/explorer.css"') && page.includes('src="/gird/explorer.js"'));
+  assert(!/zenodo.org\/uploads|\.sqlite["']|\.zip["']/.test(page));
+  assert(page.includes('href="'+HUB.url+'"'));
+});

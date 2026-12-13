@@ -73,3 +73,5 @@ for(const name of ['directory.js','directory.css']) cpSync('oss/'+name,'dist/'+n
 cpSync('site-kit/kit.css','dist/kit.css');
 writeFileSync('dist/favicon.svg',faviconSvg(cfg));
 writeFileSync('dist/index.html',html);
+
+await import("./gird/build.mjs");
