@@ -1,7 +1,7 @@
 {
   "id": "gird",
   "title": "GIRD · Global Indicator Revision Database",
-  "description": "Explore 369 edition records across 38 tracks and trace revisions to international statistics.",
-  "brand_href": "https://oss.korayoner.dev/gird/",
-  "csp": "default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'"
+  "description": "Chart publication lags, browse 369 edition records and compare indicator values locally with a GIRD R7 ZIP.",
+  "brand_href": "https://gird.korayoner.dev/",
+  "csp": "default-src 'none'; style-src 'self'; script-src 'self'; worker-src 'self'; connect-src 'none'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'"
 }

@@ -20,5 +20,30 @@
         }
       ]
     }
+  ],
+  "rewrites": [
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "gird.korayoner.dev"
+        }
+      ],
+      "destination": "/gird/index.html"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/gird",
+      "has": [
+        {
+          "type": "host",
+          "value": "oss.korayoner.dev"
+        }
+      ],
+      "destination": "https://gird.korayoner.dev/",
+      "permanent": false
+    }
   ]
 }

@@ -16,9 +16,9 @@ paint();
 system.onchange = paint;
 theme.hidden = false;
 
-const input = document.querySelector('input');
+const input = document.querySelector('.filters input');
 const tracks = [...document.querySelectorAll('.track')];
-const status = document.querySelector('[role=status]');
+const status = document.querySelector('.filters [role=status]');
 function filter() {
   const term = input.value.trim().toLowerCase();
   let count = 0, records = 0;
