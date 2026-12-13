@@ -72,6 +72,6 @@ ${list}
 <nav><a href="${source}#start-with-the-source">Client setup ↗</a><a href="${blob}docs/V9.md">Source lineage ↗</a><a href="${blob}CITATION.cff">Citation ↗</a></nav></section>
 </main>${foot}</body></html>`;
 mkdirSync("dist/gird",{recursive:true});
-for(const file of ["explorer.css","explorer.js","dashboard.js","reader.js","dashboard.css"]) copyFileSync("oss/gird/"+file,"dist/gird/"+file);
+for(const file of ["explorer.css","explorer.js","dashboard.js","reader.js","dashboard.css","compare.mjs"]) copyFileSync("oss/gird/"+file,"dist/gird/"+file);
 writeFileSync("dist/gird/favicon.svg",faviconSvg(cfg));
 writeFileSync("dist/gird/index.html",page);

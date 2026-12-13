@@ -78,7 +78,7 @@ test("GIRD lists the public edition metadata without bundling the data",()=>{
   assert(page.includes('href="'+HUB.url+'"'));
 });
 test("GIRD only joins comparable adjacent releases",async()=>{
-  const {step}=await import("./gird/compare.mjs");
+  const {step}=await import("../dist/gird/compare.mjs");
   const a={seq:1,context:"a"}, b={seq:2,context:"a"};
   const rule={policy:"within_track",note:"Require matching context IDs."};
   assert.equal(step(a,b,rule),"");
