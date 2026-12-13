@@ -6,7 +6,7 @@ import {join} from "node:path";
 import {tmpdir} from "node:os";
 import {config, FAMILY, HUB, regions} from "../site-kit/kit.mjs";
 
-const html = readFileSync("dist/index.html", "utf8");
+const html = readFileSync("dist/directory.html", "utf8");
 test("every entry has a detail section, site, repository and return path",()=>{
   for(const p of FAMILY){
     assert.equal(html.split('<section id="'+p.id+'"').length,2);
