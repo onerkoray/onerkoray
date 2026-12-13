@@ -1,5 +1,5 @@
 import {step} from './compare.mjs';
-// The public examples use published study results and manifest dates only.
+import iso2 from './regions.mjs';
 const byId = id=>document.getElementById(id);
 const [mode,indicator,area,year,chart,feedback,zip] =
   ['mode','indicator','area','year','chart','feedback','zip'].map(byId);
@@ -31,28 +31,36 @@ function draw(){
   const width=Math.max(230,chart.clientWidth), h=205;
   chart.replaceChildren();
   chart.setAttribute('viewBox','0 0 '+width+' '+h);
-  const values=points.map(r=>r.value);
+  const values=points.flatMap(r=>[r.value,r.peer]).filter(v=>v!=null);
   let lo=Math.min(...values), hi=Math.max(...values);
-  if(mode.value!=='local') lo=0;
+  if(['lag','coverage'].includes(mode.value)) lo=0;
   if(lo===hi){const pad=Math.abs(lo)*.01||1;lo-=pad;hi+=pad}
-  const left=mode.value==='local'?78:38;
+  const left=['local','open'].includes(mode.value)?72:38;
   const X=i=>left+(width-left-18)*(points.length===1 ? 0.5 : i/(points.length-1));
   const Y=v=>15+155*(hi-v)/(hi-lo);
   for(let i=0;i<=4;i++){
     const v=lo+(hi-lo)*i/4,y=Y(v);
     svg('line',{x1:left,x2:width-12,y1:y,y2:y,stroke:'var(--kd-line2)'});
-    svg('text',{x:left-8,y:y+4,'text-anchor':'end'},Number(v.toPrecision(4)).toString());
+    svg('text',{x:left-8,y:y+4,'text-anchor':'end'},String(+v.toPrecision(Math.min(9,Math.max(4,3+Math.ceil(Math.log10(Math.max(Math.abs(hi),Math.abs(lo))/(hi-lo))))))));
   }
   const stride=Math.max(1,Math.ceil(points.length*67/(width-left)));
   points.forEach((r,i)=>{
     const x=X(i),y=Y(r.value);
-    if(i && r.join) svg('line',{x1:X(i-1),x2:x,y1:Y(values[i-1]),y2:y,stroke:'var(--kd-accent)','stroke-width':2});
+    if(i&&r.peer!=null&&r.joinPeer)svg('line',{x1:X(i-1),x2:x,y1:Y(points[i-1].peer),y2:Y(r.peer),stroke:'var(--kd-amber)','stroke-width':2,'stroke-dasharray':'5 3'});
+    if(i && r.value!=null && r.join) svg('line',{x1:X(i-1),x2:x,y1:Y(points[i-1].value),y2:y,stroke:'var(--kd-accent)','stroke-width':2});
     if(i===selection) svg('line',{x1:x,x2:x,y1:9,y2:174,stroke:'var(--kd-amber)','stroke-dasharray':'3 4'});
-    if(i===0||i===points.length-1||(!(i%stride)&&i<points.length-stride+1))
+    if(i===0||i===points.length-1||(!(i%stride)&&i<points.length-stride))
       svg('text',{x,y:193,'text-anchor':i===0?'start':i===points.length-1?'end':'middle'},r.axis);
   });
   points.forEach((r,i)=>{
-    const dot=svg('circle',{cx:X(i),cy:Y(r.value),r:i===selection?6:3.5,fill:i===selection?'var(--kd-amber)':'var(--kd-accent)'});
+    if(r.peer!=null){
+      const peer=svg('rect',{x:X(i)-4,y:Y(r.peer)-4,width:8,height:8,fill:'var(--kd-amber)'});
+      peer.onclick=()=>select(i);
+      const tip=document.createElementNS(peer.namespaceURI,'title');
+      tip.textContent=r.cells.join(' · ');peer.append(tip);
+    }
+    if(r.value==null)return;
+    const dot=svg('circle',{cx:X(i),cy:Y(r.value),r:i===selection?6:3.5,fill:'var(--kd-accent)'});
     dot.onclick=()=>select(i);
     const tip=document.createElementNS(dot.namespaceURI,'title');
     tip.textContent=r.cells.join(' · ');
@@ -148,28 +156,124 @@ function busy(){
   put('feedback','Reading in this tab…');
 }
 function query(data){busy();worker.postMessage(data)}
+const compare=byId('peer'), credits=byId('credits');
+const catalog={
+  GCP_FOSSIL_CO2:['Fossil CO₂','Mt CO₂','Global Carbon Project','Total fossil emissions, not per capita.'],
+  PWT_POP:['Population','million people','Penn World Table','Historical population estimates.'],
+  gini_disp:['Gini · disposable income','Gini points','SWIID','Disposable income. Summary estimates without uncertainty draws.'],
+  gini_mkt:['Gini · market income','Gini points','SWIID','Market income. Summary estimates without uncertainty draws.']
+};
+let published,request=0;
+const regions=new Intl.DisplayNames(['en'],{type:'region'});
+// Display ISO names where supplied, retaining the original area codes as keys.
+function countries(el,codes,preferred){
+  options(el,codes,preferred);
+  for(const opt of el.options){
+    const iso=iso2[opt.value];
+    if(iso) opt.textContent=regions.of(iso)+' · '+opt.value;
+  }
+}
+async function openSeries(){
+  const id=indicator.value,key=++request;
+  byId('results').hidden=credits.hidden=true;
+  for(const el of [area,compare,year]) el.disabled=true;
+  put('feedback','Opening '+catalog[id][0]+'…');
+  try{
+    const pack=await import('./open/'+id+'.mjs');
+    if(key!==request)return;
+    published=pack;
+    const codes=Object.keys(pack.values);
+    countries(area,codes,codes.includes(area.value)?area.value:'TUR');
+    countries(compare,['None',...codes],compare.value||'DEU');
+    for(const el of [area,compare,year]) el.disabled=false;
+    const [label,unit,producer]=catalog[id];
+    const zero=producer==='SWIID';
+    const link=(caption,url)=>{const a=document.createElement('a');a.href=url;a.textContent=caption;return a};
+    const summary=document.createElement('summary');
+    summary.textContent=producer+' · '+(zero?'CC0 1.0':'CC BY 4.0')+' · Sources and credits';
+    credits.replaceChildren(summary,'Selected, harmonised and reshaped by Koray Öner for GIRD 0.9.0. ',
+      link(zero?'SWIID figures · CC0':'Source data · CC BY 4.0',zero?'https://creativecommons.org/publicdomain/zero/1.0/':'https://creativecommons.org/licenses/by/4.0/'),
+      ' · ',link('GIRD selection · CC BY 4.0','https://creativecommons.org/licenses/by/4.0/'));
+    if(zero) credits.append(' · ',link('Solt (2020)','https://doi.org/10.1111/ssqu.12795'),' · Historical estimates for revision research, not multiple-imputation inference.');
+    for(const [edition,date,credit,url] of pack.editions){
+      const line=document.createElement('p');
+      line.append(link(edition,url),' · ',credit);
+      credits.append(line);
+    }
+    credits.hidden=false;
+    put('feedback',producer+' · '+codes.length+' areas · '+pack.editions.length+' editions. Select a reference year to trace revisions.');
+    updateYears();
+  }catch(error){
+    if(key===request) put('feedback','Series unavailable. Select another indicator or reload to retry.');
+  }
+}
+function updateYears(){
+  const years=Object.keys(published.values[area.value]).reverse();
+  options(year,years,year.value||'2019');
+  if(compare.value===area.value)compare.value='None';
+  for(const o of compare.options)o.disabled=o.value===area.value;
+  showSeries();
+}
+function showSeries(){
+  const a=area.value,b=compare.value,y=year.value;
+  const other=b!=='None', [label,unit,producer,note]=catalog[indicator.value];
+  const first=published.values[a][y],second=published.values[b]?.[y]||[];
+  const diff=(v,w)=>v==null||w==null?'—':fmt(+(v-w).toPrecision(10));
+  const rows=[];
+  published.editions.forEach(([edition,date],i)=>{
+    const v=first[i],w=second[i];
+    if(v==null&&(!other||w==null))return;
+    const delta=diff(v,first[i-1]),gap=diff(v,w);
+    rows.push({
+      value:v==null?null:+v,peer:other&&w!=null?+w:null,
+      axis:edition.replace('SWIID-','v').replace('PWT-','v').replace('GCB',''),
+      join:i>0&&first[i-1]!=null,joinPeer:i>0&&second[i-1]!=null,
+      title:edition+' · '+y,big:v==null?'—':fmt(v),
+      flow:other?[a+' · '+(v??'—'),b+' · '+(w??'—')]:[a+' · '+unit,'Revision · '+delta],
+      detail:other?a+' − '+b+' · '+gap+' '+unit:date+' · '+unit,
+      cells:[edition,date,v??'—',delta,...(other?[w??'—',diff(w,second[i-1]),gap]:[])]
+    });
+  });
+  render(label+' · '+y+' · '+unit,note+' Changes use consecutive editions only. A dash means no match.'+
+    (other&&!rows.some(r=>r.peer!==null&&r.value!==null)?' No common edition for these areas in '+y+'.':''),
+    ['Edition','Published',a,'Δ '+a,...(other?[b,'Δ '+b,a+' − '+b]:[])],rows);
+}
+compare.onchange=showSeries;
 function changeMode(){
+  request++;
+  credits.hidden=true;
+  const open=mode.value==='open';
+  compare.parentElement.hidden=!open;
+  put('nameA',open?'Area':'Track · area');
+  for(const el of [area,year]){el.disabled=false;el.parentElement.hidden=!(open||mode.value==='local')}
+  if(open){
+    put('indicatorLabel','Indicator');
+    options(indicator,Object.keys(catalog));
+    for(const o of indicator.options)o.textContent=catalog[o.value][0];
+    return openSeries();
+  }
+  put('feedback',mode.value==='local'?'Reading local file…':'Public study · No file required');
   const local=mode.value==='local';
   for(const el of [area,year]) el.parentElement.hidden=!local;
   put('indicatorLabel',local?'Series':mode.value==='lag'?'Indicator':'Track');
   options(indicator,local?series:mode.value==='lag'?['Unemployment','Labour force participation']:['All tracks',...[...tracksByName.keys()].sort()],local?'GCP_FOSSIL_CO2':'');
   indicator.onchange();
 }
-indicator.onchange=()=>mode.value==='local'?query({id:indicator.value}):publicView();
-area.onchange=()=>query({group:area.value});
-year.onchange=()=>query({group:area.value,year:year.value});
+indicator.onchange=()=>mode.value==='open'?openSeries():mode.value==='local'?query({id:indicator.value}):publicView();
+area.onchange=()=>mode.value==='open'?updateYears():query({group:area.value});
+year.onchange=()=>mode.value==='open'?showSeries():query({group:area.value,year:year.value});
 mode.onchange=changeMode;
 const help=feedback.textContent;
-function unload(){
+function unload(reopen=true){
   worker?.terminate();
   worker=meta=series=null;
   mode.querySelector('[value=local]')?.remove();
-  mode.value='lag';
+  mode.value='open';
   for(const el of [mode,indicator,area,year]) el.disabled=false;
   area.replaceChildren();year.replaceChildren();
   byId('clearFile').hidden=true;
   put('feedback',help);
-  changeMode();
+  if(reopen)changeMode();else request++;
 }
 byId('clearFile').onclick=unload;
 byId('openZip').onclick=()=>zip.click();
@@ -177,8 +281,8 @@ zip.onchange=()=>{
   const file=zip.files[0];
   if(!file) return;
   zip.value='';
-  unload();
-  function fail(message){unload();put('feedback',message)}
+  unload(false);
+  function fail(message){unload(false);mode.value='lag';changeMode();put('feedback',message)}
   if(!window.Worker||!window.DecompressionStream||!crypto.subtle) return fail('Local ZIP analysis needs a recent browser over HTTPS.');
   worker=new Worker('/gird/reader.js');
   worker.onerror=()=>fail('Could not read this package in this browser.');
