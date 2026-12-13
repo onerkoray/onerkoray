@@ -77,3 +77,17 @@ test("GIRD lists the public edition metadata without bundling the data",()=>{
   assert(!/zenodo.org\/uploads|\.sqlite["']|\.zip["']/.test(page));
   assert(page.includes('href="'+HUB.url+'"'));
 });
+test("GIRD only joins comparable adjacent releases",async()=>{
+  const {step}=await import("../dist/gird/compare.mjs");
+  const a={seq:1,context:"a"}, b={seq:2,context:"a"};
+  const rule={policy:"within_track",note:"Require matching context IDs."};
+  assert.equal(step(a,b,rule),"");
+  assert.equal(step(a,{...b,seq:3},rule),"Gap");
+  assert.equal(step(a,{...b,context:"b"},rule),"Context differs");
+  assert.equal(step({...a,projection:true},b,rule),"Current / forecast");
+  assert.equal(step(a,{...b,flag:"check"},rule),"Review");
+  assert.equal(step(a,b,{policy:"growth_only"}),"Restricted");
+  const page=readFileSync("dist/gird/index.html","utf8");
+  assert(page.includes('href="https://gird.korayoner.dev/"'));
+  assert(page.includes("connect-src 'none'"));
+});

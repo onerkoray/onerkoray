@@ -46,12 +46,15 @@ const page = `<!doctype html>
 <html lang="en"><head>
 ${head.replace('href="favicon.svg"','href="/gird/favicon.svg"').replaceAll('href="fonts/','href="/fonts/').replace('href="kit.css"','href="/kit.css"').replace(/<link rel="(icon|apple-touch-icon)" href="[^"]+\.(ico|png)"[^>]*>/g,"").replace(/<meta property="og:image[^>]*>/g,"").replace('summary_large_image','summary')}
 <link rel="stylesheet" href="/gird/explorer.css">
+<link rel="stylesheet" href="/gird/dashboard.css">
 <script defer src="/gird/explorer.js"></script>
+<script type="module" src="/gird/dashboard.js"></script>
 </head><body>
-<header>${brand}<nav><a href="/">All projects</a><a href="${source}">GitHub ↗</a><button id="theme" hidden aria-label="Switch theme">◐</button></nav></header>
+<header>${brand}<nav><a href="https://oss.korayoner.dev/">All projects</a><a href="${source}">GitHub ↗</a><button id="theme" hidden aria-label="Switch theme">◐</button></nav></header>
 <main>
-<section class="intro"><div><div class="label">Research snapshot · 0.9.0</div>
-<h1>Global Indicator<br>Revision Database</h1>
+${readFileSync('oss/gird/panel.html','utf8')}
+<section class="intro"><div><div class="label">Research notes</div>
+<h2>What changes between editions?</h2>
 <p>How much can an estimate change after publication? GIRD follows the same place and reference year across editions of international statistics.</p>
 <a href="${blob}docs/VINTAGES.md">How editions work ↗</a></div>
 <figure><figcaption>When country rankings change</figcaption>
@@ -59,7 +62,7 @@ ${head.replace('href="favicon.svg"','href="/gird/favicon.svg"').replaceAll('href
 ${[["Education spending",1137],["GDP",272]].map(([label,n])=>`<div class="measure">${label} <strong>${n.toLocaleString("en-US")} · ${(n/14535*100).toFixed(2)}%</strong></div><svg role="img" aria-label="${label} ranking reversals, scale zero to ten percent" viewBox="0 0 100 2"><rect width="100" height="2" fill="var(--kd-line2)"/><rect width="${n/14535*1000}" height="2" fill="var(--kd-${n===272?'amber':'accent'})"/></svg>`).join("")}
 <div class="axis"><span>0%</span><span>5%</span><span>10%</span></div><small>Per person · 171 economies · <a href="${blob}docs/MACRO.md">ICP study ↗</a></small></figure></section>
 <section><h2>Edition explorer</h2>
-<p>Browse publication dates and source identifiers for 147 series across 13 domains. This index contains metadata only. The full snapshot has 6,929,788 observations.</p>
+<p>Browse publication dates and source identifiers for 147 series across 13 domains. This edition index contains metadata only. The full snapshot has 6,929,788 observations.</p>
 <div class="filters" hidden><input type="search" placeholder="Search by name, code or edition" aria-label="Search editions"><button id="reset">Reset</button><span role="status"></span></div>
 <div class="labels"><span>Collection</span><span>Track</span><span>Period</span><span>Records</span></div>
 ${list}
@@ -69,6 +72,6 @@ ${list}
 <nav><a href="${source}#start-with-the-source">Client setup ↗</a><a href="${blob}docs/V9.md">Source lineage ↗</a><a href="${blob}CITATION.cff">Citation ↗</a></nav></section>
 </main>${foot}</body></html>`;
 mkdirSync("dist/gird",{recursive:true});
-for(const file of ["explorer.css","explorer.js"]) copyFileSync("oss/gird/"+file,"dist/gird/"+file);
+for(const file of ["explorer.css","explorer.js","dashboard.js","reader.js","dashboard.css","compare.mjs"]) copyFileSync("oss/gird/"+file,"dist/gird/"+file);
 writeFileSync("dist/gird/favicon.svg",faviconSvg(cfg));
 writeFileSync("dist/gird/index.html",page);
