@@ -213,8 +213,7 @@ function agriculture(){
 export function analysis(){
   const co=pair(carbon,'GCB2025v15','GCB2026v11'),gi=pair(gini,'SWIID-9.91','SWIID-9.92');
   const revised=co.filter(r=>r[3]>0).length;
-  return `<div class="lead"><div class="label">GIRD · Selected series / R8</div>
-<h1>How estimates change</h1>
+  return `<div class="lead"><h1>How estimates change</h1>
 <p>Nine visual studies of economic and environmental indicators. Compare successive estimates, trace changes in rankings and explore how measurement choices affect the results.</p>
 <nav id="figures" aria-label="Figures">${['Growth','Carbon','Inequality','Methane','Prices','Jobs','Output','Debt','Farming'].map((s,i)=>'<a href="#'+s.toLowerCase()+'">0'+(i+1)+' · '+s+'</a>').join('')}</nav></div>
 ${outlook()}
