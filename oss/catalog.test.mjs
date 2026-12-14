@@ -73,6 +73,11 @@ test("GIRD lists the public edition metadata without bundling the data",()=>{
   assert.equal((page.match(/class="track"/g)||[]).length,38);
   assert.equal((page.match(/<li><time>/g)||[]).length,369);
   assert(page.includes('WDI-2026-07') && page.includes('ILO_UNE'));
+  for (const link of [
+    'https://doi.org/10.5281/zenodo.25162320',
+    'https://zenodo.org/records/25162320/files/GIRD-0.9.0-main-r8.zip?download=1',
+    'https://zenodo.org/records/25162320/files/GIRD-0.9.0-main-r8-NOTICES.txt?download=1'
+  ]) assert(page.includes('href="'+link+'"'));
   assert(page.includes('href="/gird/explorer.css"') && page.includes('src="/gird/explorer.js"'));
   assert(!/zenodo.org\/uploads|\.sqlite["']|\.zip["']/.test(page));
   assert(page.includes('href="'+HUB.url+'"'));

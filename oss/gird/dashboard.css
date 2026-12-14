@@ -2,6 +2,7 @@
 #dashboard h1{font-size:clamp(24px,3vw,34px);margin-bottom:0}
 .dash-head,.query,.caption{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between}
 #openZip{color:var(--kd-accent);border-color:var(--kd-accent);background:var(--kd-accent-bg);font-weight:600}
+.release-links{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px;font-size:14px}
 #feedback{max-width:none;margin:12px 0 20px}
 .panel{border:1px solid var(--kd-line2);border-radius:10px;overflow:hidden}
 .query,.caption,thead,.reading{background:var(--kd-panel)}
