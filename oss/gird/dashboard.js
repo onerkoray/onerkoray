@@ -1,3 +1,4 @@
+import {additional,asGrowth,labourRows} from './additional.mjs';
 import {bank,terms,aggregates,screen} from './worldbank.mjs';
 import {step} from './compare.mjs';
 import iso2 from './regions.mjs';
@@ -186,7 +187,7 @@ for(const [gas,label] of [['CH4','CH₄'],['N2O','N₂O']]){
     ];
   }
 }
-Object.assign(catalog,bank);
+Object.assign(catalog,additional,bank);
 let published,request=0;
 const regions=new Intl.DisplayNames(['en'],{type:'region'});
 // Display ISO names where supplied, retaining the original area codes as keys.
@@ -204,7 +205,8 @@ async function openSeries(){
   for(const el of [area,compare,year]) el.disabled=true;
   put('feedback','Opening '+catalog[id][0]+'…');
   try{
-    const pack=await import('./open/'+id+'.mjs');
+    const raw=await import('./open/'+id+'.mjs');
+    const pack=['MPD_PC_2011','PWT_RGDPNA'].includes(id)?asGrowth(raw):raw;
     if(key!==request)return;
     published=pack;
     const codes=Object.keys(pack.values);
@@ -235,8 +237,21 @@ async function openSeries(){
       line.append(link(edition,url),' · ',credit);
       credits.append(line);
     }
+    if(pack.bibliography){
+      credits.append(' Original papers from the Maddison source sheets, including earlier studies. Cite the applicable papers with any graph or small-country selection.');
+      for(const [name,refs] of Object.entries(pack.bibliography)){
+        const section=document.createElement('details'),heading=document.createElement('summary');
+        heading.textContent=name;
+        section.append(heading);
+        for(const ref of refs){
+          const line=document.createElement('p');line.textContent=ref;section.append(line);
+        }
+        credits.append(section);
+      }
+    }
     credits.hidden=false;
-    put('feedback',producer+' · '+codes.length+' areas · '+pack.editions.length+' editions. Select a reference year to trace revisions.');
+    if(producer==='ILOSTAT')put('feedback','© International Labour Organization 2023 · ILOSTAT · November 2023 modelled estimates. The ILO did not prepare, review or endorse this selection. The compiler is responsible for its presentation and accuracy.');
+    else put('feedback',producer+' · '+codes.length+' areas · '+pack.editions.length+' editions. Select a reference year to trace revisions.');
     updateYears();
   }catch(error){
     if(key===request) put('feedback','Series unavailable. Select another indicator or reload to retry.');
@@ -252,11 +267,19 @@ function updateYears(){
 function showSeries(){
   const a=area.value,b=compare.value,y=year.value;
   const other=b!=='None', [label,unit,producer,note]=catalog[indicator.value];
+  if(producer==='ILOSTAT'){
+    return render(label+' · through '+y+' (%)','One model edition. Changes are year to year in percentage points (pp), not revisions. Recent years may include projections.',
+      ['Year',a,'Δ pp',...(other?[b,'Δ pp',a+' − '+b+' (pp)']:[])],labourRows(published.values,a,b,y,fmt));
+  }
+  const interval=(code,i)=>{
+    const pair=published.bounds?.[code]?.[y]?.[i];
+    return pair?pair.join('–'):'—';
+  };
   const first=published.values[a][y],second=published.values[b]?.[y]||[];
   const diff=(v,w)=>v==null||w==null?'—':fmt(+(v-w).toPrecision(10));
   const rows=[];
   const rules=screen(published,indicator.value,y);
-  const pp=indicator.value==='GEP_GDP';
+  const pp=indicator.value==='GEP_GDP'||published.growth;
   published.editions.forEach(([edition,date],i)=>{
     const v=first[i],w=second[i];
     if(v==null&&(!other||w==null))return;
@@ -272,12 +295,15 @@ function showSeries(){
       title:edition+tag+' · '+y,big:v==null?'—':fmt(v),
       flow:other?[a+' · '+(v??'—'),b+' · '+(w??'—')]:[a+' · '+unit,'Revision · '+delta],
       detail:other&&rules.gap?a+' − '+b+' · '+gap+' '+(pp?'pp':unit):date+' · '+unit,
-      cells:[edition+tag,date,v??'—',delta,...(other?[w??'—',joinPeer?diff(w,second[i-1]):'—',...(rules.gap?[gap]:[])]:[])]
+      cells:[edition+tag,date,v??'—',delta,...(other?[w??'—',joinPeer?diff(w,second[i-1]):'—',...(rules.gap?[gap]:[])]:[]),
+        ...(published.bounds?[interval(a,i),...(other?[interval(b,i)]:[])]:[])]
     });
   });
-  render(label+' · '+y+' · '+unit,note+' Changes use consecutive editions only. A dash means no match.'+
+  const explanation=published.bounds?'Best estimates with reported low–high ranges. Out-of-range estimates omitted. Missing records do not mean zero.':note;
+  render(label+' · '+y+' · '+unit,explanation+(published.growth?' Differences in percentage points.':'')+' Changes use consecutive editions only. A dash means no match.'+
     (other&&!rows.some(r=>r.peer!==null&&r.value!==null)?' No common edition for these areas in '+y+'.':''),
-    ['Edition','Published',a,'Δ '+a,...(other?[b,'Δ '+b,...(rules.gap?[a+' − '+b]:[])]:[])],rows);
+    ['Edition','Published',a,'Δ '+a,...(other?[b,'Δ '+b,...(rules.gap?[a+' − '+b]:[])]:[]),
+      ...(published.bounds?[a+' range',...(other?[b+' range']:[])]:[])],rows);
   if(published.tracks){
     byId('method').href=terms;
     put('method','World Bank terms ↗');
