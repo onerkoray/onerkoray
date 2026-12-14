@@ -1,7 +1,7 @@
 import {installation, downloadTag} from "../site-kit/packages.mjs";
 import {test} from "node:test";
 import assert from "node:assert/strict";
-import {mkdtempSync, rmdirSync, readFileSync, rmSync, writeFileSync} from "node:fs";
+import {readdirSync, mkdtempSync, rmdirSync, readFileSync, rmSync, writeFileSync} from "node:fs";
 import {join} from "node:path";
 import {tmpdir} from "node:os";
 import {config, FAMILY, HUB, regions} from "../site-kit/kit.mjs";
@@ -350,4 +350,16 @@ test("1912 route comparisons use whole words and one fixed charge per message", 
   assert.equal(money(1),"½d");
   assert.equal(share(route("UK4"),10,wages[1]),"142.86%");
   assert.equal(capacity(route("UK4"),wages[0]),9);
+});
+test("AGC atlas distinguishes changed pairs, quoted fields and missing values",async()=>{
+  const {csv,changes,openArchive}=await import("../dist/agc/archive.mjs");
+  const rows=csv('edition,a,b,field\n1,"Port, West",B,\n2,B,"Port, West",0\n1,C,D,3\n2,E,F,8');
+  assert.equal(rows[0].field,"");
+  assert.equal(rows[1].field,"0");
+  assert.deepEqual(changes(rows,1,2).map(x=>x.state),["Both","A only","B only"]);
+  await assert.rejects(openArchive(new Blob(["invalid"])));
+  const html=readFileSync("dist/agc/atlas.html","utf8");
+  assert(html.includes('href="https://agc.korayoner.dev/atlas"'));
+  assert(!html.includes("loaded({"));
+  assert(!readdirSync("dist/agc").some(n=>/\.(csv|zip|sqlite|exe)$/.test(n)));
 });

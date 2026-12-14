@@ -1,0 +1,33 @@
+<main>
+<div class="headline"><div><h1>World telegraph atlas</h1>
+<p>Trace the connections that carried messages across continents.</p></div>
+<div id="loader"><label class="load">Open AGC ZIP<input type="file" accept=".zip" id="zip"></label>
+<button id="clear" hidden>Close archive</button>
+<small id="message" role="status">Optional · 0.12.1 · stays in this tab</small></div></div>
+<div id="views" aria-label="Atlas views">
+<button data-view="history">Milestones</button>
+<button data-view="world" disabled>World inventory</button>
+<button data-view="network" disabled>Network change</button>
+<button data-view="traffic" disabled>Telegram counts</button>
+<button data-view="sector" disabled>Cable shares</button>
+</div>
+<p id="guide">Open the original AGC 0.12.1 research ZIP to explore four additional views. No data is uploaded.</p>
+<div id="controls"></div>
+<div id="visual">
+<section class="plate">
+<div class="tools"><h2 id="heading"></h2><span id="range"></span></div>
+<svg id="map" viewBox="0 0 1080 540" role="img" aria-labelledby="heading"></svg>
+<div id="chart"></div>
+<div id="key"></div>
+</section>
+<section id="insight" aria-live="polite"></section>
+</div>
+<div id="caption"></div>
+<section class="tablebox"><div class="tools"><h2 id="title"></h2><span id="count"></span><input type="search" id="search" placeholder="Filter rows" aria-label="Filter table"></div>
+<div class="scroll"><table><thead></thead><tbody></tbody></table></div></section>
+<details id="about"><summary>Sources and interpretation</summary>
+<p>Milestones are selected events. An earlier connection may have failed or been replaced. The diagram does not reconstruct a working network for a given date. Curves connect approximate locations, without tracing actual cable paths. Land is simplified from <a href="https://www.naturalearthdata.com/about/terms-of-use/">Natural Earth 1:50m</a>. No political boundaries are shown.</p>
+<p>The local archive adds a selected 1892 inventory from U.S. Hydrographic Office No. 103, samples from the Journal télégraphique, and domestic traffic from historical telegraph statistics. See the archive’s source manifests and METHODS.md before citing a figure. Coordinates include area estimates and proxies. GeoNames · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+<p>1912 rates · Contains Parliamentary information licensed under the <a href="https://www.parliament.uk/site-information/copyright-parliament/open-parliament-licence/">Open Parliament Licence v3.0</a>. <a href="/tariffs#sources">Tariff methods and sources</a>.</p>
+</details>
+</main>
