@@ -107,6 +107,59 @@ test("GIRD public data stays within the reviewed R7 subset",async()=>{
     allowed['EDGAR_CH4_'+sector]=[4,ch4];
     allowed['EDGAR_N2O_'+sector]=[4,n2o];
   }
+  const {bank,aggregates}=await import('../dist/gird/worldbank.mjs');
+  const counts={
+    "DT.DOD.DECT.CD": 67811,
+    "DT.DOD.DPPG.CD": 67689,
+    "DT.DOD.MLAT.CD": 67332,
+    "GEP_GDP": 2860,
+    "ICP_AIC_PLI": 695,
+    "ICP_AIC_PPP": 2176,
+    "ICP_AIC_PPP_PC": 695,
+    "ICP_AIC_PPP_TOTAL": 695,
+    "ICP_AIC_USD_PC": 696,
+    "ICP_AIC_USD_TOTAL": 696,
+    "ICP_EDUCATION_PLI": 695,
+    "ICP_EDUCATION_PPP": 700,
+    "ICP_EDUCATION_PPP_PC": 695,
+    "ICP_EDUCATION_PPP_TOTAL": 695,
+    "ICP_EDUCATION_USD_PC": 696,
+    "ICP_EDUCATION_USD_TOTAL": 696,
+    "ICP_GDP_PLI": 754,
+    "ICP_GDP_PPP": 2615,
+    "ICP_GDP_PPP_PC": 754,
+    "ICP_GDP_PPP_TOTAL": 754,
+    "ICP_GDP_USD_PC": 754,
+    "ICP_GDP_USD_TOTAL": 754,
+    "ICP_HEALTH_PLI": 695,
+    "ICP_HEALTH_PPP": 700,
+    "ICP_HEALTH_PPP_PC": 695,
+    "ICP_HEALTH_PPP_TOTAL": 695,
+    "ICP_HEALTH_USD_PC": 696,
+    "ICP_HEALTH_USD_TOTAL": 696,
+    "PIP_GROUP_2017": 30,
+    "PIP_GROUP_2021": 30,
+    "PIP_LINEUP_2017": 651,
+    "PIP_LINEUP_2021": 651,
+    "PIP_headcount_2017_consumption": 2856,
+    "PIP_headcount_2017_income": 4545,
+    "PIP_headcount_2021_consumption": 2856,
+    "PIP_headcount_2021_income": 4545,
+    "PIP_poverty_gap_2017_consumption": 2856,
+    "PIP_poverty_gap_2017_income": 4545,
+    "PIP_poverty_gap_2021_consumption": 2856,
+    "PIP_poverty_gap_2021_income": 4545,
+    "PIP_poverty_severity_2017_consumption": 2856,
+    "PIP_poverty_severity_2017_income": 4545,
+    "PIP_poverty_severity_2021_consumption": 2856,
+    "PIP_poverty_severity_2021_income": 4545,
+    "WDI_SI_POV_GINI": 26366
+};
+  assert.deepEqual(Object.keys(bank).sort(),Object.keys(counts).sort());
+  for(const [id,n] of Object.entries(counts)){
+    const size=id.startsWith('DT.')?12:id.startsWith('ICP_')?2:id.startsWith('PIP_')?3:id==='GEP_GDP'?34:25;
+    allowed[id]=[size,n];
+  }
   const {readdirSync}=await import("node:fs");
   assert.deepEqual(readdirSync("dist/gird/open").sort(),Object.keys(allowed).map(s=>s+".mjs").sort());
   const {default:codes}=await import("../dist/gird/regions.mjs");
@@ -130,7 +183,7 @@ test("GIRD public data stays within the reviewed R7 subset",async()=>{
     }
     let seen=0;
     for(const [code,years] of Object.entries(values)){
-      assert(codes[code]);
+      assert(codes[code]||aggregates[code]);
       for(const row of Object.values(years)){
         assert.equal(row.length,size);
         for(const v of row)if(v!==null){assert(v!==""&&Number.isFinite(+v));seen++}
@@ -140,4 +193,27 @@ test("GIRD public data stays within the reviewed R7 subset",async()=>{
     if(id==="GCP_FOSSIL_CO2")assert.deepEqual(values.TUR[2019].slice(-2),["406.567763","407.722643"]);
     if(id==="PWT_POP")assert.equal(values.TUR[2019][0],null);
   }
+});
+
+test("World Bank comparison boundaries survive deployment",async()=>{
+  const {screen}=await import('../dist/gird/worldbank.mjs');
+  async function check(id,year){
+    const pack=await import('../dist/gird/open/'+id+'.mjs');
+    assert(pack.editions.every(e=>e[2].startsWith('The World Bank:')));
+    return screen(pack,id,year);
+  }
+  const ids=await check('DT.DOD.DECT.CD',2015);
+  assert.equal(ids.adjacent('TUR',3),false);
+  assert.equal(ids.adjacent('TUR',4),true);
+  const pip=await check('PIP_LINEUP_2017',2022);
+  assert.equal(pip.adjacent('CAN',1),false);
+  assert.equal(pip.adjacent('CAN',2),true);
+  assert.equal(pip.gap,false);
+  const gep=await check('GEP_GDP',2019);
+  assert(gep.projection(19));
+  assert(!gep.adjacent('TUR',20));
+  assert(gep.adjacent('TUR',21));
+  assert(!(await check('WDI_SI_POV_GINI',2010)).adjacent('TUR',15));
+  const currency=await check('ICP_GDP_PPP',2017);
+  assert(!currency.gap&&!currency.adjacent('TUR',1));
 });

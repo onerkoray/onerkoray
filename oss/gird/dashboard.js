@@ -1,3 +1,4 @@
+import {bank,terms,aggregates,screen} from './worldbank.mjs';
 import {step} from './compare.mjs';
 import iso2 from './regions.mjs';
 const byId = id=>document.getElementById(id);
@@ -86,7 +87,7 @@ function render(title,note,columns,rows,method){
   chart.setAttribute('aria-label',title+'. Values in table below.');
   put('note',note);
   byId('method').hidden=!method;
-  if(method) byId('method').href=method;
+  if(method){byId('method').href=method;put('method','Method ↗')}
   table.tHead.replaceChildren();
   table.tBodies[0].replaceChildren();
   const head=table.tHead.insertRow();
@@ -185,6 +186,7 @@ for(const [gas,label] of [['CH4','CH₄'],['N2O','N₂O']]){
     ];
   }
 }
+Object.assign(catalog,bank);
 let published,request=0;
 const regions=new Intl.DisplayNames(['en'],{type:'region'});
 // Display ISO names where supplied, retaining the original area codes as keys.
@@ -192,7 +194,8 @@ function countries(el,codes,preferred){
   options(el,codes,preferred);
   for(const opt of el.options){
     const iso=iso2[opt.value];
-    if(iso) opt.textContent=regions.of(iso)+' · '+opt.value;
+    if(aggregates[opt.value]) opt.textContent=aggregates[opt.value]+' · '+opt.value;
+    else if(iso) opt.textContent=regions.of(iso)+' · '+opt.value;
   }
 }
 async function openSeries(){
@@ -209,13 +212,19 @@ async function openSeries(){
     countries(compare,['None',...codes],compare.value||'DEU');
     for(const el of [area,compare,year]) el.disabled=false;
     const [label,unit,producer]=catalog[id];
-    const zero=producer==='SWIID';
+    const zero=producer==='SWIID',wb=producer==='World Bank';
+    if(id.endsWith('_PPP')){
+      compare.value='None';
+      compare.disabled=true;
+    }
     const link=(caption,url)=>{const a=document.createElement('a');a.href=url;a.textContent=caption;return a};
     const summary=document.createElement('summary');
-    summary.textContent=producer+' · '+(zero?'CC0 1.0':'CC BY 4.0')+' · Sources and credits';
+    summary.textContent=producer+' · '+(zero?'CC0 1.0':wb?'CC BY 4.0 + dataset terms':'CC BY 4.0')+' · Sources and credits';
     credits.replaceChildren(summary,'Selected, harmonised and reshaped by Koray Öner for GIRD 0.9.0. ',
       link(zero?'SWIID figures · CC0':'Source data · CC BY 4.0',zero?'https://creativecommons.org/publicdomain/zero/1.0/':'https://creativecommons.org/licenses/by/4.0/'),
       ' · ',link('GIRD selection · CC BY 4.0','https://creativecommons.org/licenses/by/4.0/'));
+    if(wb) credits.append(' · ',link('World Bank dataset terms',terms),
+      ' apply in full, including mediation and possible arbitration after 45 days. Credit the World Bank and providers listed below. Require all downstream recipients to retain and pass on the same attribution obligation. No endorsement. Area and series keys standardised, flagged observations omitted.');
     if(producer==='EDGAR') credits.append(' · European Commission, Joint Research Centre. EDGAR Community GHG database. Sector series selected from the 2023–2026 reports, with standardised identifiers and review flags excluded. IEA-EDGAR CO₂ is excluded.');
     if(producer==='PRIMAP-hist') credits.append(' · ',link('Gütschow et al. (2016)','https://doi.org/10.5194/essd-8-571-2016'),
       '. National totals from 1970. Identifiers and units standardised to gigagrams of each gas per year, not CO₂ equivalents. The licence covers only the ten archived editions below. ',
@@ -246,23 +255,34 @@ function showSeries(){
   const first=published.values[a][y],second=published.values[b]?.[y]||[];
   const diff=(v,w)=>v==null||w==null?'—':fmt(+(v-w).toPrecision(10));
   const rows=[];
+  const rules=screen(published,indicator.value,y);
+  const pp=indicator.value==='GEP_GDP';
   published.editions.forEach(([edition,date],i)=>{
     const v=first[i],w=second[i];
     if(v==null&&(!other||w==null))return;
-    const delta=diff(v,first[i-1]),gap=diff(v,w);
+    const join=rules.adjacent(a,i)&&first[i-1]!=null;
+    const joinPeer=other&&rules.adjacent(b,i)&&second[i-1]!=null;
+    const delta=join?diff(v,first[i-1]):'—',gap=rules.gap?diff(v,w):'—';
+    const tag=rules.projection(i)?' · current/forecast':'';
+    const tick=published.tracks?date.slice(0,7):edition;
     rows.push({
       value:v==null?null:+v,peer:other&&w!=null?+w:null,
-      axis:edition.replace('EDGAR-','').replace('PRIMAP-hist-','v').replace('SWIID-','v').replace('PWT-','v').replace('GCB',''),
-      join:i>0&&first[i-1]!=null,joinPeer:i>0&&second[i-1]!=null,
-      title:edition+' · '+y,big:v==null?'—':fmt(v),
+      axis:tick.replace('EDGAR-','').replace('PRIMAP-hist-','v').replace('SWIID-','v').replace('PWT-','v').replace('GCB',''),
+      join,joinPeer,
+      title:edition+tag+' · '+y,big:v==null?'—':fmt(v),
       flow:other?[a+' · '+(v??'—'),b+' · '+(w??'—')]:[a+' · '+unit,'Revision · '+delta],
-      detail:other?a+' − '+b+' · '+gap+' '+unit:date+' · '+unit,
-      cells:[edition,date,v??'—',delta,...(other?[w??'—',diff(w,second[i-1]),gap]:[])]
+      detail:other&&rules.gap?a+' − '+b+' · '+gap+' '+(pp?'pp':unit):date+' · '+unit,
+      cells:[edition+tag,date,v??'—',delta,...(other?[w??'—',joinPeer?diff(w,second[i-1]):'—',...(rules.gap?[gap]:[])]:[])]
     });
   });
   render(label+' · '+y+' · '+unit,note+' Changes use consecutive editions only. A dash means no match.'+
     (other&&!rows.some(r=>r.peer!==null&&r.value!==null)?' No common edition for these areas in '+y+'.':''),
-    ['Edition','Published',a,'Δ '+a,...(other?[b,'Δ '+b,a+' − '+b]:[])],rows);
+    ['Edition','Published',a,'Δ '+a,...(other?[b,'Δ '+b,...(rules.gap?[a+' − '+b]:[])]:[])],rows);
+  if(published.tracks){
+    byId('method').href=terms;
+    put('method','World Bank terms ↗');
+    byId('method').hidden=false;
+  }
 }
 compare.onchange=showSeries;
 function changeMode(){
@@ -274,8 +294,19 @@ function changeMode(){
   for(const el of [area,year]){el.disabled=false;el.parentElement.hidden=!(open||mode.value==='local')}
   if(open){
     put('indicatorLabel','Indicator');
-    options(indicator,Object.keys(catalog));
+    options(indicator,Object.keys(catalog).filter(id=>!bank[id]));
     for(const o of indicator.options)o.textContent=catalog[o.value][0];
+    const groups=new Map();
+    for(const [id,[label]] of Object.entries(bank)){
+      const prefix=label.split(' · ')[0];
+      if(!groups.has(prefix)){
+        const group=document.createElement('optgroup');
+        group.label='World Bank · '+prefix;
+        indicator.append(group);
+        groups.set(prefix,group);
+      }
+      groups.get(prefix).append(new Option(label,id));
+    }
     return openSeries();
   }
   put('feedback',mode.value==='local'?'Reading local file…':'Public study · No file required');
