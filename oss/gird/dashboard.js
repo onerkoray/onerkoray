@@ -163,6 +163,14 @@ const catalog={
   gini_disp:['Gini · disposable income','Gini points','SWIID','Disposable income. Summary estimates without uncertainty draws.'],
   gini_mkt:['Gini · market income','Gini points','SWIID','Market income. Summary estimates without uncertainty draws.']
 };
+for(const [gas,label] of [['CO2','CO₂'],['CH4','CH₄'],['N2O','N₂O']]){
+  for(const [scenario,priority] of [['HISTCR','country reports'],['HISTTP','third-party data']]){
+    catalog['PRIMAP_'+scenario+'_'+gas]=[
+      'PRIMAP · '+label+' · '+scenario,'Gg '+label+'/year','PRIMAP-hist',
+      scenario+' prioritises '+priority+'. National totals exclude land use, land-use change and forestry. Both scenarios fill gaps. Do not add them together.'
+    ];
+  }
+}
 let published,request=0;
 const regions=new Intl.DisplayNames(['en'],{type:'region'});
 // Display ISO names where supplied, retaining the original area codes as keys.
@@ -194,6 +202,9 @@ async function openSeries(){
     credits.replaceChildren(summary,'Selected, harmonised and reshaped by Koray Öner for GIRD 0.9.0. ',
       link(zero?'SWIID figures · CC0':'Source data · CC BY 4.0',zero?'https://creativecommons.org/publicdomain/zero/1.0/':'https://creativecommons.org/licenses/by/4.0/'),
       ' · ',link('GIRD selection · CC BY 4.0','https://creativecommons.org/licenses/by/4.0/'));
+    if(producer==='PRIMAP-hist') credits.append(' · ',link('Gütschow et al. (2016)','https://doi.org/10.5194/essd-8-571-2016'),
+      '. National totals from 1970. Identifiers and units standardised to gigagrams of each gas per year, not CO₂ equivalents. The licence covers only the ten archived editions below. ',
+      link('Current PRIMAP terms','https://primap.org/primap-hist/'));
     if(zero) credits.append(' · ',link('Solt (2020)','https://doi.org/10.1111/ssqu.12795'),' · Historical estimates for revision research, not multiple-imputation inference.');
     for(const [edition,date,credit,url] of pack.editions){
       const line=document.createElement('p');
@@ -226,7 +237,7 @@ function showSeries(){
     const delta=diff(v,first[i-1]),gap=diff(v,w);
     rows.push({
       value:v==null?null:+v,peer:other&&w!=null?+w:null,
-      axis:edition.replace('SWIID-','v').replace('PWT-','v').replace('GCB',''),
+      axis:edition.replace('PRIMAP-hist-','v').replace('SWIID-','v').replace('PWT-','v').replace('GCB',''),
       join:i>0&&first[i-1]!=null,joinPeer:i>0&&second[i-1]!=null,
       title:edition+' · '+y,big:v==null?'—':fmt(v),
       flow:other?[a+' · '+(v??'—'),b+' · '+(w??'—')]:[a+' · '+unit,'Revision · '+delta],
