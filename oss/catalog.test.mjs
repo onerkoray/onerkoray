@@ -286,3 +286,13 @@ test("ZIP reader isolates R8 decisions and refuses unknown archives",async()=>{
     assert.equal(step(a,b,meta),verified?'':'Review');
   }
 });
+
+test("GIRD analysis is standalone and cites the R8 observations",()=>{
+  const main=readFileSync("dist/gird/index.html","utf8");
+  assert.match(main,/href="\/analysis" target="_blank" rel="noopener"/);
+  const html=readFileSync("dist/gird/analysis.html","utf8");
+  assert(!html.includes('/dashboard.js'));
+  assert(html.includes('rel="canonical" href="https://gird.korayoner.dev/analysis"'));
+  for(const tag of ['<article ', '<svg role="img"', '<table ']) assert.equal(html.split(tag).length-1,4);
+  for(const fact of ['2020-06</th><td>−3.8%</td><td>−8.0%</td><td>−7.5%', 'China</th><td>10,713.51</td><td>10,674.80</td><td>−38.72', 'India</th><td>41.6</td><td>47.4</td><td>+5.8','India</th><td>19,500</td><td>28,600</td><td>9,100','10.5281/zenodo.25162320']) assert(html.includes(fact),fact);
+});

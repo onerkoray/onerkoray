@@ -1,0 +1,25 @@
+.lead{padding:34px 0 28px}
+.lead nav{margin-top:22px;gap:12px 24px;font:13px var(--kd-mono)}
+article{display:grid;grid-template-columns:34% 60%;gap:6%;padding:36px 0;border-block-start:1px solid var(--kd-line);align-items:start;scroll-margin-top:8px}
+article h2{margin:12px 0;font-size:clamp(24px,3vw,33px)}
+article p,.lead p{font-size:16px;line-height:1.65}
+figure svg{font:15px var(--kd-mono);margin:18px 0}
+figure details{border-top:1px solid var(--kd-line)}
+figure summary{display:block;color:var(--kd-accent);padding:12px 0 0}
+figure summary:hover{background:none;text-decoration:underline}
+figure summary::before{content:"+ ";font-family:var(--kd-mono)}
+figure details[open] summary::before{content:"− "}
+figure details p{font-size:13px;overflow-wrap:anywhere;margin-bottom:0}
+.numbers{overflow:auto;margin-top:12px}
+table{width:100%;font:12px var(--kd-mono);border-collapse:collapse}
+th,td{white-space:nowrap;text-align:right;padding:6px;border-bottom:1px solid var(--kd-line)}
+th:first-child{text-align:left}
+.guide{border-top:1px solid var(--kd-line)}
+@media(max-width:740px){
+article{display:block;padding:24px 0}
+article p,.lead p{font-size:15px}
+figure{padding:14px}
+figure svg{font-size:17px}
+figcaption{font-size:16px}
+.lead nav{display:grid;grid-template-columns:1fr 1fr}
+}

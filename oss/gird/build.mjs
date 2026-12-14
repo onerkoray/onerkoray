@@ -1,9 +1,10 @@
+import {analysis} from './analysis.mjs';
 import {config, regions, esc, faviconSvg} from "../../site-kit/kit.mjs";
 import {readFileSync, writeFileSync, mkdirSync, copyFileSync,cpSync} from "node:fs";
 import assert from "node:assert/strict";
 
 const cfg = config("oss/gird");
-const {head, brand, foot} = regions(cfg);
+const {brand, foot} = regions(cfg);
 const {revision, editions} = JSON.parse(readFileSync("oss/gird/editions.json","utf8"));
 const source = "https://github.com/"+cfg.repo;
 const blob = source+"/blob/"+revision+"/";
@@ -42,16 +43,26 @@ const list = Object.keys(names).map(key=>{
     <div class="body"><p>${key==="MPI_ARCHIVE"?"These four records have no linked observations. ":key==="WEO"?"S denotes spring and F denotes autumn. Entries include forecasts. ":key.startsWith("ILO_")?"Dates refer to archive snapshots. ":""}Source manifest · ${files.map(f=>`<a href="${blob+f}">${f}</a>`).join(" · ")}</p>
     <ol>${rows.map(([,date,label,,id])=>`<li><time>${date}</time><code>${esc(label)}</code><small>#${id}</small></li>`).join("")}</ol></div></details>`;
 }).join("\n");
-const page = `<!doctype html>
+function layout(body,isAnalysis=false){
+const {head}=regions(isAnalysis ? {...cfg,url:'https://gird.korayoner.dev/analysis',title:'Analysis · GIRD',description:'Four visual studies of GDP growth, fossil CO₂, income inequality and methane using GIRD R8.'} : cfg);
+return `<!doctype html>
 <html lang="en"><head>
 ${head.replace('href="favicon.svg"','href="/gird/favicon.svg"').replaceAll('href="fonts/','href="/fonts/').replace('href="kit.css"','href="/kit.css"').replace(/<link rel="(icon|apple-touch-icon)" href="[^"]+\.(ico|png)"[^>]*>/g,"").replace(/<meta property="og:image[^>]*>/g,"").replace('summary_large_image','summary')}
 <link rel="stylesheet" href="/gird/explorer.css">
-<link rel="stylesheet" href="/gird/dashboard.css">
+<link rel="stylesheet" href="/gird/${isAnalysis?'analysis':'dashboard'}.css">
 <script defer src="/gird/explorer.js"></script>
-<script type="module" src="/gird/dashboard.js"></script>
+${isAnalysis?'':'<script type="module" src="/gird/dashboard.js"></script>'}
 </head><body>
 <header>${brand}<nav><a href="https://oss.korayoner.dev/">All projects</a><a href="${source}">GitHub ↗</a><button id="theme" hidden aria-label="Switch theme">◐</button></nav></header>
 <main>
+<nav class="views" aria-label="GIRD views">
+<a href="/"${isAnalysis?'':' aria-current="page"'}>Dashboard</a>
+<a href="/analysis"${isAnalysis?' aria-current="page"':' target="_blank" rel="noopener"'}>Analysis${isAnalysis?'':' ↗'}</a>
+</nav>
+${body}
+</main>${foot}</body></html>`;
+}
+const page=layout(`
 ${readFileSync('oss/gird/panel.html','utf8')}
 <section class="intro"><div><div class="label">Research notes</div>
 <h2>What changes between editions?</h2>
@@ -69,10 +80,11 @@ ${list}
 </section>
 <section class="guide"><h2>Compare estimates locally</h2><p>With a local version 9 database, compare South Africa’s 2019 unemployment estimates across producers. Two sources can repeat the same estimate.</p>
 <pre><code>cargo run --release --locked -- --db ../data/gird.sqlite compare-producers unemployment ZAF 2019</code></pre>
-<nav><a href="${source}#start-with-the-source">Client setup ↗</a><a href="${blob}docs/V9.md">Source lineage ↗</a><a href="${blob}CITATION.cff">Citation ↗</a></nav></section>
-</main>${foot}</body></html>`;
+<nav><a href="${source}#start-with-the-source">Client setup ↗</a><a href="${blob}docs/V9.md">Source lineage ↗</a><a href="${blob}CITATION.cff">Citation ↗</a></nav></section>`);
 mkdirSync("dist/gird",{recursive:true});
 cpSync('oss/gird/open','dist/gird/open',{recursive:true});
-for(const file of ["additional.mjs","maddison.mjs","worldbank.mjs","regions.mjs","explorer.css","explorer.js","dashboard.js","reader.js","dashboard.css","compare.mjs"]) copyFileSync("oss/gird/"+file,"dist/gird/"+file);
+for(const file of ["analysis.css","additional.mjs","maddison.mjs","worldbank.mjs","regions.mjs","explorer.css","explorer.js","dashboard.js","reader.js","dashboard.css","compare.mjs"]) copyFileSync("oss/gird/"+file,"dist/gird/"+file);
 writeFileSync("dist/gird/favicon.svg",faviconSvg(cfg));
 writeFileSync("dist/gird/index.html",page);
+
+writeFileSync("dist/gird/analysis.html",layout(analysis(),true));

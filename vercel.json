@@ -23,6 +23,11 @@
   ],
   "rewrites": [
     {
+      "source": "/analysis",
+      "has": [{ "type": "host", "value": "gird.korayoner.dev" }],
+      "destination": "/gird/analysis.html"
+    },
+    {
       "source": "/",
       "has": [
         {

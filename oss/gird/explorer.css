@@ -56,3 +56,6 @@ summary,.labels{grid-template-columns:1fr 86px 57px;padding:12px 6px;font-size:1
 .labels{font-size:10px}summary code,.labels span:nth-child(2){display:none}
 [role=status]{width:100%}.measure{font-size:12px;gap:4px}
 }
+.views{border-bottom:1px solid var(--kd-line);gap:24px}
+.views a{padding:14px 0 12px;color:var(--kd-muted);border-bottom:2px solid transparent;font-weight:600}
+.views a[aria-current],.views a:hover{border-color:var(--kd-accent);text-decoration:none;color:var(--kd-accent)}
