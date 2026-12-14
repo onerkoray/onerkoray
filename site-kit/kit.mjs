@@ -85,7 +85,7 @@ export const FAMILY = [
     insight: "Both comparisons use the same 171 economies and the same reference year.",
     sample: "2017 ranking reversals", columns: ["Per person","Pairs","Reversed"],
     rows: [["Education","14,535","1,137"],["GDP","14,535","272"]], related: "asof",
-    mark: `<path fill="none" stroke="#8b919a" stroke-width="2" d="M6 6v19h21"/><path fill="none" stroke="#7d93f0" stroke-width="2.5" d="m8 20 6-7 5 4 6-9"/><circle cx="25" cy="8" r="3" fill="#c88626"/>` },
+    mark: `<path d="M23 9a10 10 0 1 0 3 7H16" fill="none" stroke="#7d93f0" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="16" r="3.5" fill="#c88626"/>` },
   { id: "translationum", name: "Translationum", url: "https://translationum.korayoner.dev/", line: "after UNESCO’s Index Translationum",
     repo: "onerkoray/translationum", licence: "Apache-2.0 · data CC BY 4.0", group: "Research",
     detail: "Compare translated works in the French and German national library catalogues. Follow the evidence from a proposed match to the original records.",
