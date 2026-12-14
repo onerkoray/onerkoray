@@ -14,7 +14,7 @@ const lag = [
 ];
 const tracks = [...document.querySelectorAll(".track")];
 const tracksByName = new Map(tracks.map(t=>[t.id,t]));
-const fmt = x=>Number(x).toLocaleString('en-US',{maximumSignificantDigits:7});
+const fmt = x=>Math.abs(+x)>0&&Math.abs(+x)<1e-9?String(+x):Number(x).toLocaleString('en-US',{maximumSignificantDigits:7});
 const put = (id,value)=>byId(id).textContent=value;
 const options = (el,list,preferred)=> {
   el.replaceChildren(...list.map(s=>new Option(s,s)));
@@ -180,7 +180,7 @@ const edgarSectors={
 };
 for(const [gas,label] of [['CH4','CH₄'],['N2O','N₂O']]){
   for(const [sector,title] of Object.entries(edgarSectors)){
-    const limit=gas==='CH4'&&sector==='FUEL_EXPLOITATION'?' 21 values below the GIRD precision threshold are omitted.':'';
+    const limit=gas==='CH4'&&sector==='FUEL_EXPLOITATION'?' 21 small values verified in JRC workbooks are shown in scientific notation (SHN 1976–1980, COK 2025).':'';
     catalog['EDGAR_'+gas+'_'+sector]=[
       'EDGAR · '+label+' · '+title,'Mt CO₂e/year','EDGAR',
       'Sector emissions expressed as CO₂ equivalents (AR5). PRIMAP uses mass of the individual gas.'+limit
@@ -227,7 +227,7 @@ async function openSeries(){
       ' · ',link('GIRD selection · CC BY 4.0','https://creativecommons.org/licenses/by/4.0/'));
     if(wb) credits.append(' · ',link('World Bank dataset terms',terms),
       ' apply in full, including mediation and possible arbitration after 45 days. Credit the World Bank and providers listed below. Require all downstream recipients to retain and pass on the same attribution obligation. No endorsement. Area and series keys standardised, flagged observations omitted.');
-    if(producer==='EDGAR') credits.append(' · European Commission, Joint Research Centre. EDGAR Community GHG database. Sector series selected from the 2023–2026 reports, with standardised identifiers and review flags excluded. IEA-EDGAR CO₂ is excluded.');
+    if(producer==='EDGAR') credits.append(' · European Commission, Joint Research Centre. EDGAR Community GHG database. Sector series selected from the 2023–2026 reports, with standardised identifiers. IEA-EDGAR CO₂ is excluded.');
     if(producer==='PRIMAP-hist') credits.append(' · ',link('Gütschow et al. (2016)','https://doi.org/10.5194/essd-8-571-2016'),
       '. National totals from 1970. Identifiers and units standardised to gigagrams of each gas per year, not CO₂ equivalents. The licence covers only the ten archived editions below. ',
       link('Current PRIMAP terms','https://primap.org/primap-hist/'));
