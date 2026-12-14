@@ -39,7 +39,8 @@
     "date": "2026-12-14",
     "version": "0.1.0+git.0015025541e7",
     "doi": "10.5281/zenodo.25193447",
-    "source": "https://github.com/onerkoray/translationum/tree/0015025541e77fe3a03a4e80eb9e41f43fb062e0"
+    "source": "https://github.com/onerkoray/translationum/tree/0015025541e77fe3a03a4e80eb9e41f43fb062e0",
+    "archive": "swh:1:rev:0015025541e77fe3a03a4e80eb9e41f43fb062e0"
   },
   {
     "title": "Wordtrail — etymology graph software",
@@ -47,7 +48,8 @@
     "date": "2026-12-14",
     "version": "0.1.0+git.6929aee2f9cc",
     "doi": "10.5281/zenodo.25193492",
-    "source": "https://github.com/onerkoray/wordtrail/tree/6929aee2f9cca08ba4a9dbcc3c19d960ff5133b1"
+    "source": "https://github.com/onerkoray/wordtrail/tree/6929aee2f9cca08ba4a9dbcc3c19d960ff5133b1",
+    "archive": "swh:1:rev:6929aee2f9cca08ba4a9dbcc3c19d960ff5133b1"
   },
   {
     "title": "blastmap: large snapshots (top 100,000) of the web's DNS, CDN, hosting and certificate dependencies",
