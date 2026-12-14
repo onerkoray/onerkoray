@@ -249,3 +249,35 @@ test("R7 time series distinguish growth, annual change and revisions",async()=>{
     }
   }
 });
+
+test("ZIP reader isolates R8 decisions and refuses unknown archives",async()=>{
+  const {runInNewContext}=await import("node:vm");
+  const {webcrypto}=await import("node:crypto");
+  const source=readFileSync("dist/gird/reader.js","utf8");
+  const scope={TextDecoder,crypto:webcrypto,self:{},file:new Blob(['untrusted'],{type:'application/zip'})};
+  const run=code=>runInNewContext(code,scope);
+  run(source);
+  await assert.rejects(run('archive(file)'),/Unknown archive/);
+  assert.deepEqual(Array.from(run('[...packages.values()].map(p=>p.label)')),['Main R8','Main R7','IMF WEO R7']);
+  const {step}=await import('../dist/gird/compare.mjs');
+  for(const [label,verified] of [['Main R8',true],['Main R7',false]]){
+    const rows=['611','612'].map(vid=>'EDGAR_CH4_FUEL_EXPLOITATION,654,SHN,1976,'+vid+',1.5828764e-10,,,below_fixed_point_resolution');
+    const keys=['611','612'].map(vid=>'EDGAR_CH4_FUEL_EXPLOITATION,654,1976,'+vid);
+    const files={
+      'core/series.csv':['EDGAR_CH4_FUEL_EXPLOITATION,climate,JRC_EDGAR,MtCO2eq_AR5_year'],
+      'core/sources.csv':['611,EDGAR,EDGAR-2023,2023,EDGAR,1','612,EDGAR,EDGAR-2024,2024,EDGAR,2'],
+      'areas.csv':['654,SHN,territory'],'comparison.csv':['EDGAR_CH4_FUEL_EXPLOITATION,within_track,Adjacent'],
+      'review.csv':verified?[]:keys.map(k=>k+',below_fixed_point_resolution'),
+      'core/observations.csv':rows
+    };
+    if(verified)files['review-decisions.csv']=keys.map(k=>k+',below_fixed_point_resolution,source,retained_verified');
+    scope.fixture={label,parts:['core'],decisions:verified,read:async name=>['header',...files[name]].join('\n')};
+    run('archive=async()=>fixture');
+    await run('openFile(file)');
+    const meta=await run("chooseSeries('EDGAR_CH4_FUEL_EXPLOITATION')");
+    const [a,b]=run("[...index.values()][0].get('1976')");
+    assert.equal(a.verified,verified);
+    assert.equal(b.value,'1.5828764e-10');
+    assert.equal(step(a,b,meta),verified?'':'Review');
+  }
+});

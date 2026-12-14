@@ -20,7 +20,7 @@ const options = (el,list,preferred)=> {
   el.replaceChildren(...list.map(s=>new Option(s,s)));
   if(list.includes(preferred)) el.value=preferred;
 };
-let worker,meta,series,points=[],selection=0;
+let worker,meta,series,packageLabel,points=[],selection=0;
 const svg = (tag,attrs,label)=>{
   const el = document.createElementNS('http://www.w3.org/2000/svg',tag);
   for(const [key,v] of Object.entries(attrs)) el.setAttribute(key,v);
@@ -140,7 +140,7 @@ function localView(rows){
   const view=rows.map((r,i)=>{
     const p=rows[i-1],reason=step(p,r,meta);
     const change=reason?'—':fmt(Number(r.value)-Number(p.value));
-    const status=[r.flag,r.quality,r.projection?'Current / forecast':'',reason].filter(Boolean);
+    const status=[r.flag,r.quality,r.verified?'Source verified':'',r.projection?'Current / forecast':'',reason].filter(Boolean);
     return {
       value:Number(r.value),axis:r.date.slice(0,7),join:!reason,title:r.edition,big:fmt(r.value),
       flow:reason?[r.edition,reason]:[p.edition+' · '+fmt(p.value),r.edition+' · '+fmt(r.value)],
@@ -349,7 +349,7 @@ mode.onchange=changeMode;
 const help=feedback.textContent;
 function unload(reopen=true){
   worker?.terminate();
-  worker=meta=series=null;
+  worker=meta=series=packageLabel=null;
   mode.querySelector('[value=local]')?.remove();
   mode.value='open';
   for(const el of [mode,indicator,area,year]) el.disabled=false;
@@ -373,7 +373,8 @@ zip.onchange=()=>{
     if(data.error) return fail(data.error);
     if(data.series){
       series=data.series;
-      mode.add(new Option('Local · '+(series.length===3?'IMF WEO':'Main')+' R7','local'));
+      packageLabel=data.label;
+      mode.add(new Option('Local · '+packageLabel,'local'));
       mode.value='local';
       byId('clearFile').hidden=false;
       changeMode();
@@ -387,7 +388,7 @@ zip.onchange=()=>{
     } else {
       localView(data.rows);
       for(const el of [mode,indicator,area,year]) el.disabled=false;
-      put('feedback','Verified R7 package · '+series.length+' series · In memory only');
+      put('feedback','Verified '+packageLabel+' · '+series.length+' series · In memory only');
     }
   };
   query({file});
