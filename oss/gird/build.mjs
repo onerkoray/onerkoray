@@ -53,12 +53,8 @@ ${head.replace('href="favicon.svg"','href="/gird/favicon.svg"').replaceAll('href
 <script defer src="/gird/explorer.js"></script>
 ${isAnalysis?'':'<script type="module" src="/gird/dashboard.js"></script>'}
 </head><body>
-<header>${brand}<nav><a href="https://oss.korayoner.dev/">All projects</a><a href="${source}">GitHub ↗</a><button id="theme" hidden aria-label="Switch theme">◐</button></nav></header>
+<header>${brand}<nav aria-label="GIRD"><a href="/"${isAnalysis?'':' aria-current="page"'}>Dashboard</a><a href="/analysis"${isAnalysis?' aria-current="page"':''}>Analysis</a><a href="https://oss.korayoner.dev/#gird">All projects</a><a href="${source}">GitHub ↗</a><button id="theme" hidden aria-label="Switch theme">◐</button></nav></header>
 <main>
-<nav class="views" aria-label="GIRD views">
-<a href="/"${isAnalysis?'':' aria-current="page"'}>Dashboard</a>
-<a href="/analysis"${isAnalysis?' aria-current="page"':' target="_blank" rel="noopener"'}>Analysis${isAnalysis?'':' ↗'}</a>
-</nav>
 ${body}
 </main>${foot}</body></html>`;
 }

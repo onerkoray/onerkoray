@@ -2,7 +2,7 @@
 .back{font:12px var(--kd-mono)}
 .lead nav{display:grid;grid-template-columns:repeat(3,1fr);scroll-margin-top:20px;margin-top:22px;gap:12px 24px;font:13px var(--kd-mono)}
 article{display:grid;grid-template-columns:34% 60%;gap:6%;padding:36px 0;border-block-start:1px solid var(--kd-line);align-items:start;scroll-margin-top:8px}
-article h2{margin:12px 0;font-size:clamp(24px,3vw,33px)}
+article h2{margin:12px 0;font-size:clamp(20px,2.4vw,26px)}
 article p,.lead p{font-size:16px;line-height:1.65}
 figure svg{font:15px var(--kd-mono);margin:18px 0}
 figure details{border-top:1px solid var(--kd-line)}

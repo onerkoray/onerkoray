@@ -289,7 +289,10 @@ test("ZIP reader isolates R8 decisions and refuses unknown archives",async()=>{
 
 test("GIRD analysis is standalone and cites the R8 observations",()=>{
   const main=readFileSync("dist/gird/index.html","utf8");
-  assert.match(main,/href="\/analysis" target="_blank" rel="noopener"/);
+  // Both views sit in the top bar, as in the other project pages, and open in the same tab.
+  assert.match(main,/<header>.*<a href="\/" aria-current="page">Dashboard<\/a><a href="\/analysis">Analysis<\/a>/s);
+  assert(!main.includes('target="_blank"'));
+  assert.match(readFileSync("dist/gird/analysis.html","utf8"),/<a href="\/">Dashboard<\/a><a href="\/analysis" aria-current="page">Analysis<\/a>/);
   const html=readFileSync("dist/gird/analysis.html","utf8");
   assert(!html.includes('/dashboard.js'));
   assert(html.includes('rel="canonical" href="https://gird.korayoner.dev/analysis"'));
