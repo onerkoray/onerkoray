@@ -99,7 +99,7 @@ test("GIRD public data stays within the reviewed R7 subset",async()=>{
     }
   }
   const sectors={
-    AGRICULTURE:[41928,41959],BUILDINGS:[43097,43097],FUEL_EXPLOITATION:[41157,38903],
+    AGRICULTURE:[41928,41959],BUILDINGS:[43097,43097],FUEL_EXPLOITATION:[41178,38903],
     INDUSTRIAL_COMBUSTION:[42306,42306],POWER_INDUSTRY:[42592,42592],PROCESSES:[16375,43382],
     TRANSPORT:[42950,42950],WASTE:[43382,42612]
   };
@@ -166,7 +166,7 @@ test("GIRD public data stays within the reviewed R7 subset",async()=>{
     UCDP_NS:[6,22493],UCDP_OS:[6,24218],UCDP_SB:[6,24205]
   });
   assert.equal(Object.keys(allowed).length,81);
-  assert.equal(Object.values(allowed).reduce((total,item)=>total+item[1],0),2156693);
+  assert.equal(Object.values(allowed).reduce((total,item)=>total+item[1],0),2156714);
   const {readdirSync}=await import("node:fs");
   assert.deepEqual(readdirSync("dist/gird/open").sort(),Object.keys(allowed).map(s=>s+".mjs").sort());
   const {default:codes}=await import("../dist/gird/regions.mjs");
@@ -186,7 +186,11 @@ test("GIRD public data stays within the reviewed R7 subset",async()=>{
       assert.deepEqual(editions.map(e=>e[0]),[2023,2024,2025,2026].map(y=>'EDGAR-'+y));
       assert(editions.every(([name,date,credit,url])=>credit.includes('© European Union '+date)&&url==='https://edgar.jrc.ec.europa.eu/report_'+date));
       if(id==='EDGAR_CH4_AGRICULTURE')assert.equal(values.TUR[2019][3],'46.641410145505');
-      if(id==='EDGAR_CH4_FUEL_EXPLOITATION')assert.equal(values.COK?.[2025]?.[3]??null,null);
+      if(id==='EDGAR_CH4_FUEL_EXPLOITATION'){
+        assert.deepEqual(values.COK[2025],[null,null,null,'9.0518734335597e-11']);
+        const verified=['1.5828764e-10','3.298918e-10','3.459274e-10','3.2288494e-10','3.388973e-10'];
+        verified.forEach((v,i)=>assert.deepEqual(values.SHN[1976+i],Array(4).fill(v)));
+      }
     }
     let seen=0;
     for(const [code,years] of Object.entries(values)){
