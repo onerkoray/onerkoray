@@ -306,3 +306,20 @@ test("GIRD analysis is standalone and cites the R8 observations",()=>{
     '2024</th><td>140.78</td><td>134.11</td><td>+6.67',
     '2020-06</th><td>−3.8%</td><td>−8.0%</td><td>−7.5%', 'China</th><td>10,713.51</td><td>10,674.80</td><td>−38.72', 'India</th><td>41.6</td><td>47.4</td><td>+5.8','India</th><td>19,500</td><td>28,600</td><td>9,100','10.5281/zenodo.25162320']) assert(html.includes(fact),fact);
 });
+
+test("AGC preserves telegram units, missing values and signed 64-bit limits", async () => {
+  const {decode} = await import("../dist/agc/decode.mjs");
+  assert.equal(decode("*42").value, 42000n);
+  assert.equal(decode("*42").status, "Estimated or provisional");
+  assert.equal(decode("1M").value, 1000000n);
+  assert.equal(decode("0").value, 0n);
+  assert.equal(decode("...").status, "Unavailable");
+  assert.equal(decode("9223372036854775").value, 9223372036854775000n);
+  for(const text of ["...", "**1", "1MM", "-2", "1.5", "", "9223372036854776"]) {
+    assert.equal(decode(text).value, null);
+  }
+  const page = readFileSync("dist/agc/index.html","utf8");
+  assert(page.includes('rel="canonical" href="https://agc.korayoner.dev/"'));
+  assert(page.includes("connect-src &#39;none&#39;") || page.includes("connect-src 'none'"));
+  assert(page.includes("Fictional example"));
+});

@@ -76,4 +76,5 @@ writeFileSync('dist/favicon.svg',faviconSvg(cfg));
 rmSync('dist/index.html', {force:true});
 writeFileSync('dist/directory.html',html);
 
+await import("./agc/build.mjs");
 await import("./gird/build.mjs");
