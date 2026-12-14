@@ -1,6 +1,7 @@
 {
+  "brand_href": "https://agc.korayoner.dev/",
   "id": "agc",
   "title": "AGC · Archive of Global Communications",
-  "description": "Read printed telegram counts and compare two fictional editions with the AGC reader’s unit conventions.",
+  "description": "Compare July 1912 telegram charges with two weekly wages, or explore fictional editions in the telegram reader.",
   "csp": "default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'"
 }

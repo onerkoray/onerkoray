@@ -1,0 +1,28 @@
+[hidden]{display:none!important}
+.controls,.quote{display:grid;gap:20px;padding:20px;align-items:end}
+.controls{grid-template-columns:2fr 1fr auto}
+.controls label{min-width:0;font-size:13px}
+.controls input,select{margin-top:6px;height:40px}
+select{display:block;width:100%;background:var(--kd-bg);color:var(--kd-text);border:1px solid var(--kd-line2);border-radius:6px;font:14px var(--kd-sans);padding:6px}
+.quote{grid-template-columns:2fr 3fr;align-items:center}
+#price{font-size:40px;letter-spacing:-.04em}
+#price,#wages strong{display:block;color:var(--kd-accent);font-variant-numeric:tabular-nums}
+#wages{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+#wages strong{font-size:24px;color:var(--kd-amber)}
+#math,.legend{color:var(--kd-muted)}
+.line{display:grid;grid-template-columns:minmax(220px,2fr) 1fr 1fr 1fr 2fr;gap:8px;width:100%;padding:12px 16px;text-align:left;align-items:center;border:0;border-bottom:1px solid var(--kd-line);border-radius:0;background:transparent;font-variant-numeric:tabular-nums}
+.line span:nth-child(4){font-weight:650}
+.line[aria-pressed=true]{background:var(--kd-sel)}
+.line[aria-pressed=true] progress{accent-color:var(--kd-amber)}
+#citations{line-height:2}
+@media(max-width:740px){
+.controls,.quote{padding:14px;gap:12px}
+.controls{grid-template-columns:1fr auto}
+.controls label:first-child{grid-column:1/-1}
+.quote{grid-template-columns:1fr}
+.line{grid-template-columns:1.8fr 1fr .75fr 1fr;font-size:12px;padding:12px 9px;gap:5px}
+.line progress{grid-column:1/-1}
+.legend{font-size:11px}
+#wages{font-size:12px}
+#wages strong{font-size:20px}
+}

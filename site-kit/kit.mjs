@@ -49,7 +49,7 @@ export const FAMILY = [
   { id: "cloakdb", name: "CloakDB", url: "https://cloakdb.korayoner.dev/", line: "masking policies for test data",
     repo: "onerkoray/cloakdb", licence: "Apache-2.0", group: "Databases",
     detail: "Preview masking rules in Studio. On your own server, approve runs, generate synthetic data from a schema and verify signed reports.",
-    action: "Open Studio", binaryTag: "binaries-0.8.1",
+    action: "Open Studio",
     insight: "The ID stays the same, so related rows still match.",
     tags: "Test data · Access control · Signed reports", sample: "Masking policy", columns: ["Field","Rule","Preview"],
     rows: [["name","Replace","M. Reed"],["email","Mask","a@x.test"],["id","Keep","104"]], related: "stunt",
@@ -79,8 +79,8 @@ export const FAMILY = [
     rows: [["customers","2,000","12"],["orders","7,600","48"],["items","21,000","125"]], related: "cloakdb",
     mark: `<rect x="6" y="7" width="13" height="15" rx="2.5" fill="#e7e9ee"/><rect x="13" y="11" width="13" height="15" rx="2.5" fill="none" stroke="#7d93f0" stroke-width="2" stroke-dasharray="3 2.4"/>` },
   { id: "agc", name: "AGC", url: "https://agc.korayoner.dev/", line: "historical telegram reader",
-    repo: "onerkoray/agc", licence: "Licence pending", group: "Research",
-    detail: "Compare printed telegram counts across fictional editions and decode estimates, units and missing values.",
+    repo: "onerkoray/agc", licence: "Apache-2.0 · reader code", group: "Research",
+    detail: "Compare 1912 cable rates with weekly wages or decode printed telegram counts in a fictional ledger.",
     action: "Try the reader", tags: "Archive of Global Communications · Rust · SQLite",
     insight: "A missing entry is distinct from a reported zero.",
     sample: "Fictional telegram ledger", columns: ["Printed","Messages","Status"],
@@ -88,7 +88,7 @@ export const FAMILY = [
     mark: `<path d="M5 10h5m5 0h12M5 16h12m5 0h5M5 22h5m5 0h5" stroke="#7d93f0" stroke-width="3" stroke-linecap="round"/><circle cx="26" cy="22" r="2" fill="#c88626"/>` },
   { id: "gird", name: "GIRD", url: "https://gird.korayoner.dev/", line: "global indicator revisions",
     repo: "onerkoray/gird", licence: "Apache-2.0 · code", group: "Research",
-    detail: "Chart publication lags, browse 369 editions and compare estimates by country and year with a local GIRD package.",
+    detail: "Explore 81 indicator series online, compare revisions across editions and open a local GIRD archive.",
     action: "Open dashboard", tags: "Research · Statistics · Rust",
     insight: "Both comparisons use the same 171 economies and the same reference year.",
     sample: "2017 ranking reversals", columns: ["Per person","Pairs","Reversed"],
@@ -105,7 +105,7 @@ export const FAMILY = [
   { id: "trueup", name: "trueup", url: "https://trueup.korayoner.dev/", line: "compare two databases, keep the fixes you choose",
     repo: "onerkoray/trueup", licence: "Apache-2.0", group: "Databases",
     detail: "Compare SQLite or CSV files in your browser. Review changed rows, choose which fixes to keep and download the SQL plan.",
-    action: "Open app", binaryTag: "v0.8.1",
+    action: "Open app",
     insight: "1 update · 1 insert", highlight: [1, 2],
     sql: "UPDATE inventory SET quantity = 18\nWHERE sku = 'BR-02' AND quantity = 12;\n\nINSERT INTO inventory (sku, quantity)\nVALUES ('CF-71', 6);",
     tags: "SQLite · PostgreSQL · MySQL · MariaDB · SQL Server", sample: "Inventory diff", columns: ["SKU","Source","Target"],
@@ -234,7 +234,7 @@ function check(dir) {
   for (const [f, want] of Object.entries(out)) {
     const p = join(dir, f);
     if (!existsSync(p)) problems.push(`${f}: missing (run: node kit.mjs stamp ${dir})`);
-    else if (readFileSync(p, "utf8") !== want) problems.push(`${f}: differs from the kit (run: node kit.mjs stamp ${dir})`);
+    else if (readFileSync(p, "utf8").replaceAll("\r\n", "\n") !== want.replaceAll("\r\n", "\n")) problems.push(`${f}: differs from the kit (run: node kit.mjs stamp ${dir})`);
   }
   for (const f of REQUIRED) if (!existsSync(join(dir, f))) problems.push(`${f}: missing${f.endsWith(".png") || f.endsWith(".ico") ? ` (run: node kit.mjs icons ${dir})` : ""}`);
   const stamp = join(dir, ".kit-icons");

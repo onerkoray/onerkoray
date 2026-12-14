@@ -323,3 +323,16 @@ test("AGC preserves telegram units, missing values and signed 64-bit limits", as
   assert(page.includes("connect-src &#39;none&#39;") || page.includes("connect-src 'none'"));
   assert(page.includes("Fictional example"));
 });
+test("AGC tariff study preserves halfpence, fixed fees and the UK reading caveat", async () => {
+  const {rates,wages,references} = await import("../dist/agc/july.mjs");
+  assert.equal(new Set(rates.map(r=>r.route)).size,14);
+  assert(!rates.some(r=>r.route==="UK3"));
+  assert.deepEqual(rates.filter(r=>r.fixed).map(r=>[r.route,r.fixed]),[["WI3",10],["WI4",10]]);
+  const jamaica = rates.find(r=>r.route==="UK4");
+  assert.deepEqual(wages.map(w=>(100*10*jamaica.rate/(24*w.shillings)).toFixed(2)),["107.14","142.86"]);
+  assert.equal(references.length,3);
+  const page=readFileSync("dist/agc/tariffs.html","utf8");
+  assert(page.includes("leaves the unit unstated"));
+  assert(page.includes("Open Parliament Licence v3.0"));
+  assert(page.includes("https://agc.korayoner.dev/agc/og.png"));
+});

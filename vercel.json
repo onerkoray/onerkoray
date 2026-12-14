@@ -22,6 +22,7 @@
     }
   ],
   "rewrites": [
+    {"source":"/tariffs","has":[{"type":"host","value":"agc.korayoner.dev"}],"destination":"/agc/tariffs.html"},
     {
       "source": "/",
       "has": [{ "type": "host", "value": "agc.korayoner.dev" }],
@@ -52,6 +53,8 @@
     }
   ],
   "redirects": [
+    {"source":"/agc","has":[{"type":"host","value":"oss.korayoner.dev"}],"destination":"https://agc.korayoner.dev/","permanent":false},
+    {"source":"/agc/","has":[{"type":"host","value":"oss.korayoner.dev"}],"destination":"https://agc.korayoner.dev/","permanent":false},
     {
       "source": "/gird",
       "has": [

@@ -1,6 +1,6 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--kd-bg);color:var(--kd-text);font:14px/1.55 var(--kd-sans)}
-header,nav,.tools{display:flex;align-items:center;gap:18px}
+header,nav,.tools{flex-wrap:wrap;display:flex;align-items:center;gap:18px}
 header{justify-content:space-between;padding:10px 4%;border-bottom:1px solid var(--kd-line2)}
 nav{white-space:nowrap}
 a{color:var(--kd-accent);text-decoration:none}

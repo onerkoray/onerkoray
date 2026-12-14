@@ -1,0 +1,11 @@
+<main><h1>What did a telegram cost in 1912?</h1>
+<p>Compare ordinary cable rates across 14 routes in July 1912. Choose a route and a message length to see the cost as a share of two weekly wages.</p>
+<section class="controls"><label>Route<select id="route"></select></label><label>Chargeable words<input id="words" type="number" min="1" max="1000" step="1" value="10" required></label><button id="reset">Reset</button></section>
+<p role="alert" id="warning" hidden>Enter a whole number from 1 to 1,000.</p>
+<div id="results"><section class="quote" aria-live="polite"><div><h2 id="chosen"></h2><strong id="price"></strong><div id="math"></div></div><div id="wages"></div></section>
+<h2>Route comparison</h2><p>Bars compare the total charge with the most expensive route for this message length. Select any row to update the comparison.</p>
+<section><div class="line legend"><span>From → To</span><span>Per word</span><span>Fixed</span><span>Total</span></div>
+<div id="routes"></div><p class="caption">A dash means no separate fixed charge was stated. One shilling (s) was 12 pence (d).</p></section></div>
+<aside><div><h2>Reading the tariff</h2><p>The UK table leaves the unit unstated. We interpret its figures as per word because the parliamentary question asks for that unit. The inter-island entries state it explicitly. The UK–Cuba entry is omitted because its columns are ambiguous.</p>
+<p>We multiply the rate by the word count and add any stated fixed fee once. This illustration assumes no minimum charge. Wage shares compare published rates, not household spending.</p></div>
+<div><h2>UK Parliament · Hansard</h2><p id="citations"></p><p>Contains Parliamentary information licensed under the <a href="https://www.parliament.uk/site-information/copyright-parliament/open-parliament-licence/">Open Parliament Licence v3.0</a>. Selected and converted to halfpence by Koray Öner. Calculations run locally.</p></div></aside></main>

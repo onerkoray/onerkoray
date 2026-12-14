@@ -6,6 +6,7 @@ import { FAMILY, HUB, render, esc, faviconSvg } from "./kit.mjs";
 const read = path => readFileSync(path,"utf8").replaceAll("\r\n","\n");
 const check = process.argv.includes("--check-profile");
 function emit(path,content){
+  content=content.replaceAll("\r\n","\n");
   if(existsSync(path) && read(path)===content) return;
   if(check) throw new Error(path+" differs from the site kit");
   mkdirSync(dirname(path),{recursive:true});
