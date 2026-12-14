@@ -336,3 +336,18 @@ test("AGC tariff study preserves halfpence, fixed fees and the UK reading caveat
   assert(page.includes("Open Parliament Licence v3.0"));
   assert(page.includes("https://agc.korayoner.dev/agc/og.png"));
 });
+test("1912 route comparisons use whole words and one fixed charge per message", async () => {
+  const {rates,wages} = await import("../dist/agc/july.mjs");
+  const {capacity,cost,money,share} = await import("../dist/agc/economics.mjs");
+  for (const route of rates) for (const wage of wages) {
+    const n=capacity(route,wage);
+    assert(cost(route,n)<=wage.shillings*24);
+    assert(cost(route,n+1)>wage.shillings*24);
+  }
+  const route=id=>rates.find(r=>r.route===id);
+  assert.equal(money(cost(route("WI3"),10)),"8s 9d");
+  assert.equal(money(cost(route("WI1"),1)),"1s 4½d");
+  assert.equal(money(1),"½d");
+  assert.equal(share(route("UK4"),10,wages[1]),"142.86%");
+  assert.equal(capacity(route("UK4"),wages[0]),9);
+});
