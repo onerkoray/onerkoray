@@ -20,7 +20,7 @@ ${script==="tariff"?'<link rel="stylesheet" href="/agc/compare.css">':'<script t
 <script type="module" src="/agc/theme.mjs"></script>
 <script type="module" src="/agc/${script}.mjs"></script>
 </head><body>
-<header>${brand}<nav><a href="/" id="home">Routes</a><a href="/tariffs" ${script==="tariff"?'aria-current="page"':""}>Compare</a><a id="book" href="/#ledger">Ledger</a><a href="https://oss.korayoner.dev/#agc">All projects</a><a href="${repo}">GitHub ↗</a><button id="theme" aria-label="Switch theme">◐</button></nav></header>
+<header>${brand}<nav><a href="${script==="reader"?"#overview":"/"}" id="home">Routes</a><a href="/tariffs" ${script==="tariff"?'aria-current="page"':""}>Compare</a><a id="book" href="/#ledger">Ledger</a><a href="https://oss.korayoner.dev/#agc">All projects</a><a href="${repo}">GitHub ↗</a><button id="theme" aria-label="Switch theme">◐</button></nav></header>
 ${content}${foot}</body></html>`;
 }
 const ledger = `<main>

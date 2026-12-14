@@ -1,8 +1,8 @@
 <main><h1>What did a telegram cost in 1912?</h1>
 <p>Compare ordinary cable rates across 14 routes in July 1912. Choose a route and a message length to see the cost as a share of two weekly wages.</p>
-<section class="controls"><label>Route A<select id="route"></select></label><label>Route B<select id="other"></select></label><label>Chargeable words<input id="words" type="number" min="1" max="1000" step="1" value="10" required></label><button id="reset">Reset</button></section>
+<section class="controls" inert><label>Route A<select id="route"></select></label><label>Route B<select id="other"></select></label><label>Chargeable words<input id="words" type="number" min="1" max="1000" step="1" value="10" required></label><button id="reset">Reset</button></section>
 <p role="alert" id="warning" hidden>Enter a whole number from 1 to 1,000.</p>
-<div id="results"><section id="quotes" aria-label="Cost and weekly wage shares"></section>
+<div id="results" hidden><section id="quotes" aria-label="Cost and weekly wage shares"></section>
 <p id="difference" role="status"></p>
 <aside class="chart-row">
 <div><h2>Message length and cost</h2>

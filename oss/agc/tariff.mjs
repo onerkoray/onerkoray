@@ -94,3 +94,4 @@ for(const s of [...selectors,el("filter"),el("sort")])s.onchange=render;
 el("words").oninput=render;
 el("reset").onclick=()=>init(new URLSearchParams());
 init(params);
+document.querySelector(".controls").removeAttribute("inert");
