@@ -93,6 +93,11 @@ test("GIRD only joins comparable adjacent releases",async()=>{
 });
 test("GIRD public data stays within the reviewed R7 subset",async()=>{
   const allowed={GCP_FOSSIL_CO2:[9,64833],PWT_POP:[7,68010],gini_disp:[16,94959],gini_mkt:[16,94958]};
+  for(const scenario of ['HISTCR','HISTTP']){
+    for(const [gas,count] of Object.entries({CH4:105926,CO2:106002,N2O:105876})){
+      allowed['PRIMAP_'+scenario+'_'+gas]=[10,count];
+    }
+  }
   const {readdirSync}=await import("node:fs");
   assert.deepEqual(readdirSync("dist/gird/open").sort(),Object.keys(allowed).map(s=>s+".mjs").sort());
   const {default:codes}=await import("../dist/gird/regions.mjs");
@@ -100,6 +105,14 @@ test("GIRD public data stays within the reviewed R7 subset",async()=>{
     const {editions,values}=await import("../dist/gird/open/"+id+".mjs");
     assert.equal(editions.length,size);
     assert(editions.every(([name,date,credit,url],i)=>name&&credit&&url.startsWith("https://")&&(!i||date>editions[i-1][1])));
+    if(id.startsWith('PRIMAP_')){
+      const ids=['4479172','5175154','5494497','7179775','7585420','7727475','10006301','10705513','13752654','15016289'];
+      assert.deepEqual(editions.map(e=>e[3]),ids.map(n=>'https://doi.org/10.5281/zenodo.'+n));
+      assert(editions.every(e=>e[2].includes(e[3])));
+      assert.equal(values.TUR[2019][0],null);
+      if(id==='PRIMAP_HISTCR_CO2')assert.deepEqual(values.TUR[2018].slice(-2),['426000.0','422000.0']);
+      if(id==='PRIMAP_HISTTP_CO2')assert.deepEqual(values.TUR[2018].slice(-2),['416000.0','416000.0']);
+    }
     let seen=0;
     for(const [code,years] of Object.entries(values)){
       assert(codes[code]);
