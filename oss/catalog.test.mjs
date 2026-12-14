@@ -98,6 +98,15 @@ test("GIRD public data stays within the reviewed R7 subset",async()=>{
       allowed['PRIMAP_'+scenario+'_'+gas]=[10,count];
     }
   }
+  const sectors={
+    AGRICULTURE:[41928,41959],BUILDINGS:[43097,43097],FUEL_EXPLOITATION:[41157,38903],
+    INDUSTRIAL_COMBUSTION:[42306,42306],POWER_INDUSTRY:[42592,42592],PROCESSES:[16375,43382],
+    TRANSPORT:[42950,42950],WASTE:[43382,42612]
+  };
+  for(const [sector,[ch4,n2o]] of Object.entries(sectors)){
+    allowed['EDGAR_CH4_'+sector]=[4,ch4];
+    allowed['EDGAR_N2O_'+sector]=[4,n2o];
+  }
   const {readdirSync}=await import("node:fs");
   assert.deepEqual(readdirSync("dist/gird/open").sort(),Object.keys(allowed).map(s=>s+".mjs").sort());
   const {default:codes}=await import("../dist/gird/regions.mjs");
@@ -112,6 +121,12 @@ test("GIRD public data stays within the reviewed R7 subset",async()=>{
       assert.equal(values.TUR[2019][0],null);
       if(id==='PRIMAP_HISTCR_CO2')assert.deepEqual(values.TUR[2018].slice(-2),['426000.0','422000.0']);
       if(id==='PRIMAP_HISTTP_CO2')assert.deepEqual(values.TUR[2018].slice(-2),['416000.0','416000.0']);
+    }
+    if(id.startsWith('EDGAR_')){
+      assert.deepEqual(editions.map(e=>e[0]),[2023,2024,2025,2026].map(y=>'EDGAR-'+y));
+      assert(editions.every(([name,date,credit,url])=>credit.includes('© European Union '+date)&&url==='https://edgar.jrc.ec.europa.eu/report_'+date));
+      if(id==='EDGAR_CH4_AGRICULTURE')assert.equal(values.TUR[2019][3],'46.641410145505');
+      if(id==='EDGAR_CH4_FUEL_EXPLOITATION')assert.equal(values.COK?.[2025]?.[3]??null,null);
     }
     let seen=0;
     for(const [code,years] of Object.entries(values)){

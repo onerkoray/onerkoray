@@ -171,6 +171,20 @@ for(const [gas,label] of [['CO2','CO₂'],['CH4','CH₄'],['N2O','N₂O']]){
     ];
   }
 }
+const edgarSectors={
+  AGRICULTURE:'Agriculture', BUILDINGS:'Buildings', FUEL_EXPLOITATION:'Fuel exploitation',
+  INDUSTRIAL_COMBUSTION:'Industrial combustion', POWER_INDUSTRY:'Power industry',
+  PROCESSES:'Processes', TRANSPORT:'Transport', WASTE:'Waste'
+};
+for(const [gas,label] of [['CH4','CH₄'],['N2O','N₂O']]){
+  for(const [sector,title] of Object.entries(edgarSectors)){
+    const limit=gas==='CH4'&&sector==='FUEL_EXPLOITATION'?' 21 values below the GIRD precision threshold are omitted.':'';
+    catalog['EDGAR_'+gas+'_'+sector]=[
+      'EDGAR · '+label+' · '+title,'Mt CO₂e/year','EDGAR',
+      'Sector emissions expressed as CO₂ equivalents (AR5). PRIMAP uses mass of the individual gas.'+limit
+    ];
+  }
+}
 let published,request=0;
 const regions=new Intl.DisplayNames(['en'],{type:'region'});
 // Display ISO names where supplied, retaining the original area codes as keys.
@@ -202,6 +216,7 @@ async function openSeries(){
     credits.replaceChildren(summary,'Selected, harmonised and reshaped by Koray Öner for GIRD 0.9.0. ',
       link(zero?'SWIID figures · CC0':'Source data · CC BY 4.0',zero?'https://creativecommons.org/publicdomain/zero/1.0/':'https://creativecommons.org/licenses/by/4.0/'),
       ' · ',link('GIRD selection · CC BY 4.0','https://creativecommons.org/licenses/by/4.0/'));
+    if(producer==='EDGAR') credits.append(' · European Commission, Joint Research Centre. EDGAR Community GHG database. Sector series selected from the 2023–2026 reports, with standardised identifiers and review flags excluded. IEA-EDGAR CO₂ is excluded.');
     if(producer==='PRIMAP-hist') credits.append(' · ',link('Gütschow et al. (2016)','https://doi.org/10.5194/essd-8-571-2016'),
       '. National totals from 1970. Identifiers and units standardised to gigagrams of each gas per year, not CO₂ equivalents. The licence covers only the ten archived editions below. ',
       link('Current PRIMAP terms','https://primap.org/primap-hist/'));
@@ -237,7 +252,7 @@ function showSeries(){
     const delta=diff(v,first[i-1]),gap=diff(v,w);
     rows.push({
       value:v==null?null:+v,peer:other&&w!=null?+w:null,
-      axis:edition.replace('PRIMAP-hist-','v').replace('SWIID-','v').replace('PWT-','v').replace('GCB',''),
+      axis:edition.replace('EDGAR-','').replace('PRIMAP-hist-','v').replace('SWIID-','v').replace('PWT-','v').replace('GCB',''),
       join:i>0&&first[i-1]!=null,joinPeer:i>0&&second[i-1]!=null,
       title:edition+' · '+y,big:v==null?'—':fmt(v),
       flow:other?[a+' · '+(v??'—'),b+' · '+(w??'—')]:[a+' · '+unit,'Revision · '+delta],
