@@ -363,3 +363,17 @@ test("AGC atlas distinguishes changed pairs, quoted fields and missing values",a
   assert(!html.includes("loaded({"));
   assert(!readdirSync("dist/agc").some(n=>/\.(csv|zip|sqlite|exe)$/.test(n)));
 });
+
+test("research profile lists each Zenodo version once, with citations and canonical identity", async () => {
+  const {readFileSync: read} = await import("node:fs");
+  const page = read("dist/research.html","utf8");
+  const bib = read("dist/koray-oner.bib","utf8");
+  const json = JSON.parse(page.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)[1]);
+  assert.equal(json.mainEntity.name,"Koray Öner");
+  assert.equal(json.mainEntity.identifier,"https://orcid.org/0009-0005-8730-3577");
+  assert(page.includes('<link rel="canonical" href="https://research.korayoner.dev/">'));
+  assert.equal(new Set(json.hasPart.map(w=>w.identifier)).size,json.hasPart.length);
+  assert.equal(json.hasPart.length,page.split("<li data-kind=").length-1);
+  for (const w of json.hasPart) assert(bib.includes("doi = {"+w.identifier+"}"));
+  assert(!page.includes("zenodo.25033270"));
+});

@@ -4,6 +4,8 @@ I build open-source tools in Rust and TypeScript for database reliability, test 
 
 [Open source directory](https://oss.korayoner.dev/) · Browse projects by task and try them in the browser.
 
+[Research by Koray Öner](https://research.korayoner.dev/) · Papers, datasets, archived software and citations.
+
 ## Developer Infrastructure
 
 | Project | What it does | Try it |

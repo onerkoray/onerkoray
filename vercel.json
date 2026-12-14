@@ -22,6 +22,10 @@
     }
   ],
   "rewrites": [
+    {"source": "/", "has": [{"type": "host", "value": "research.korayoner.dev"}], "destination": "/research.html"},
+    {"source": "/index.html", "has": [{"type": "host", "value": "research.korayoner.dev"}], "destination": "/research.html"},
+    {"source": "/sitemap.xml", "has": [{"type": "host", "value": "research.korayoner.dev"}], "destination": "/research-sitemap.xml"},
+    {"source": "/robots.txt", "has": [{"type": "host", "value": "research.korayoner.dev"}], "destination": "/research-robots.txt"},
     {"source":"/atlas","has":[{"type":"host","value":"agc.korayoner.dev"}],"destination":"/agc/atlas.html"},
     {"source":"/tariffs","has":[{"type":"host","value":"agc.korayoner.dev"}],"destination":"/agc/tariffs.html"},
     {

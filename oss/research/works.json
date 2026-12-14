@@ -1,0 +1,157 @@
+[
+  {
+    "title": "Global Indicator Revision Database (GIRD) — selected series, 0.9.0 revision 8",
+    "kind": "Dataset",
+    "date": "2026-12-14",
+    "version": "0.9.0-main-r8",
+    "doi": "10.5281/zenodo.25162320"
+  },
+  {
+    "title": "Archive of Global Communications (AGC) — SQLite reader",
+    "kind": "Software",
+    "date": "2026-12-14",
+    "version": "0.12.1+git.ad20af8ca857",
+    "doi": "10.5281/zenodo.25193231",
+    "source": "https://github.com/onerkoray/agc/tree/ad20af8ca857f61a436c40143f5a19d37a68d167",
+    "archive": "swh:1:rev:ad20af8ca857f61a436c40143f5a19d37a68d167"
+  },
+  {
+    "title": "Blastmap — web infrastructure dependency analysis software",
+    "kind": "Software",
+    "date": "2026-12-14",
+    "version": "0.1.0+git.f6a1517ff56e",
+    "doi": "10.5281/zenodo.25193339",
+    "source": "https://github.com/onerkoray/blastmap/tree/f6a1517ff56ea69f214f6f3db86c0f559c69a230",
+    "archive": "swh:1:rev:f6a1517ff56ea69f214f6f3db86c0f559c69a230"
+  },
+  {
+    "title": "GIRD — Global Indicator Revision Database software",
+    "kind": "Software",
+    "date": "2026-12-14",
+    "version": "0.9.0+git.cc96972da0ff",
+    "doi": "10.5281/zenodo.25193394",
+    "source": "https://github.com/onerkoray/gird/tree/cc96972da0fffc060a7b24a84cdf67b675e71bcc",
+    "archive": "swh:1:rev:cc96972da0fffc060a7b24a84cdf67b675e71bcc"
+  },
+  {
+    "title": "Translationum — Rust tools for comparing library catalogues",
+    "kind": "Software",
+    "date": "2026-12-14",
+    "version": "0.1.0+git.0015025541e7",
+    "doi": "10.5281/zenodo.25193447",
+    "source": "https://github.com/onerkoray/translationum/tree/0015025541e77fe3a03a4e80eb9e41f43fb062e0"
+  },
+  {
+    "title": "Wordtrail — etymology graph software",
+    "kind": "Software",
+    "date": "2026-12-14",
+    "version": "0.1.0+git.6929aee2f9cc",
+    "doi": "10.5281/zenodo.25193492",
+    "source": "https://github.com/onerkoray/wordtrail/tree/6929aee2f9cca08ba4a9dbcc3c19d960ff5133b1"
+  },
+  {
+    "title": "blastmap: large snapshots (top 100,000) of the web's DNS, CDN, hosting and certificate dependencies",
+    "kind": "Dataset",
+    "date": "2026-12-10",
+    "version": "2026-12-10",
+    "doi": "10.5281/zenodo.25034688"
+  },
+  {
+    "title": "wordtrail: an etymology graph built from English Wiktionary",
+    "kind": "Dataset",
+    "date": "2026-12-10",
+    "version": "2026-10-30",
+    "doi": "10.5281/zenodo.25034693"
+  },
+  {
+    "title": "blastmap: weekly snapshots of the web's DNS, CDN, hosting and certificate dependencies",
+    "kind": "Dataset",
+    "date": "2026-12-10",
+    "version": "2026-12-09",
+    "doi": "10.5281/zenodo.25034198"
+  },
+  {
+    "title": "Faiz Oranı Riski, Mevduat İmtiyazı ve Banka Kırılganlığı: Vade Dönüşümünün Ekonomisi Üzerine Analitik Bir İnceleme",
+    "kind": "Paper",
+    "date": "2026-11-22",
+    "version": "1.0",
+    "doi": "10.5281/zenodo.24446986"
+  },
+  {
+    "title": "Faktör Hayvanat Bahçesi ve Tekrarlanabilirlik Tartışması: Hisse Senedi Getiri Anomalilerinin Güvenilirliği ve Küçük Piyasalar İçin Çıkarımlar",
+    "kind": "Paper",
+    "date": "2026-11-22",
+    "version": "1.0",
+    "doi": "10.5281/zenodo.24446973"
+  },
+  {
+    "title": "Türkiye'de Hanehalkı Bütçesinin Konuta Kayışı ve Fiyat Şoklarına Duyarlılık",
+    "kind": "Paper",
+    "date": "2026-10-29",
+    "version": "v1.1",
+    "doi": "10.5281/zenodo.23771234"
+  },
+  {
+    "title": "Hesap Çekirdeği: Payroll, Tax and Financial Calculation Software for Türkiye (v1.3.0)",
+    "kind": "Software",
+    "date": "2026-10-20",
+    "version": "1.3.0",
+    "doi": "10.5281/zenodo.23718278"
+  },
+  {
+    "title": "Gelişmekte Olan Hisse Senedi Piyasalarında Yatırımcı Duyarlılığı ve Arbitraj Sınırları: Borsa İstanbul İçin Kuramsal Bir Çerçeve ve Sınanabilir Önermeler",
+    "kind": "Paper",
+    "date": "2026-09-26",
+    "version": "",
+    "doi": "10.5281/zenodo.22972569"
+  },
+  {
+    "title": "Yüksek Enflasyon Ortamında Sermaye Yapısı Kararları ve Finansal Kaldıracın Ölçümü: TMS 29 Uygulamasının Kuramsal ve Yöntemsel Sonuçları",
+    "kind": "Paper",
+    "date": "2026-09-26",
+    "version": "",
+    "doi": "10.5281/zenodo.22972368"
+  },
+  {
+    "title": "Faiz Oranı Değişimlerinin Banka Kârlılığı ve Kredi Büyümesine Etkisi: Türkiye'de Fiyat ve Miktar Araçlarının Ayrışması (2021–2026)",
+    "kind": "Paper",
+    "date": "2026-09-20",
+    "version": "",
+    "doi": "10.5281/zenodo.22852342"
+  },
+  {
+    "title": "Akış ve Stok: BES Devlet Katkısının Efektif Getirisi ve 2026 İndiriminin Ufuk Etkisi (Eşleşme, Hak Ediş ve Fon Giderlerinin Birleşik Bir Ölçümü)",
+    "kind": "Paper",
+    "date": "2026-09-20",
+    "version": "",
+    "doi": "10.5281/zenodo.22852165"
+  },
+  {
+    "title": "Endekslemenin Aritmetiği: Türkiye'de Ücret Vergisi Tarifesinde Dilim Kayması (2022–2026 Dönemi İçin Bir Ölçüm ve Bir Nötrleştirme Önermesi)",
+    "kind": "Paper",
+    "date": "2026-09-15",
+    "version": "",
+    "doi": "10.5281/zenodo.22818390"
+  },
+  {
+    "title": "Türkiye'de Emekliliğin Finansal Matematiği: Nüfus yaşlanması, çalışma hayatı, gelir ve tasarruf ilişkileri",
+    "kind": "Paper",
+    "date": "2026-09-13",
+    "version": "",
+    "doi": "10.5281/zenodo.22819909"
+  },
+  {
+    "title": "OECD Verileriyle Türkiye Ekonomisinin Finansal Haritası: Tasarruf, Yatırım, Borçluluk ve Sermaye Akımları",
+    "kind": "Paper",
+    "date": "2026-09-10",
+    "version": "",
+    "doi": "10.5281/zenodo.22819842"
+  },
+  {
+    "title": "Ücret Üzerindeki Zorunlu Yükün Biçimi: Türkiye'de Vergi Kamasının Prim Tavanında Kırılması (2026 Parametreleriyle Bir Ölçüm ve Kapalı Form Türetme)",
+    "kind": "Paper",
+    "date": "2026-09-09",
+    "version": "",
+    "doi": "10.5281/zenodo.22819021"
+  }
+]
