@@ -44,7 +44,7 @@ const list = Object.keys(names).map(key=>{
     <ol>${rows.map(([,date,label,,id])=>`<li><time>${date}</time><code>${esc(label)}</code><small>#${id}</small></li>`).join("")}</ol></div></details>`;
 }).join("\n");
 function layout(body,isAnalysis=false){
-const {head}=regions(isAnalysis ? {...cfg,url:'https://gird.korayoner.dev/analysis',title:'Analysis · GIRD',description:'Four visual studies of GDP growth, fossil CO₂, income inequality and methane using GIRD R8.'} : cfg);
+const {head}=regions(isAnalysis ? {...cfg,url:'https://gird.korayoner.dev/analysis',title:'Analysis · GIRD',description:'Nine visual studies of growth, purchasing power, labour, debt, inequality and emissions using GIRD R8.'} : cfg);
 return `<!doctype html>
 <html lang="en"><head>
 ${head.replace('href="favicon.svg"','href="/gird/favicon.svg"').replaceAll('href="fonts/','href="/fonts/').replace('href="kit.css"','href="/kit.css"').replace(/<link rel="(icon|apple-touch-icon)" href="[^"]+\.(ico|png)"[^>]*>/g,"").replace(/<meta property="og:image[^>]*>/g,"").replace('summary_large_image','summary')}
