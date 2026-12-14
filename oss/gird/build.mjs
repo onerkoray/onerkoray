@@ -73,6 +73,6 @@ ${list}
 </main>${foot}</body></html>`;
 mkdirSync("dist/gird",{recursive:true});
 cpSync('oss/gird/open','dist/gird/open',{recursive:true});
-for(const file of ["worldbank.mjs","regions.mjs","explorer.css","explorer.js","dashboard.js","reader.js","dashboard.css","compare.mjs"]) copyFileSync("oss/gird/"+file,"dist/gird/"+file);
+for(const file of ["additional.mjs","maddison.mjs","worldbank.mjs","regions.mjs","explorer.css","explorer.js","dashboard.js","reader.js","dashboard.css","compare.mjs"]) copyFileSync("oss/gird/"+file,"dist/gird/"+file);
 writeFileSync("dist/gird/favicon.svg",faviconSvg(cfg));
 writeFileSync("dist/gird/index.html",page);

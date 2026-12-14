@@ -160,6 +160,13 @@ test("GIRD public data stays within the reviewed R7 subset",async()=>{
     const size=id.startsWith('DT.')?12:id.startsWith('ICP_')?2:id.startsWith('PIP_')?3:id==='GEP_GDP'?34:25;
     allowed[id]=[size,n];
   }
+  Object.assign(allowed,{
+    ILO_EPR_15:[1,6538],ILO_LFPR_15:[1,6538],ILO_UNE_RT_15:[1,6538],ILO_UNE_RT_15_24:[1,6538],
+    MPD_PC_2011:[3,40242],MPD_POP:[3,43240],PWT_RGDPNA:[7,67969],
+    UCDP_NS:[6,22493],UCDP_OS:[6,24218],UCDP_SB:[6,24205]
+  });
+  assert.equal(Object.keys(allowed).length,81);
+  assert.equal(Object.values(allowed).reduce((total,item)=>total+item[1],0),2156693);
   const {readdirSync}=await import("node:fs");
   assert.deepEqual(readdirSync("dist/gird/open").sort(),Object.keys(allowed).map(s=>s+".mjs").sort());
   const {default:codes}=await import("../dist/gird/regions.mjs");
@@ -216,4 +223,25 @@ test("World Bank comparison boundaries survive deployment",async()=>{
   assert(!(await check('WDI_SI_POV_GINI',2010)).adjacent('TUR',15));
   const currency=await check('ICP_GDP_PPP',2017);
   assert(!currency.gap&&!currency.adjacent('TUR',1));
+});
+
+test("R7 time series distinguish growth, annual change and revisions",async()=>{
+  const {asGrowth,labourRows}=await import('../dist/gird/additional.mjs');
+  const growth=asGrowth({values:{A:{2017:['20','40'],2018:['22','38'],2020:['40','50']}}});
+  assert.deepEqual(growth.values.A,{2018:[10,-5]});
+  const ilo=await import('../dist/gird/open/ILO_UNE_RT_15.mjs');
+  const rows=labourRows(ilo.values,'TUR','DEU',2019,Number);
+  assert.deepEqual(rows.at(-1).cells.slice(0,3),['2019','13.67',2.78]);
+  const mpd=await import('../dist/gird/open/MPD_PC_2011.mjs');
+  assert.equal(Object.keys(mpd.bibliography).length,3);
+  for(const kind of ['NS','OS','SB']){
+    const {values,bounds}=await import('../dist/gird/open/UCDP_'+kind+'.mjs');
+    for(const [area,years] of Object.entries(bounds))for(const [year,pairs] of Object.entries(years)){
+      pairs.forEach((pair,i)=>{
+        if(!pair)return;
+        const v=+values[area][year][i];
+        assert(+pair[0]<=v&&v<=+pair[1]);
+      });
+    }
+  }
 });
