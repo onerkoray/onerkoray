@@ -163,6 +163,17 @@
   ],
   "redirects": [
     {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "korayoner-oss.vercel.app"
+        }
+      ],
+      "destination": "https://oss.korayoner.dev/$1",
+      "permanent": true
+    },
+    {
       "source": "/agc",
       "has": [
         {
