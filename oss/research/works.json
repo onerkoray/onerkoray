@@ -1,5 +1,13 @@
 [
   {
+    "title": "Civil Day Atlas. Local date duration, sampling coverage and historical revisions",
+    "kind": "Dataset",
+    "date": "2026-12-15",
+    "version": "1.2.0",
+    "doi": "10.5281/zenodo.25235365",
+    "source": "https://github.com/onerkoray/civil-day-atlas"
+  },
+  {
     "title": "Global Indicator Revision Database (GIRD) — selected series, 0.9.0 revision 8",
     "kind": "Dataset",
     "date": "2026-12-14",
