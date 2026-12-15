@@ -26,6 +26,10 @@ button:hover,li:hover{background:var(--kd-hover)}
 small{font:12px var(--kd-mono);margin-left:3px}
 input{border:1px solid var(--kd-line2);background:var(--kd-panel)}
 .note{font-size:13px;padding:16px 0}
+aside{border-top:1px solid var(--kd-line);padding:16px 0}
+aside strong{margin-right:12px}
+aside span{color:var(--kd-muted)}
+main :target{scroll-margin-top:16px;background:var(--kd-accent-bg);box-shadow:0 0 0 6px var(--kd-accent-bg)}
 ul{list-style:none;padding:0;margin:0}
 li{border-top:1px solid var(--kd-line);display:grid;grid-template-columns:100px 84px minmax(0,1fr) 116px;gap:16px;padding:20px 0;align-items:baseline}
 time,.kind,.ids{font:12px/1.65 var(--kd-mono)}

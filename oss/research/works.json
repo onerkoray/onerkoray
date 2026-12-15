@@ -12,7 +12,8 @@
     "kind": "Dataset",
     "date": "2026-12-14",
     "version": "0.9.0-main-r8",
-    "doi": "10.5281/zenodo.25162320"
+    "doi": "10.5281/zenodo.25162320",
+    "source": "https://github.com/onerkoray/gird"
   },
   {
     "title": "Archive of Global Communications (AGC) — SQLite reader",
@@ -64,21 +65,24 @@
     "kind": "Dataset",
     "date": "2026-12-10",
     "version": "2026-12-10",
-    "doi": "10.5281/zenodo.25034688"
+    "doi": "10.5281/zenodo.25034688",
+    "source": "https://github.com/onerkoray/blastmap"
   },
   {
     "title": "wordtrail: an etymology graph built from English Wiktionary",
     "kind": "Dataset",
     "date": "2026-12-10",
     "version": "2026-10-30",
-    "doi": "10.5281/zenodo.25034693"
+    "doi": "10.5281/zenodo.25034693",
+    "source": "https://github.com/onerkoray/wordtrail"
   },
   {
     "title": "blastmap: weekly snapshots of the web's DNS, CDN, hosting and certificate dependencies",
     "kind": "Dataset",
     "date": "2026-12-10",
     "version": "2026-12-09",
-    "doi": "10.5281/zenodo.25034198"
+    "doi": "10.5281/zenodo.25034198",
+    "source": "https://github.com/onerkoray/blastmap"
   },
   {
     "title": "Faiz Oranı Riski, Mevduat İmtiyazı ve Banka Kırılganlığı: Vade Dönüşümünün Ekonomisi Üzerine Analitik Bir İnceleme",
@@ -106,7 +110,8 @@
     "kind": "Software",
     "date": "2026-10-20",
     "version": "1.3.0",
-    "doi": "10.5281/zenodo.23718278"
+    "doi": "10.5281/zenodo.23718278",
+    "source": "https://github.com/onerkoray/hesap-cekirdegi"
   },
   {
     "title": "Gelişmekte Olan Hisse Senedi Piyasalarında Yatırımcı Duyarlılığı ve Arbitraj Sınırları: Borsa İstanbul İçin Kuramsal Bir Çerçeve ve Sınanabilir Önermeler",

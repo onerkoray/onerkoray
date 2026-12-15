@@ -380,3 +380,22 @@ test("research profile lists each Zenodo version once, with citations and canoni
   for (const w of json.hasPart) assert(bib.includes("doi = {"+w.identifier+"}"));
   assert(!page.includes("zenodo.25033270"));
 });
+
+test("directory citations reach the corresponding research records", () => {
+  const research = readFileSync("dist/research.html", "utf8");
+  const works = JSON.parse(readFileSync("oss/research/works.json", "utf8"));
+  for (const w of works.filter(w => w.source)) {
+    const id = "zenodo-" + w.doi.split(".").at(-1);
+    const row = research.split('id="' + id + '"')[1].split("</li>")[0];
+    assert(row.includes('href="https://doi.org/' + w.doi + '"'));
+    assert(row.includes('href="' + w.source + '"'));
+    const project = FAMILY.find(p => p.repo === w.source.split("/").slice(3,5).join("/"));
+    if (!project) continue;
+    const card = html.split('<section id="' + project.id + '"')[1].split("</section>")[0];
+    assert(card.includes('href="https://research.korayoner.dev/#' + id + '"'));
+    assert(row.includes('href="https://oss.korayoner.dev/#' + project.id + '"'));
+  }
+  assert(html.includes('href="https://doi.org/10.5281/zenodo.25235365"'));
+  assert(research.includes('id="trilemma"'));
+  assert(research.includes('href="https://trilemma.korayoner.dev/report.pdf"'));
+});

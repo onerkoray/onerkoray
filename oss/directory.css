@@ -64,6 +64,7 @@ th{font-weight:400}
 td{color:var(--kd-text)}
 tr:last-child td{border:none}
 .diff{color:var(--kd-amber);background:var(--kd-amber-bg)}
+.citations{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px;font-size:12px;color:var(--kd-accent)}
 .resources{font-size:11px;margin:14px 0 18px}
 .related{border-top:1px solid var(--kd-line2);padding-top:14px;gap:14px;font-size:13px;color:var(--kd-muted)}
 .related a{gap:6px;color:var(--kd-text)}

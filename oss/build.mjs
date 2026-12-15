@@ -17,7 +17,15 @@ const source = p => "https://github.com/"+p.repo;
 const link = (p, label) => `<a href="${source(p)}">${label}</a>`;
 const arrow = '<svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg>';
 const icon = (project, slot) => tile(project.mark.replaceAll("kd-tr", "kd-tr-"+slot));
+const works = JSON.parse(readFileSync("oss/research/works.json","utf8"));
 const functions = projects.map(p=>{
+  const records = works.filter(w=>w.source?.split("/").slice(0,5).join("/")===source(p));
+  const citations = records.map(w=>{
+    const label = w.kind==="Dataset" ? (p.id==="blastmap" ? (w.title.includes("100,000")?"100K dataset":"Weekly dataset") : "Dataset") : "Software";
+    return `<a href="https://research.korayoner.dev/#zenodo-${w.doi.split(".").at(-1)}">${label} citation ↗</a>`;
+  });
+  if(p.id==="civilday") citations.unshift(`<a href="${p.url}Resources.html">Data &amp; methods ↗</a>`);
+  if(p.id==="trilemma") citations.push('<a href="https://research.korayoner.dev/#trilemma">Research project ↗</a>');
   const pkg = installation(p);
   const install = pkg ? `<div class="install">
       <div class="install-title">Install with ${pkg.registry==="npm"?"npm":"Cargo"} <a class="registry" href="${pkg.url}" aria-label="${pkg.name} on ${pkg.registry}, version ${pkg.version}"><span>${pkg.registry}</span><b>v${pkg.version}</b></a></div>
@@ -27,6 +35,8 @@ const functions = projects.map(p=>{
   const related=projects.find(x=>x.id===p.related);
   const download = downloadTag(p)
     ? `<a class="download" href="${source(p)}/releases/tag/${downloadTag(p)}"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 1v9m-4-4 4 4 4-4M2 10v4h12v-4"/></svg>Download v${downloadTag(p).replace(/^(v|binaries-)/,'')}</a>`
+    : p.id==="civilday" ? `<a href="https://doi.org/${records.find(w=>w.kind==="Dataset").doi}">Dataset DOI ${arrow}</a>`
+    : p.id==="trilemma" ? `<a href="${p.url}report.pdf">Report PDF ${arrow}</a>`
     : p.datasets ? `<a href="${source(p)}/releases">Data releases ${arrow}</a>` : "";
   const sql = p.sql ? `<pre id="${p.id}-sql" hidden><code>${esc(p.sql)}</code></pre>` : "";
   return `<section id="${p.id}" data-group="${p.group}" data-keywords="${esc([p.name,p.line,p.tags,p.detail,p.repo,p.action,downloadTag(p),p.sample,p.insight,p.sql,pkg?.registry,pkg?.command].join(' '))}">
@@ -44,7 +54,7 @@ const functions = projects.map(p=>{
     ${sql}
     <div class="insight">${esc(p.insight)}${sql ? `<button type="button" hidden aria-controls="${p.id}-sql" aria-expanded="false">View SQL</button>` : ""}</div>
     </div>
-    <div class="resources">${esc(p.tags)}</div>
+    <div class="resources">${esc(p.tags)}${citations.length?`<div class="citations">${citations.join("")}</div>`:""}</div>
     <div class="related">Related project <a href="#${related.id}">${icon(related,"related-"+p.id)}${related.name} →</a></div>
   </article></section>`;
 });
