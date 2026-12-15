@@ -63,6 +63,46 @@
       "destination": "/research-robots.txt"
     },
     {
+      "source": "/robots.txt",
+      "has": [
+        {
+          "type": "host",
+          "value": "agc.korayoner.dev"
+        }
+      ],
+      "destination": "/agc/robots.txt"
+    },
+    {
+      "source": "/sitemap.xml",
+      "has": [
+        {
+          "type": "host",
+          "value": "agc.korayoner.dev"
+        }
+      ],
+      "destination": "/agc/sitemap.xml"
+    },
+    {
+      "source": "/robots.txt",
+      "has": [
+        {
+          "type": "host",
+          "value": "gird.korayoner.dev"
+        }
+      ],
+      "destination": "/gird/robots.txt"
+    },
+    {
+      "source": "/sitemap.xml",
+      "has": [
+        {
+          "type": "host",
+          "value": "gird.korayoner.dev"
+        }
+      ],
+      "destination": "/gird/sitemap.xml"
+    },
+    {
       "source": "/atlas",
       "has": [
         {

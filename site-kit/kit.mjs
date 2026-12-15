@@ -218,6 +218,13 @@ function replace(html, name, body, file) {
   return html.replace(re, (_, a, b) => `${a}\n${body}\n${b}`);
 }
 
+// robots.txt and sitemap.xml: each page is one address, so search engines
+// find it from its own host and not only through links from other sites.
+export const crawl = (c) => ({
+  "robots.txt": `User-agent: *\nAllow: /\n\nSitemap: ${c.url}sitemap.xml\n`,
+  "sitemap.xml": `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>${esc(c.url)}</loc></url>\n</urlset>\n`,
+});
+
 export function render(dir) {
   const c = config(dir);
   const r = regions(c);
@@ -226,7 +233,7 @@ export function render(dir) {
   html = html.replace(/<html lang="[^"]*"/, `<html lang="${c.lang}"`);
   for (const k of ["head", "brand", "foot"]) html = replace(html, k, r[k], file);
   const css = readFileSync(join(HERE, "kit.css"), "utf8");
-  const out = { "index.html": html, "kit.css": css, "favicon.svg": faviconSvg(c) };
+  const out = { "index.html": html, "kit.css": css, "favicon.svg": faviconSvg(c), ...crawl(c) };
   // The same logo for the repository's README (kit.json "logo", relative to DIR).
   if (c.logo) out[c.logo] = faviconSvg(c).replace("<svg ", `<svg role="img" aria-label="${esc(c.name)}" `);
   return out;
