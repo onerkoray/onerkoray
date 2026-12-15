@@ -27,6 +27,7 @@ I build open-source tools in Rust and TypeScript for database reliability, test 
 | [AGC](https://github.com/onerkoray/agc) | Compare 1912 cable rates with weekly wages or decode printed telegram counts in a fictional ledger. | [Try the reader](https://agc.korayoner.dev/) |
 | [GIRD](https://github.com/onerkoray/gird) | Explore 81 indicator series online, compare revisions across editions and open a local GIRD archive. | [Explore](https://gird.korayoner.dev/) |
 | [Translationum](https://github.com/onerkoray/translationum) | Compare translated works in the French and German national library catalogues. Follow the evidence from a proposed match to the original records. | [Catalogue explorer](https://translationum.korayoner.dev/) |
+| [Trilemma](https://github.com/onerkoray/trilemma) | Work through Bostrom's simulation argument with your own estimates. Compare SSA and SIA, the 2011 patch and Kipping's model, with every source cited. | [Open site](https://trilemma.korayoner.dev/) · [Report](https://trilemma.korayoner.dev/report.pdf) |
 | [Türkiye Verisi](https://github.com/onerkoray/veri-korayoner) | Compare Türkiye with peer countries. In the Data Explorer, check the first archived value against the latest revision and follow the source. | [Veri gezgini](https://veri.korayoner.dev/) |
 
 <details>
