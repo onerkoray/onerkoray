@@ -99,8 +99,9 @@ await import("./agc/build.mjs");
 await import("./gird/build.mjs");
 
 // robots.txt and sitemap.xml for each host this project serves (research
-// writes its own). vercel.json sends agc's and gird's to their folders.
-const hosts = { "": ["https://oss.korayoner.dev/"], "agc/": ["https://agc.korayoner.dev/", "https://agc.korayoner.dev/atlas", "https://agc.korayoner.dev/tariffs"], "gird/": ["https://gird.korayoner.dev/", "https://gird.korayoner.dev/analysis"] };
+// writes its own). None sits at the root, because a root file would win over
+// vercel.json's host rewrites, which send each host to its own pair.
+const hosts = { "oss-": ["https://oss.korayoner.dev/"], "agc/": ["https://agc.korayoner.dev/", "https://agc.korayoner.dev/atlas", "https://agc.korayoner.dev/tariffs"], "gird/": ["https://gird.korayoner.dev/", "https://gird.korayoner.dev/analysis"] };
 for (const [dir, urls] of Object.entries(hosts)) {
   writeFileSync(`dist/${dir}sitemap.xml`, `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>${u}</loc></url>`).join("\n")}\n</urlset>\n`);
   writeFileSync(`dist/${dir}robots.txt`, `User-agent: *\nAllow: /\n\nSitemap: ${urls[0]}sitemap.xml\n`);

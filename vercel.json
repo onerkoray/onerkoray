@@ -67,6 +67,26 @@
       "has": [
         {
           "type": "host",
+          "value": "oss.korayoner.dev"
+        }
+      ],
+      "destination": "/oss-robots.txt"
+    },
+    {
+      "source": "/sitemap.xml",
+      "has": [
+        {
+          "type": "host",
+          "value": "oss.korayoner.dev"
+        }
+      ],
+      "destination": "/oss-sitemap.xml"
+    },
+    {
+      "source": "/robots.txt",
+      "has": [
+        {
+          "type": "host",
           "value": "agc.korayoner.dev"
         }
       ],
