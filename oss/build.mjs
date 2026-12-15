@@ -75,6 +75,24 @@ writeFileSync('dist/favicon.svg',faviconSvg(cfg));
 // A static root index would shadow the host-specific rewrite.
 rmSync('dist/index.html', {force:true});
 writeFileSync('dist/directory.html',html);
+// Vercel serves this for any address with no page, on every host of this project.
+writeFileSync('dist/404.html',`<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex">
+<title>Page not found · korayoner.dev</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/kit.css">
+</head><body>
+<main>
+<div class="heading"><h1>Page not found</h1></div>
+<p>There is no page at this address. Pages here have no <code>.html</code> ending, for example <a href="https://agc.korayoner.dev/atlas">agc.korayoner.dev/atlas</a>.</p>
+<p>Start from <a href="https://oss.korayoner.dev/">open source projects</a>, <a href="https://research.korayoner.dev/">research</a> or <a href="https://korayoner.dev/">korayoner.dev</a>.</p>
+</main>
+</body></html>
+`);
 
 await import("./research/build.mjs");
 await import("./agc/build.mjs");

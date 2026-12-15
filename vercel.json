@@ -22,20 +22,84 @@
     }
   ],
   "rewrites": [
-    {"source": "/", "has": [{"type": "host", "value": "research.korayoner.dev"}], "destination": "/research.html"},
-    {"source": "/index.html", "has": [{"type": "host", "value": "research.korayoner.dev"}], "destination": "/research.html"},
-    {"source": "/sitemap.xml", "has": [{"type": "host", "value": "research.korayoner.dev"}], "destination": "/research-sitemap.xml"},
-    {"source": "/robots.txt", "has": [{"type": "host", "value": "research.korayoner.dev"}], "destination": "/research-robots.txt"},
-    {"source":"/atlas","has":[{"type":"host","value":"agc.korayoner.dev"}],"destination":"/agc/atlas.html"},
-    {"source":"/tariffs","has":[{"type":"host","value":"agc.korayoner.dev"}],"destination":"/agc/tariffs.html"},
     {
       "source": "/",
-      "has": [{ "type": "host", "value": "agc.korayoner.dev" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "research.korayoner.dev"
+        }
+      ],
+      "destination": "/research.html"
+    },
+    {
+      "source": "/index.html",
+      "has": [
+        {
+          "type": "host",
+          "value": "research.korayoner.dev"
+        }
+      ],
+      "destination": "/research.html"
+    },
+    {
+      "source": "/sitemap.xml",
+      "has": [
+        {
+          "type": "host",
+          "value": "research.korayoner.dev"
+        }
+      ],
+      "destination": "/research-sitemap.xml"
+    },
+    {
+      "source": "/robots.txt",
+      "has": [
+        {
+          "type": "host",
+          "value": "research.korayoner.dev"
+        }
+      ],
+      "destination": "/research-robots.txt"
+    },
+    {
+      "source": "/atlas",
+      "has": [
+        {
+          "type": "host",
+          "value": "agc.korayoner.dev"
+        }
+      ],
+      "destination": "/agc/atlas.html"
+    },
+    {
+      "source": "/tariffs",
+      "has": [
+        {
+          "type": "host",
+          "value": "agc.korayoner.dev"
+        }
+      ],
+      "destination": "/agc/tariffs.html"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "agc.korayoner.dev"
+        }
+      ],
       "destination": "/agc/index.html"
     },
     {
       "source": "/analysis",
-      "has": [{ "type": "host", "value": "gird.korayoner.dev" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "gird.korayoner.dev"
+        }
+      ],
       "destination": "/gird/analysis.html"
     },
     {
@@ -58,8 +122,28 @@
     }
   ],
   "redirects": [
-    {"source":"/agc","has":[{"type":"host","value":"oss.korayoner.dev"}],"destination":"https://agc.korayoner.dev/","permanent":false},
-    {"source":"/agc/","has":[{"type":"host","value":"oss.korayoner.dev"}],"destination":"https://agc.korayoner.dev/","permanent":false},
+    {
+      "source": "/agc",
+      "has": [
+        {
+          "type": "host",
+          "value": "oss.korayoner.dev"
+        }
+      ],
+      "destination": "https://agc.korayoner.dev/",
+      "permanent": false
+    },
+    {
+      "source": "/agc/",
+      "has": [
+        {
+          "type": "host",
+          "value": "oss.korayoner.dev"
+        }
+      ],
+      "destination": "https://agc.korayoner.dev/",
+      "permanent": false
+    },
     {
       "source": "/gird",
       "has": [
@@ -81,6 +165,116 @@
       ],
       "destination": "https://gird.korayoner.dev/",
       "permanent": false
+    },
+    {
+      "source": "/atlas.html",
+      "has": [
+        {
+          "type": "host",
+          "value": "agc.korayoner.dev"
+        }
+      ],
+      "destination": "/atlas",
+      "permanent": true
+    },
+    {
+      "source": "/atlas/",
+      "has": [
+        {
+          "type": "host",
+          "value": "agc.korayoner.dev"
+        }
+      ],
+      "destination": "/atlas",
+      "permanent": true
+    },
+    {
+      "source": "/tariffs.html",
+      "has": [
+        {
+          "type": "host",
+          "value": "agc.korayoner.dev"
+        }
+      ],
+      "destination": "/tariffs",
+      "permanent": true
+    },
+    {
+      "source": "/tariffs/",
+      "has": [
+        {
+          "type": "host",
+          "value": "agc.korayoner.dev"
+        }
+      ],
+      "destination": "/tariffs",
+      "permanent": true
+    },
+    {
+      "source": "/index.html",
+      "has": [
+        {
+          "type": "host",
+          "value": "agc.korayoner.dev"
+        }
+      ],
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/analysis.html",
+      "has": [
+        {
+          "type": "host",
+          "value": "gird.korayoner.dev"
+        }
+      ],
+      "destination": "/analysis",
+      "permanent": true
+    },
+    {
+      "source": "/analysis/",
+      "has": [
+        {
+          "type": "host",
+          "value": "gird.korayoner.dev"
+        }
+      ],
+      "destination": "/analysis",
+      "permanent": true
+    },
+    {
+      "source": "/index.html",
+      "has": [
+        {
+          "type": "host",
+          "value": "gird.korayoner.dev"
+        }
+      ],
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/research.html",
+      "has": [
+        {
+          "type": "host",
+          "value": "research.korayoner.dev"
+        }
+      ],
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/directory.html",
+      "has": [
+        {
+          "type": "host",
+          "value": "oss.korayoner.dev"
+        }
+      ],
+      "destination": "/",
+      "permanent": true
     }
   ]
 }
