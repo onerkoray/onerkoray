@@ -17,8 +17,8 @@ for(const w of works){
 }
 const cfg={...config('oss'),url,name:'Research',tagline:'by Koray Öner',licence:'MIT · site code',title:'Koray Öner — Research, papers, datasets and software',description:'Research by Koray Öner on social security, household finance, economic data revisions and digital history. Find papers, datasets, software and citations.'};
 const {head,brand,foot}=regions(cfg);
-const person={'@type':'Person','@id':url+'#author',name:'Koray Öner',alternateName:'Koray Oner',url,identifier:orcid,sameAs:[orcid,alex,bio,'https://github.com/onerkoray']};
-const graph={'@context':'https://schema.org','@type':'ProfilePage',url,name:cfg.title,mainEntity:person,hasPart:works.map(w=>({'@type':types[w.kind],name:w.title,url:'https://doi.org/'+w.doi,datePublished:w.date,identifier:w.doi,author:{'@id':person['@id']},...(w.version?{version:w.version}:{}),...(w.source?{[w.kind==='Software'?'codeRepository':'isBasedOn']:w.source}:{})}))};
+const person={'@type':'Person','@id':url+'#author',name:'Koray Öner',alternateName:'Koray Oner',url,mainEntityOfPage:{'@id':url+'#profile'},identifier:orcid,sameAs:[orcid,alex,bio,'https://github.com/onerkoray']};
+const graph={'@context':'https://schema.org','@type':'ProfilePage','@id':url+'#profile',url,name:cfg.title,inLanguage:'en',description:cfg.description,mainEntity:person,hasPart:works.map(w=>({'@type':types[w.kind],name:w.title,url:'https://doi.org/'+w.doi,datePublished:w.date,identifier:w.doi,author:{'@id':person['@id']},...(w.version?{version:w.version}:{}),...(w.source?{[w.kind==='Software'?'codeRepository':'isBasedOn']:w.source}:{})}))};
 const count=k=>works.filter(w=>k==='All'||w.kind===k).length;
 const rows=works.map(w=>{
  const doi='https://doi.org/'+w.doi;
@@ -45,7 +45,7 @@ ${head.replace(/<meta property="og:image.*\n/g,'').replace('summary_large_image'
 <dt>GitHub</dt><dd><a href="https://github.com/onerkoray">onerkoray ↗</a></dd></dl></section>
 <aside id="trilemma" aria-label="Research in progress"><strong>Research in progress · <a href="${lab.url}">Trilemma</a></strong>
 <span>How do counting rules change estimates of the share of simulated observers?</span>
-<div class="ids"><a href="${lab.url}report.pdf">Technical report (PDF) ↗</a><a href="${lab.url}studies/">Studies ↗</a><a href="${lab.url}lab/">Lab ↗</a><a href="https://github.com/${lab.repo}">Source ↗</a><a href="https://oss.korayoner.dev/#${lab.id}">Project ↗</a></div></aside>
+<div class="ids"><a href="${lab.url}report.pdf">Technical report (PDF) ↗</a><a href="${lab.url}publications/">Related publications ↗</a><a href="${lab.url}studies/">Studies ↗</a><a href="${lab.url}lab/">Lab ↗</a><a href="https://github.com/${lab.repo}">Source ↗</a><a href="https://oss.korayoner.dev/#${lab.id}">Project ↗</a></div></aside>
 <div class="bar"><nav hidden aria-label="Filter by work type">${Object.entries(groups).map(([k,label])=>`<button data-filter="${k}" aria-pressed="${k==='All'}">${label} <small>${count(k)}</small></button>`).join('')}</nav>
 <input hidden type="search" aria-label="Search works" placeholder="Search title or DOI"></div>
 <div class="note"><span role="status">${works.length} selected works</span><a href="/koray-oner.bib" download>Download BibTeX ↓</a></div>

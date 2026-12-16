@@ -4,7 +4,7 @@ I build open-source tools in Rust and TypeScript for database reliability, test 
 
 [Open source directory](https://oss.korayoner.dev/) · Browse projects by task and try them in the browser.
 
-[Research by Koray Öner](https://research.korayoner.dev/) · Papers, datasets, archived software and citations.
+[Research by Koray Öner](https://research.korayoner.dev/) · Papers, datasets, archived software and citations. [ORCID](https://orcid.org/0009-0005-8730-3577) · [BibTeX](https://research.korayoner.dev/koray-oner.bib)
 
 ## Developer Infrastructure
 
@@ -28,7 +28,7 @@ I build open-source tools in Rust and TypeScript for database reliability, test 
 | [GIRD](https://github.com/onerkoray/gird) | Explore 81 indicator series online, compare revisions across editions and open a local GIRD archive. | [Explore](https://gird.korayoner.dev/) |
 | [Translationum](https://github.com/onerkoray/translationum) | Compare translated works in the French and German national library catalogues. Follow the evidence from a proposed match to the original records. | [Catalogue explorer](https://translationum.korayoner.dev/) |
 | [Civil Day Atlas](https://github.com/onerkoray/civil-day-atlas) | Explore 6,381,648 local dates in 312 time zones. See how clock changes and time zone revisions affect daily weather statistics. | [Open atlas](https://civilday.korayoner.dev/) · [Data and methods](https://civilday.korayoner.dev/Resources.html) |
-| [Trilemma](https://github.com/onerkoray/trilemma) | Work through Bostrom's simulation argument with your own estimates. Compare SSA and SIA, the 2011 patch and Kipping's model, with every source cited. | [Open site](https://trilemma.korayoner.dev/) · [Report](https://trilemma.korayoner.dev/report.pdf) |
+| [Trilemma](https://github.com/onerkoray/trilemma) | Work through Bostrom's simulation argument with your own estimates. Compare SSA and SIA, the 2011 patch and Kipping's model, with every source cited. | [Open site](https://trilemma.korayoner.dev/) · [Publications](https://trilemma.korayoner.dev/publications/) · [Report](https://trilemma.korayoner.dev/report.pdf) |
 | [Türkiye Verisi](https://github.com/onerkoray/veri-korayoner) | Compare Türkiye with peer countries. In the Data Explorer, check the first archived value against the latest revision and follow the source. | [Veri gezgini](https://veri.korayoner.dev/) |
 
 <details>

@@ -398,4 +398,8 @@ test("directory citations reach the corresponding research records", () => {
   assert(html.includes('href="https://doi.org/10.5281/zenodo.25235365"'));
   assert(research.includes('id="trilemma"'));
   assert(research.includes('href="https://trilemma.korayoner.dev/report.pdf"'));
+  assert(research.includes('href="https://trilemma.korayoner.dev/publications/"'));
+  assert(!/noindex/i.test(research));
+  assert(readFileSync('dist/research-robots.txt','utf8').includes('Sitemap: https://research.korayoner.dev/sitemap.xml'));
+  assert(readFileSync('dist/research-sitemap.xml','utf8').includes('<loc>https://research.korayoner.dev/</loc>'));
 });
