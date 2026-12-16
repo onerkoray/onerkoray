@@ -126,3 +126,12 @@ Keep application-specific layout rules outside the block. Print styles are separ
 Run `node site-kit/typography.mjs ../trueup ../trilemma` with the checkout
 paths to check. Add `--write` to sync the marked block. Refresh release digests
 or stylesheet fingerprints where required, then run each site's checks.
+
+## Live layout checks
+
+Run `python site-kit/layout.py` with Chrome and Playwright 1.64.0.
+The Wednesday and manual checks use public pages, including on pull requests.
+They validate the deployed version, not a branch preview. The check compares
+visible titles and navigation at 390 and 1440 CSS pixels against `layout.json`.
+A null entry means there is no size expectation for that slot. All five widths
+check Inter, the shared scale, horizontal overflow and clipped navigation.
