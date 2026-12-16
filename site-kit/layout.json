@@ -1,0 +1,188 @@
+{
+  "https://oss.korayoner.dev/": [
+    40,
+    null,
+    28,
+    null
+  ],
+  "https://research.korayoner.dev/": [
+    40,
+    null,
+    28,
+    null
+  ],
+  "https://trueup.korayoner.dev/": [
+    40,
+    null,
+    28,
+    null
+  ],
+  "https://cloakdb.korayoner.dev/": [
+    null,
+    14,
+    null,
+    13
+  ],
+  "https://config-replay.korayoner.dev/": [
+    null,
+    14,
+    null,
+    13
+  ],
+  "https://stunt.korayoner.dev/": [
+    40,
+    null,
+    28,
+    null
+  ],
+  "https://asof.korayoner.dev/": [
+    null,
+    14,
+    null,
+    13
+  ],
+  "https://claimtrace.korayoner.dev/": [
+    null,
+    null,
+    null,
+    null
+  ],
+  "https://locale-cases.korayoner.dev/": [
+    null,
+    14,
+    null,
+    13
+  ],
+  "https://blastmap.korayoner.dev/": [
+    32,
+    14,
+    24,
+    13
+  ],
+  "https://agc.korayoner.dev/": [
+    40,
+    14,
+    28,
+    13
+  ],
+  "https://gird.korayoner.dev/": [
+    40,
+    14,
+    28,
+    13
+  ],
+  "https://translationum.korayoner.dev/": [
+    null,
+    14,
+    null,
+    13
+  ],
+  "https://civilday.korayoner.dev/": [
+    40,
+    14,
+    28,
+    null
+  ],
+  "https://trilemma.korayoner.dev/": [
+    40,
+    14,
+    28,
+    13
+  ],
+  "https://veri.korayoner.dev/": [
+    22,
+    14,
+    19,
+    13
+  ],
+  "https://wordtrail.korayoner.dev/": [
+    null,
+    null,
+    null,
+    null
+  ],
+  "https://korayoner.dev/": [
+    40,
+    14,
+    28,
+    13
+  ],
+  "https://agc.korayoner.dev/atlas": [
+    32,
+    14,
+    24,
+    13
+  ],
+  "https://agc.korayoner.dev/tariffs": [
+    32,
+    14,
+    24,
+    13
+  ],
+  "https://gird.korayoner.dev/analysis": [
+    32,
+    14,
+    24,
+    13
+  ],
+  "https://civilday.korayoner.dev/Explore.html": [
+    32,
+    14,
+    24,
+    null
+  ],
+  "https://civilday.korayoner.dev/Resources.html": [
+    32,
+    14,
+    24,
+    null
+  ],
+  "https://trilemma.korayoner.dev/studies/": [
+    32,
+    14,
+    24,
+    13
+  ],
+  "https://trilemma.korayoner.dev/lab/": [
+    32,
+    14,
+    24,
+    13
+  ],
+  "https://trilemma.korayoner.dev/publications/": [
+    32,
+    14,
+    24,
+    13
+  ],
+  "https://veri.korayoner.dev/gezgin": [
+    22,
+    14,
+    19,
+    13
+  ],
+  "https://veri.korayoner.dev/karsilastir": [
+    22,
+    14,
+    19,
+    13
+  ],
+  "https://korayoner.dev/araclar/": [
+    32,
+    14,
+    24,
+    13
+  ],
+  "https://korayoner.dev/bordro/": [
+    32,
+    14,
+    24,
+    13
+  ],
+  "https://korayoner.dev/kredi-hesaplama/": [
+    32,
+    14,
+    24,
+    13
+  ]
+}
