@@ -115,3 +115,14 @@ The same workflow builds its installation matrix from [packages.mjs](packages.mj
 - npm installs into a temporary project under Node 22 with lifecycle scripts disabled. The job checks the installed name and version. Locale Cases runs its Turkish and German packs. ClaimTrace fixes the bundled example and checks it again for drift.
 
 Open the failed installation job to inspect its logs. A manual dispatch runs the full set again. A successful run covers Linux installations only.
+
+## Responsive typography
+
+The marked block in `kit.css` defines screen typography. At 720 px and below,
+titles switch from 40 to 28 px, page headings from 32 to 24 px and navigation
+from 14 to 13 px. Compact data views can use the section scale for headings.
+Keep application-specific layout rules outside the block. Print styles are separate.
+
+Run `node site-kit/typography.mjs ../trueup ../trilemma` with the checkout
+paths to check. Add `--write` to sync the marked block. Refresh release digests
+or stylesheet fingerprints where required, then run each site's checks.
