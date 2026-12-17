@@ -21,6 +21,11 @@ def record(number, relation, other):
 
 
 class RegistryTests(unittest.TestCase):
+    def http_error(self, code):
+        error = urllib.error.HTTPError('url', code, 'test', {}, io.BytesIO())
+        self.addCleanup(error.close)
+        return error
+
     def setUp(self):
         self.concept = record(1, 'HasVersion', 2)
         self.version = record(2, 'IsVersionOf', 1)
@@ -42,7 +47,7 @@ class RegistryTests(unittest.TestCase):
 
     def test_incomplete_or_permanent_errors_are_not_outages(self):
         for response in [{'hits': {'total': 1, 'hits': []}},
-                         urllib.error.HTTPError('url', 403, 'forbidden', {}, io.BytesIO())]:
+                         self.http_error(403)]:
             fetch = Mock(side_effect=[response])
             with self.assertRaises((ValueError, urllib.error.HTTPError)):
                 registry(fetch)
@@ -63,5 +68,5 @@ class RegistryTests(unittest.TestCase):
 
     def test_review_extra_authors(self):
         self.version['attributes']['creators'].append(dict(nameIdentifiers=[]))
-        rows, _ = registry(Mock(side_effect=[urllib.error.HTTPError('url', 504, '', {}, io.BytesIO()), self.result]))
+        rows, _ = registry(Mock(side_effect=[self.http_error(504), self.result]))
         self.assertEqual(rows[0]['metadata']['creators'], [{'orcid': ORCID}, {'orcid': None}])

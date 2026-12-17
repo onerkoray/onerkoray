@@ -37,6 +37,8 @@ def read(url, accept='application/json'):
             with urllib.request.urlopen(req, timeout=timeout) as response:
                 return response.read().decode('utf-8')
         except (OSError, urllib.error.URLError) as exc:
+            if isinstance(exc, urllib.error.HTTPError):
+                exc.close()
             if attempt == 2 or (isinstance(exc, urllib.error.HTTPError) and exc.code < 500 and exc.code not in (408, 429)):
                 raise
             time.sleep(3 * 2**attempt)
