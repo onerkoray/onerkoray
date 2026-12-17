@@ -37,7 +37,23 @@ function datasetFields(w,kind){
  assert(description && description.length>=50 && description.length<=5000,
    'A dataset needs a 50–5000 character summary: '+w.doi);
  assert(person['@id'] && person.name && person.identifier);
- return {description,creator:{'@id':person['@id']}};
+ const fields={description,creator:{'@id':person['@id']}};
+ // A new deposit may have different terms. Never infer a licence from its publisher.
+ if(w.license || w.licenseLabel){
+  const label={
+   'https://creativecommons.org/licenses/by/4.0/':'CC BY 4.0',
+   'https://creativecommons.org/licenses/by-sa/4.0/':'CC BY-SA 4.0',
+  }[w.license];
+  if(w.rightsNote){
+   assert.equal(w.doi,'10.5281/zenodo.25162320');
+   assert.equal(w.license,url+'#gird-r8-rights');
+   assert(w.licenseLabel?.trim());
+  } else {
+   assert(label && w.licenseLabel===label,'Check data licence for '+w.doi);
+  }
+  fields.license=w.license;
+ }
+ return fields;
 }
 const graph={'@context':'https://schema.org','@type':'ProfilePage','@id':url+'#profile',url,name:cfg.title,inLanguage:'en',description:cfg.description,mainEntity:person,hasPart:works.map(w=>({'@type':types[w.kind],...datasetFields(w,w.kind),name:w.title,url:'https://doi.org/'+w.doi,datePublished:w.date,identifier:w.doi,author:{'@id':person['@id']},publisher:{'@type':'Organization',name:publisher(w)},
  ...(w.editions?{workExample:w.editions.map(e=>({'@type':types[w.kind],...datasetFields(e,w.kind),name:e.title,datePublished:e.date,identifier:e.doi,url:'https://doi.org/'+e.doi,inLanguage:e.publisher==='SSRN'?'en':'tr'}))}:{}),...(w.version?{version:w.version}:{}),...(w.source?{[w.kind==='Software'?'codeRepository':'isBasedOn']:w.source}:{})}))};
@@ -62,7 +78,7 @@ const rows=works.map(w=>{
  return `<li data-kind="${w.kind}" id="${anchor(w)}"><time datetime="${w.date}">${w.date}</time><span class="kind">${w.kind}</span>
  <div><h2><a href="${doi}" lang="${w.kind==='Paper' && w.publisher!=='SSRN'?'tr':'en'}">${esc(w.title)}</a></h2>
  <div class="ids">${w.publisher?w.publisher+' · ':''}<a href="${doi}">${w.doi}</a>${w.version?'<span>'+esc(w.version)+'</span>':''}
- ${tool?'<a href="'+tool.url+'">Explore ↗</a> <a href="https://oss.korayoner.dev/#'+tool.id+'">Project ↗</a>':''}${w.source?'<a href="'+w.source+'">Source ↗</a>':''}${archive}${w.download?`<a href="${esc(w.download)}">Download ZIP ↓</a>`:''}${tool?.id==='civilday'?`<a href="${tool.url}Resources.html">Data &amp; methods ↗</a>`:''}</div>${w.kind==='Dataset'?'<details><summary>Dataset description</summary><p>'+esc(w.description)+'</p></details>':''}${editions(w)}</div>
+ ${tool?'<a href="'+tool.url+'">Explore ↗</a> <a href="https://oss.korayoner.dev/#'+tool.id+'">Project ↗</a>':''}${w.source?'<a href="'+w.source+'">Source ↗</a>':''}${archive}${w.download?`<a href="${esc(w.download)}">Download ZIP ↓</a>`:''}${tool?.id==='civilday'?`<a href="${tool.url}Resources.html">Data &amp; methods ↗</a>`:''}</div>${w.kind==='Dataset'?'<details><summary>Dataset description</summary><p>'+esc(w.description)+'</p>'+(w.rightsNote?'<p id="gird-r8-rights"><strong>'+esc(w.licenseLabel)+'.</strong> '+esc(w.rightsNote)+' <a href="'+doi+'">Zenodo record</a></p>':w.license?'<p>Data licence: <a href="'+esc(w.license)+'">'+esc(w.licenseLabel)+'</a></p>':'')+'</details>':''}${editions(w)}</div>
  ${citation(w,w.kind)}</li>`;
 }).join('\n');
 const chrono=FAMILY.find(p=>p.id==='chronorule');
