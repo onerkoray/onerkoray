@@ -1,5 +1,12 @@
 [
   {
+    "title": "StormLedger: matched tropical cyclone wind, pressure and centre comparisons across archive releases",
+    "kind": "Software",
+    "doi": "10.5281/zenodo.25315259",
+    "version": "0.12.1",
+    "date": "2026-12-16"
+  },
+  {
     "title": "Civil Day Atlas. Local date duration, sampling coverage and historical revisions",
     "kind": "Dataset",
     "date": "2026-12-15",
