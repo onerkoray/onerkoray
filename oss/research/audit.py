@@ -6,6 +6,7 @@ import json
 import os
 from pathlib import Path
 import re
+import ssl
 import time
 import urllib.error
 import urllib.parse
@@ -30,12 +31,13 @@ def words(value):
 
 def read(url, accept='application/json'):
     req = urllib.request.Request(url, headers={'Accept': accept, 'User-Agent': 'ResearchAudit/1.0 (+' + SITE + ')'})
+    timeout = 12 if req.host == "zenodo.org" else 25
     for attempt in range(3):
         try:
-            with urllib.request.urlopen(req, timeout=25) as response:
+            with urllib.request.urlopen(req, timeout=timeout) as response:
                 return response.read().decode('utf-8')
         except (OSError, urllib.error.URLError) as exc:
-            if attempt == 2 or (isinstance(exc, urllib.error.HTTPError) and exc.code < 500 and exc.code != 429):
+            if attempt == 2 or (isinstance(exc, urllib.error.HTTPError) and exc.code < 500 and exc.code not in (408, 429)):
                 raise
             time.sleep(3 * 2**attempt)
 
@@ -58,6 +60,79 @@ def zenodo(fetch):
         if not data['hits'] or len(results) >= total:
             break
     raise ValueError('Incomplete or empty Zenodo search. Check pagination before editing records.')
+
+
+def datacite(fetch):
+    """Read Zenodo's public DOI deposits, independently of the local catalogue."""
+    query = {'query': f'creators.nameIdentifiers.nameIdentifier:"{ORCID}"',
+             'client-id': 'cern.zenodo', 'page[size]': 100}
+    records = {}
+    total = None
+    for page in range(1, 101):
+        query['page[number]'] = page
+        result = fetch('https://api.datacite.org/dois?' + urllib.parse.urlencode(query))
+        if total is None:
+            total = result['meta']['total']
+        if not total or total != result['meta']['total'] or not result['data']:
+            raise ValueError('Empty or changing DataCite result')
+        for row in result['data']:
+            m = row['attributes']
+            key = row['id']
+            if (row['relationships']['client']['data']['id'] != 'cern.zenodo'
+                    or m['state'] != 'findable' or m['doi'] != key
+                    or not re.fullmatch(r'10\.5281/zenodo\.\d+', key) or key in records):
+                raise ValueError('Invalid or duplicate DataCite DOI: ' + key)
+            records[key] = m
+        if len(records) >= total:
+            break
+    if len(records) != total:
+        raise ValueError('Incomplete DataCite search')
+
+    # Do not guess which version is current from dates or DOI ordering.
+    concepts, versions = {}, {}
+    for key, m in records.items():
+        links = [(x['relationType'], x['relatedIdentifier']) for x in m['relatedIdentifiers']
+                 if x['relationType'] in ('HasVersion', 'IsVersionOf')
+                 and x['relatedIdentifierType'] == 'DOI']
+        if len(links) != 1:
+            raise ValueError('Ambiguous version history, verify on Zenodo: ' + key)
+        relation, target = links[0]
+        (concepts if relation == 'HasVersion' else versions)[key] = target
+    if len(concepts) != len(versions) or any(concepts.get(c) != v for v, c in versions.items()):
+        raise ValueError('Incomplete Zenodo concept/version pairs in DataCite')
+
+    deposits = []
+    for key in versions:
+        m = records[key]
+        issued, = [d['date'] for d in m['dates'] if d['dateType'] == 'Issued']
+        creators = []
+        for author in m['creators']:
+            ids = [i['nameIdentifier'].removeprefix('https://orcid.org/')
+                   for i in author['nameIdentifiers'] if i['nameIdentifierScheme'] == 'ORCID']
+            creators.append({'orcid': ids[0] if len(ids) == 1 else None})
+        types = m['types']
+        kind = types['resourceTypeGeneral']
+        resource = {'type': kind.lower()}
+        if kind == 'Preprint':
+            resource = {'type': 'publication', 'subtype': 'preprint'}
+        elif kind == 'Text' and types['resourceType'] == 'Working paper':
+            resource = {'type': 'publication', 'subtype': 'workingpaper'}
+        deposits.append({'doi': key, 'metadata': {
+            'title': m['titles'][0]['title'], 'publication_date': issued,
+            'version': m['version'] or '', 'resource_type': resource, 'creators': creators}})
+    return deposits
+
+
+def registry(fetch):
+    try:
+        return zenodo(fetch), 'Zenodo'
+    except (TimeoutError, ConnectionError, urllib.error.URLError) as exc:
+        if isinstance(getattr(exc, 'reason', None), ssl.SSLError):
+            raise
+        if isinstance(exc, urllib.error.HTTPError) and exc.code not in (408, 429, 500, 502, 503, 504):
+            raise
+        print('Zenodo unavailable. Checking its live DataCite deposits. Drafts disabled.', flush=True)
+        return datacite(fetch), 'Zenodo via DataCite'
 
 
 def catalog(works, errors):
@@ -199,9 +274,9 @@ def main():
     stats = [f'Research: {len(works)} works, {len(records)} DOIs']
     if not args.offline:
         groups = json.loads(read('https://pub.orcid.org/v3.0/'+ORCID+'/works'))['group']
-        deposits = zenodo(lambda url: json.loads(read(url)))
+        deposits, source = registry(lambda url: json.loads(read(url)))
         errors.extend(reconcile(records, groups, deposits))
-        stats.append(f'ORCID: {len(groups)} groups. Zenodo: {len(deposits)} published records.')
+        stats.append(f'ORCID: {len(groups)} groups. {source}: {len(deposits)} published records.')
     if args.live:
         live_bib = read(SITE+'koray-oner.bib', '*/*')
         errors.extend('Live: '+e for e in check_output(records, read(SITE, 'text/html'), live_bib))
@@ -210,7 +285,7 @@ def main():
         stats.append('Live HTML and BibTeX checked.')
     missing = any(e.startswith(('New Zenodo record or version:', 'Missing from Research (ORCID):'))
                   for e in errors)
-    if args.live and not args.offline and os.getenv('GITHUB_OUTPUT') and (
+    if args.live and not args.offline and source == 'Zenodo' and os.getenv('GITHUB_OUTPUT') and (
             missing or os.getenv('GITHUB_EVENT_NAME') == 'workflow_dispatch'):
         with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf8') as stream:
             print('prepare=true', file=stream)
