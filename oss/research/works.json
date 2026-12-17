@@ -1,5 +1,14 @@
 [
   {
+    "title": "ChronoRule. Bitemporal decision replay and verification",
+    "kind": "Software",
+    "date": "2026-12-17",
+    "version": "0.16.0-preview.1",
+    "doi": "10.5281/zenodo.25318457",
+    "source": "https://github.com/onerkoray/chronorule/tree/877e1fe56bd6b31fe5a4c40a4b41ec850c98bb70",
+    "download": "https://zenodo.org/records/25318457/files/ChronoRule-0.16.0-preview.1.zip?download=1"
+  },
+  {
     "title": "StormLedger: matched tropical cyclone wind, pressure and centre comparisons across archive releases",
     "kind": "Software",
     "date": "2026-12-16",
