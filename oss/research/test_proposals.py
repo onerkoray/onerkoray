@@ -10,6 +10,7 @@ class Suggestions(unittest.TestCase):
     def setUp(self):
         self.key = '10.5281/zenodo.123'
         self.meta = dict(title='An archive of observations', creators=[dict(orcid=ORCID)],
+                         description='<p>Monthly observations of local weather across five regions.</p>',
                          resource_type=dict(type='dataset'), publication_date='2026-01-01',
                          relations=dict(version=[dict(index=0, is_last=True)]))
         self.z = [dict(id=123, doi=self.key, submitted=True, state='done', metadata=self.meta)]
@@ -19,6 +20,13 @@ class Suggestions(unittest.TestCase):
                         'title': {'title': {'value': self.meta['title']}},
                         'publication-date': {'year': {'value': '2026'}}}
         self.groups = [{'work-summary': [self.summary]}]
+
+    def test_dataset_description(self):
+        item, = propose([], self.groups, self.z)
+        self.assertEqual(item['description'], 'Monthly observations of local weather across five regions.')
+        for bad in (None, 'too short', 'a'*5001, '&lt;script&gt;' + 'x'*60):
+            self.meta['description'] = bad
+            self.assertEqual(propose([], self.groups, self.z), [])
 
     def test_one_work_two_registries(self):
         result = propose([], self.groups, self.z)

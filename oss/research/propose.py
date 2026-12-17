@@ -2,6 +2,7 @@
 from collections import defaultdict
 from datetime import date
 from difflib import SequenceMatcher
+from html import unescape
 import json
 from pathlib import Path
 import re
@@ -15,6 +16,14 @@ def fetch(url):
     return json.loads(read(url))
 
 
+def dataset_fields(kind, metadata):
+    if kind != 'Dataset':
+        return {}
+    raw = metadata.get('description')
+    text = unescape(re.sub(r'<[^>]*>', ' ', raw)) if isinstance(raw, str) else ''
+    return {'description': ' '.join(text.split())}
+
+
 def external(key, load):
     if re.fullmatch(r'10\.6084/m9\.figshare\.\d+', key):
         m = load('https://api.figshare.com/v2/articles/' + key.split('.')[-1])
@@ -23,7 +32,8 @@ def external(key, load):
         if (doi(m['doi']) == key and kind and
                 [a.get('orcid_id') for a in m['authors']] == [ORCID]):
             return dict(title=m['title'], kind=kind, doi=key, publisher='Figshare',
-                        version=str(m['version']), date=m['published_date'][:10])
+                        version=str(m['version']), date=m['published_date'][:10],
+                        **dataset_fields(kind, m))
     if re.fullmatch(r'10\.2139/ssrn\.\d+', key):
         m = load('https://api.crossref.org/works/' + key)['message']
         if (doi(m['DOI']) == key and m['type'] == 'posted-content' and m.get('subtype') == 'preprint' and
@@ -45,7 +55,7 @@ def deposit(record):
             or [c.get('orcid') for c in m['creators']] != [ORCID]):
         return None
     item = dict(title=m['title'], kind=kind, doi=key, version=m.get('version',''),
-                date=m['publication_date'])
+                date=m['publication_date'], **dataset_fields(kind, m))
     if kind == 'Paper':
         subtype = SUBTYPES.get(m['resource_type'].get('subtype'))
         if not subtype:
@@ -57,6 +67,10 @@ def deposit(record):
 def safe(item):
     if not item or not words(item['title']) or len(item['title']) > 500:
         return False
+    if item['kind'] == 'Dataset':
+        summary = item.get('description', '')
+        if not 50 <= len(summary) <= 5000 or re.search(r'[\x00-\x1f<>]', summary):
+            return False
     # Avoid markup, BibTeX control characters and multiline fields.
     if re.search(r'[\x00-\x1f<>\\{}]', item['title'] + item.get('version','')):
         return False
