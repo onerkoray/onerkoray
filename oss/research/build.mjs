@@ -31,6 +31,7 @@ const rows=works.map(w=>{
  ${tool?'<a href="'+tool.url+'">Explore ↗</a> <a href="https://oss.korayoner.dev/#'+tool.id+'">Project ↗</a>':''}${w.source?'<a href="'+w.source+'">Source ↗</a>':''}${archive}${tool?.id==='civilday'?`<a href="${tool.url}Resources.html">Data &amp; methods ↗</a>`:''}</div></div>
  <button class="cite" hidden aria-label="Copy citation for ${esc(w.title)}">Copy citation</button></li>`;
 }).join('\n');
+const storm=FAMILY.find(p=>p.id==='stormledger');
 const lab=FAMILY.find(p=>p.id==='trilemma');
 const page=`<!doctype html><html lang="en"><head>
 ${head.replace(/<meta property="og:image.*\n/g,'').replace('summary_large_image','summary')}
@@ -43,6 +44,9 @@ ${head.replace(/<meta property="og:image.*\n/g,'').replace('summary_large_image'
 <dl><dt>ORCID</dt><dd><a href="${orcid}">0009-0005-8730-3577 ↗</a></dd>
 <dt>OpenAlex</dt><dd><a href="${alex}">A5001113375 ↗</a></dd>
 <dt>GitHub</dt><dd><a href="https://github.com/onerkoray">onerkoray ↗</a></dd></dl></section>
+<aside id="${storm.id}" aria-label="Cyclone research"><strong>Interactive atlas · <a href="${storm.url}">${storm.name}</a></strong>
+<span>How far apart are agencies’ estimates of the same cyclone’s pressure, winds and position at the same time?</span>
+<div class="ids"><a href="${storm.url}atlas.pdf">Atlas (PDF) ↗</a><a href="https://github.com/${storm.repo}/blob/main/docs/STUDIES.md">12 studies ↗</a><a href="https://github.com/${storm.repo}/blob/main/docs/RIGHTS.md">Sources and reuse ↗</a><a href="https://github.com/${storm.repo}">Source ↗</a><a href="https://oss.korayoner.dev/#${storm.id}">Project ↗</a></div></aside>
 <aside id="trilemma" aria-label="Research in progress"><strong>Research in progress · <a href="${lab.url}">Trilemma</a></strong>
 <span>How do counting rules change estimates of the share of simulated observers?</span>
 <div class="ids"><a href="${lab.url}report.pdf">Technical report (PDF) ↗</a><a href="${lab.url}publications/">Related publications ↗</a><a href="${lab.url}studies/">Studies ↗</a><a href="${lab.url}lab/">Lab ↗</a><a href="https://github.com/${lab.repo}">Source ↗</a><a href="https://oss.korayoner.dev/#${lab.id}">Project ↗</a></div></aside>

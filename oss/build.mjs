@@ -25,7 +25,7 @@ const functions = projects.map(p=>{
     return `<a href="https://research.korayoner.dev/#zenodo-${w.doi.split(".").at(-1)}">${label} citation ↗</a>`;
   });
   if(p.id==="civilday") citations.unshift(`<a href="${p.url}Resources.html">Data &amp; methods ↗</a>`);
-  if(p.id==="trilemma") citations.push('<a href="https://research.korayoner.dev/#trilemma">Research project ↗</a>');
+  if(["trilemma","stormledger"].includes(p.id)) citations.push(`<a href="https://research.korayoner.dev/#${p.id}">Research project ↗</a>`);
   const pkg = installation(p);
   const install = pkg ? `<div class="install">
       <div class="install-title">Install with ${pkg.registry==="npm"?"npm":"Cargo"} <a class="registry" href="${pkg.url}" aria-label="${pkg.name} on ${pkg.registry}, version ${pkg.version}"><span>${pkg.registry}</span><b>v${pkg.version}</b></a></div>
@@ -36,6 +36,7 @@ const functions = projects.map(p=>{
   const download = downloadTag(p)
     ? `<a class="download" href="${source(p)}/releases/tag/${downloadTag(p)}"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 1v9m-4-4 4 4 4-4M2 10v4h12v-4"/></svg>Download v${downloadTag(p).replace(/^(v|binaries-)/,'')}</a>`
     : p.id==="civilday" ? `<a href="https://doi.org/${records.find(w=>w.kind==="Dataset").doi}">Dataset DOI ${arrow}</a>`
+    : p.id==="stormledger" ? `<a href="${p.url}atlas.pdf">Atlas PDF ${arrow}</a>`
     : p.id==="trilemma" ? `<a href="${p.url}report.pdf">Report PDF ${arrow}</a>`
     : p.datasets ? `<a href="${source(p)}/releases">Data releases ${arrow}</a>` : "";
   const sql = p.sql ? `<pre id="${p.id}-sql" hidden><code>${esc(p.sql)}</code></pre>` : "";

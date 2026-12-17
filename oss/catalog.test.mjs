@@ -396,6 +396,10 @@ test("directory citations reach the corresponding research records", () => {
     assert(row.includes('href="https://oss.korayoner.dev/#' + project.id + '"'));
   }
   assert(html.includes('href="https://doi.org/10.5281/zenodo.25235365"'));
+  assert(html.includes('href="https://research.korayoner.dev/#stormledger"'));
+  assert(research.includes('id="stormledger"'));
+  assert(research.includes('href="https://oss.korayoner.dev/#stormledger"'));
+  assert(research.includes('href="https://stormledger.korayoner.dev/atlas.pdf"'));
   assert(research.includes('id="trilemma"'));
   assert(research.includes('href="https://trilemma.korayoner.dev/report.pdf"'));
   assert(research.includes('href="https://trilemma.korayoner.dev/publications/"'));
