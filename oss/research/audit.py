@@ -75,6 +75,14 @@ def catalog(works, errors):
     return records
 
 
+def agrees(item, s):
+    title = s['title']
+    full = title['title']['value'] + ' ' + (title.get('subtitle') or {}).get('value', '')
+    year = ((s.get('publication-date') or {}).get('year') or {}).get('value')
+    return (words(item['title']) in {words(full), words(title['title']['value'])} and year == item['date'][:4]
+            and s['type'] in TYPES[item['kind']])
+
+
 def reconcile(records, groups, deposits):
     errors, owners, summaries = [], {}, defaultdict(list)
     if not groups or not deposits:
@@ -101,13 +109,7 @@ def reconcile(records, groups, deposits):
         errors.append('Missing from public ORCID: ' + key)
     for key in records.keys() & summaries.keys():
         item = records[key]
-        def matches(s):
-            title = s['title']
-            full = title['title']['value'] + ' ' + (title.get('subtitle') or {}).get('value', '')
-            year = ((s.get('publication-date') or {}).get('year') or {}).get('value')
-            return (words(item['title']) in {words(full), words(title['title']['value'])} and year == item['date'][:4]
-                    and s['type'] in TYPES[item['kind']])
-        if not any(matches(s) for s in summaries[key]):
+        if not any(agrees(item, s) for s in summaries[key]):
             errors.append('Check ORCID title, year or type: ' + key)
 
     seen = set()
@@ -206,6 +208,12 @@ def main():
         if live_bib != bib:
             errors.append('Live BibTeX differs from build')
         stats.append('Live HTML and BibTeX checked.')
+    missing = any(e.startswith(('New Zenodo record or version:', 'Missing from Research (ORCID):'))
+                  for e in errors)
+    if args.live and not args.offline and os.getenv('GITHUB_OUTPUT') and (
+            missing or os.getenv('GITHUB_EVENT_NAME') == 'workflow_dispatch'):
+        with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf8') as stream:
+            print('prepare=true', file=stream)
     report = '\n'.join(stats + [f'{len(errors)} findings'] + sorted(errors))
     print(report.replace('::', ': :'))
     if os.getenv('GITHUB_STEP_SUMMARY'):

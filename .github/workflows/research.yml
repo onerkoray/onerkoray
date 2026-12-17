@@ -16,6 +16,8 @@ concurrency:
   cancel-in-progress: true
 jobs:
   audit:
+    outputs:
+      prepare: ${{ steps.registry.outputs.prepare }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -26,7 +28,7 @@ jobs:
         with:
           node-version: 22
           package-manager-cache: false
-      - run: python3 -B -m unittest discover -s oss/research -p 'test_audit.py'
+      - run: python3 -B -m unittest discover -s oss/research -p 'test_*.py'
       - run: node oss/build.mjs
       - name: Check proposed citations offline
         if: github.event_name == 'pull_request'
@@ -42,6 +44,44 @@ jobs:
             python3 -B oss/research/audit.py --offline --live && exit 0
           done
           exit 1
-      - name: Check public registries, deployed citations and BibTeX
+      - id: registry
+        name: Check public registries, deployed citations and BibTeX
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         run: python3 -B oss/research/audit.py --live
+  propose:
+    needs: audit
+    if: >-
+      !cancelled() && github.ref == 'refs/heads/main' &&
+      (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') &&
+      needs.audit.outputs.prepare == 'true'
+    permissions:
+      contents: write
+      pull-requests: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - id: plan
+        name: Identify distinct new works
+        run: |
+          python3 -B oss/research/propose.py
+          git diff --quiet -- oss/research/works.json || echo "changed=true" >> "$GITHUB_OUTPUT"
+      - name: Validate the proposed catalogue before pushing
+        if: steps.plan.outputs.changed == 'true'
+        run: |
+          node oss/build.mjs
+          python3 -B oss/research/audit.py --offline
+          node --test oss/catalog.test.mjs oss/counter.test.mjs site-kit/audit.test.mjs
+          git diff --check
+      - name: Create or update one draft
+        if: steps.plan.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -B oss/research/publish_draft.py

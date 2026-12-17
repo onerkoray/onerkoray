@@ -1,12 +1,12 @@
 # Research citation audit
 
-The read-only [workflow](https://github.com/onerkoray/onerkoray/actions/workflows/research.yml) runs daily at 05:43 UTC, on demand and on changes to the directory. Pull requests use offline checks. Main updates also check the deployed site after a short deployment window.
+The [workflow](https://github.com/onerkoray/onerkoray/actions/workflows/research.yml) runs daily at 05:43 UTC, on demand and on changes to the directory. Pull requests use offline checks. Main updates also check the deployed site after a short deployment window.
 
 Run locally from the repository root with Node 22 and Python 3.11 or later.
 
 ```sh
 node oss/build.mjs
-python3 -B -m unittest discover -s oss/research -p test_audit.py
+python3 -B -m unittest discover -s oss/research -p 'test_*.py'
 python3 -B oss/research/audit.py --live
 ```
 
@@ -16,3 +16,16 @@ Use `--offline` alone to check the build without network access. The audit needs
 - Zenodo discovery uses the creator ORCID and latest published records. Drafts, private records and works missing that creator identifier are outside the search. Check the version DOI against the source before replacing an older edition. Preserve old citation links when changing versions.
 - Add a new primary row only for a distinct work. Put parallel deposits and translations under `editions`. Use `citationType` for Zenodo papers. Review additional authors before changing the single-author template.
 - The workflow checks citation buttons, DOI links and one BibTeX entry per primary row. It never edits profiles, merges records or publishes releases.
+
+## Draft updates
+
+A scheduled audit with missing DOIs or a manual run on main starts a second job.
+The audit stays red while findings remain. Only the final publishing step receives
+the repository token. It can push the catalogue to `codex/research-citations`
+and open one draft PR. Review and merge manually. No new secrets are needed.
+
+Only distinct single-author first deposits with matching creator ORCID or verified
+Figshare and SSRN records are proposed. Review translations, similar titles,
+grouped identifiers, later Zenodo versions and unsupported records in the summary.
+Check language, links and author credit before merging. A manually edited or
+non-draft PR stops automation. Reopen a rejected draft to resume updates.

@@ -24,7 +24,7 @@ for(const w of records){
 assert.equal(new Set(works.map(anchor)).size,works.length);
 for(const w of works){
   assert(types[w.kind]);
-  assert.equal(new Date(w.date).toISOString().slice(0,10),w.date);
+  assert.equal(new Date(w.date).toISOString().slice(0,w.date.length),w.date);
   if(w.archive) assert.equal(w.archive,'swh:1:rev:'+w.source.split('/').at(-1));
 }
 const bibText=value=>value.replaceAll('&','\\&').replaceAll('%','\\%');
@@ -52,7 +52,7 @@ const rows=works.map(w=>{
  const name=w.source?.split('/')[4];
  const tool=FAMILY.find(p=>p.repo==='onerkoray/'+name);
  return `<li data-kind="${w.kind}" id="${anchor(w)}"><time datetime="${w.date}">${w.date}</time><span class="kind">${w.kind}</span>
- <div><h2><a href="${doi}" lang="${w.kind==='Paper'?'tr':'en'}">${esc(w.title)}</a></h2>
+ <div><h2><a href="${doi}" lang="${w.kind==='Paper' && w.publisher!=='SSRN'?'tr':'en'}">${esc(w.title)}</a></h2>
  <div class="ids">${w.publisher?w.publisher+' · ':''}<a href="${doi}">${w.doi}</a>${w.version?'<span>'+esc(w.version)+'</span>':''}
  ${tool?'<a href="'+tool.url+'">Explore ↗</a> <a href="https://oss.korayoner.dev/#'+tool.id+'">Project ↗</a>':''}${w.source?'<a href="'+w.source+'">Source ↗</a>':''}${archive}${w.download?`<a href="${esc(w.download)}">Download ZIP ↓</a>`:''}${tool?.id==='civilday'?`<a href="${tool.url}Resources.html">Data &amp; methods ↗</a>`:''}</div>${editions(w)}</div>
  ${citation(w,w.kind)}</li>`;
