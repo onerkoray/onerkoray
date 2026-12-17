@@ -27,7 +27,9 @@
     "doi": "10.5281/zenodo.25235365",
     "source": "https://github.com/onerkoray/civil-day-atlas/tree/64ee4517e5d95a953bd904cb525f9a95c38275d1",
     "archive": "swh:1:rev:64ee4517e5d95a953bd904cb525f9a95c38275d1",
-    "description": "Civil Day Atlas compares the duration of local calendar dates, sampling coverage and changes across historical time zone revisions."
+    "description": "Civil Day Atlas compares the duration of local calendar dates, sampling coverage and changes across historical time zone revisions.",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "licenseLabel": "CC BY 4.0"
   },
   {
     "title": "Global Indicator Revision Database (GIRD) — selected series, 0.9.0 revision 8",
@@ -36,7 +38,10 @@
     "version": "0.9.0-main-r8",
     "doi": "10.5281/zenodo.25162320",
     "source": "https://github.com/onerkoray/gird",
-    "description": "Selected releases of global indicator series let researchers compare estimates for the same country and period across successive publications."
+    "description": "Selected releases of global indicator series let researchers compare estimates for the same country and period across successive publications.",
+    "license": "https://research.korayoner.dev/#gird-r8-rights",
+    "licenseLabel": "Component-specific rights and mandatory source terms",
+    "rightsNote": "© 2026 Koray Öner, original selection and documentation where protected. Source rights remain with the respective providers. See component notices and sources.csv."
   },
   {
     "title": "Archive of Global Communications (AGC) — SQLite reader",
@@ -90,7 +95,9 @@
     "version": "2026-12-10",
     "doi": "10.5281/zenodo.25034688",
     "source": "https://github.com/onerkoray/blastmap",
-    "description": "This large-scale snapshot series covers the top 100,000 sites and records their dependencies on DNS, content delivery, hosting and certificate providers."
+    "description": "This large-scale snapshot series covers the top 100,000 sites and records their dependencies on DNS, content delivery, hosting and certificate providers.",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "licenseLabel": "CC BY 4.0"
   },
   {
     "title": "wordtrail: an etymology graph built from English Wiktionary",
@@ -99,7 +106,9 @@
     "version": "2026-10-30",
     "doi": "10.5281/zenodo.25034693",
     "source": "https://github.com/onerkoray/wordtrail",
-    "description": "The graph connects words across languages using etymologies from English Wiktionary. It distinguishes directly documented relationships from inferred links."
+    "description": "The graph connects words across languages using etymologies from English Wiktionary. It distinguishes directly documented relationships from inferred links.",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "licenseLabel": "CC BY-SA 4.0"
   },
   {
     "title": "blastmap: weekly snapshots of the web's DNS, CDN, hosting and certificate dependencies",
@@ -108,7 +117,9 @@
     "version": "2026-12-09",
     "doi": "10.5281/zenodo.25034198",
     "source": "https://github.com/onerkoray/blastmap",
-    "description": "Weekly observations track how websites depend on DNS, content delivery, hosting and certificate providers, allowing comparisons across collection dates."
+    "description": "Weekly observations track how websites depend on DNS, content delivery, hosting and certificate providers, allowing comparisons across collection dates.",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "licenseLabel": "CC BY 4.0"
   },
   {
     "title": "Earth Afterlight: Area-Weighted VIIRS Night-Time Light Statistics by Country and Territory, 2012–2025",
@@ -117,7 +128,9 @@
     "doi": "10.6084/m9.figshare.35196664",
     "publisher": "Figshare",
     "kind": "Dataset",
-    "description": "Annual area-weighted statistics summarise VIIRS night-time light observations by country and territory from 2012 through 2025."
+    "description": "Annual area-weighted statistics summarise VIIRS night-time light observations by country and territory from 2012 through 2025.",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "licenseLabel": "CC BY 4.0"
   },
   {
     "title": "Gece Atlası: An Interactive Atlas of Night-Time Lights in Türkiye",
