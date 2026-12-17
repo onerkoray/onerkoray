@@ -25,7 +25,9 @@ function filter(){
   let count = 0;
   for(const row of rows){
     row.hidden = (group !== 'All' && row.dataset.kind !== group) || !fold(row.querySelector('div').textContent).includes(term);
-    if(!row.hidden) count++;
+    const details=row.querySelector('details');
+  if(details) details.open=Boolean(term && !row.hidden && fold(details.textContent).includes(term));
+  if(!row.hidden) count++;
   }
   get('[role=status]').textContent = count+' '+(count===1?'work':'works')+' in the selection';
   get('#empty').hidden = count !== 0;
@@ -47,18 +49,18 @@ window.addEventListener('hashchange',()=>{
     target.scrollIntoView();
   }
 });
-for(const row of rows){
-  const button = row.querySelector('.cite');
-  const link = row.querySelector('h2 a');
+for(const button of document.querySelectorAll('.cite')){
   button.hidden = !navigator.clipboard;
   button.onclick = async () => {
-    const year = row.querySelector('time').dateTime.slice(0,4);
-    const version = row.querySelector('.ids span')?.textContent;
     try {
-      await navigator.clipboard.writeText('Öner, K. ('+year+'). '+link.textContent+(version?' (version '+version+')':'')+' ['+row.dataset.kind+']. Zenodo. '+link.href);
+      await navigator.clipboard.writeText(button.dataset.citation);
       button.textContent = 'Copied';
     } catch { button.textContent = 'Copy failed'; }
-    get('[role=status]').textContent = button.textContent+' · '+row.querySelector('.ids a').textContent;
-    setTimeout(()=>{button.textContent='Copy citation';filter();},2000);
+    get('[role=status]').textContent = button.textContent+' · '+button.dataset.doi;
+    setTimeout(()=>{
+      button.textContent='Copy citation';
+      const count=rows.filter(row=>!row.hidden).length;
+      get('[role=status]').textContent=count+(count===1?' work':' works')+' in the selection';
+    },2000);
   };
 }

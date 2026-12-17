@@ -7,29 +7,55 @@ const url = 'https://research.korayoner.dev/';
 const orcid = 'https://orcid.org/0009-0005-8730-3577';
 const alex = 'https://openalex.org/A5001113375';
 const bio = 'https://korayoner.dev/koray-oner/';
-const types = {Paper:'ScholarlyArticle',Dataset:'Dataset',Software:'SoftwareSourceCode'};
-const groups = {All:'All works',Paper:'Papers',Dataset:'Datasets',Software:'Software'};
-assert.equal(new Set(works.map(w=>w.doi)).size,works.length);
+const types = {Paper:'ScholarlyArticle',Dataset:'Dataset',Software:'SoftwareSourceCode',Resource:'WebApplication'};
+const groups = {All:'All works',Paper:'Papers',Dataset:'Datasets',Software:'Software',Resource:'Online resources'};
+const records=works.flatMap(w=>[w,...(w.editions||[])]);
+const publisher=w=>w.publisher||'Zenodo';
+const anchor=w=>publisher(w).toLowerCase()+'-'+w.doi.split('.').at(-1);
+const identifiers=new Set();
+for(const w of records){
+  const key=w.doi.toLowerCase().replace(/(figshare[.]\d+)[.]v\d+$/,'$1');
+  assert(!identifiers.has(key),'Duplicate DOI '+key);
+  identifiers.add(key);
+  const prefix={Zenodo:'10.5281/zenodo.',Figshare:'10.6084/m9.figshare.',SSRN:'10.2139/ssrn.'}[publisher(w)];
+  assert(prefix && key.startsWith(prefix) && /^\d+$/.test(key.slice(prefix.length)));
+  assert(w.title && /^\d{4}(-\d{2}-\d{2})?$/.test(w.date));
+}
+assert.equal(new Set(works.map(anchor)).size,works.length);
 for(const w of works){
-  assert(types[w.kind] && w.title && /^10\.5281\/zenodo\.\d+$/.test(w.doi));
+  assert(types[w.kind]);
   assert.equal(new Date(w.date).toISOString().slice(0,10),w.date);
   if(w.archive) assert.equal(w.archive,'swh:1:rev:'+w.source.split('/').at(-1));
 }
+const bibText=value=>value.replaceAll('&','\\&').replaceAll('%','\\%');
 const cfg={...config('oss'),url,name:'Research',tagline:'by Koray Öner',licence:'MIT · site code',title:'Koray Öner — Research, papers, datasets and software',description:'Research by Koray Öner on social security, household finance, economic data revisions and digital history. Find papers, datasets, software and citations.'};
 const {head,brand,foot}=regions(cfg);
 const person={'@type':'Person','@id':url+'#author',name:'Koray Öner',alternateName:'Koray Oner',url,mainEntityOfPage:{'@id':url+'#profile'},identifier:orcid,sameAs:[orcid,alex,bio,'https://github.com/onerkoray']};
-const graph={'@context':'https://schema.org','@type':'ProfilePage','@id':url+'#profile',url,name:cfg.title,inLanguage:'en',description:cfg.description,mainEntity:person,hasPart:works.map(w=>({'@type':types[w.kind],name:w.title,url:'https://doi.org/'+w.doi,datePublished:w.date,identifier:w.doi,author:{'@id':person['@id']},...(w.version?{version:w.version}:{}),...(w.source?{[w.kind==='Software'?'codeRepository':'isBasedOn']:w.source}:{})}))};
+const graph={'@context':'https://schema.org','@type':'ProfilePage','@id':url+'#profile',url,name:cfg.title,inLanguage:'en',description:cfg.description,mainEntity:person,hasPart:works.map(w=>({'@type':types[w.kind],name:w.title,url:'https://doi.org/'+w.doi,datePublished:w.date,identifier:w.doi,author:{'@id':person['@id']},publisher:{'@type':'Organization',name:publisher(w)},
+ ...(w.editions?{workExample:w.editions.map(e=>({'@type':types[w.kind],name:e.title,datePublished:e.date,identifier:e.doi,url:'https://doi.org/'+e.doi,inLanguage:e.publisher==='SSRN'?'en':'tr'}))}:{}),...(w.version?{version:w.version}:{}),...(w.source?{[w.kind==='Software'?'codeRepository':'isBasedOn']:w.source}:{})}))};
 const count=k=>works.filter(w=>k==='All'||w.kind===k).length;
+function citation(w,kind){
+ const type=kind==='Resource'?'Online resource':kind==='Paper'?'Preprint':kind;
+ const version=w.version?' (version '+w.version+')':'';
+ const value='Öner, K. ('+w.date.slice(0,4)+'). '+w.title+version+' ['+type+']. '+publisher(w)+'. https://doi.org/'+w.doi;
+ return `<button class="cite" hidden data-citation="${esc(value)}" data-doi="${w.doi}" aria-label="Copy citation for ${esc(w.title)} on ${publisher(w)}">Copy citation</button>`;
+}
+function editions(w){
+ if(!w.editions) return '';
+ return `<details><summary>${w.editions.map(e=>e.publisher==='SSRN'?'SSRN (English)':e.publisher).join(' · ')}</summary>
+ ${w.editions.map(e=>`<div class="edition"><div><a href="https://doi.org/${e.doi}" lang="${e.publisher==='SSRN'?'en':'tr'}">${esc(e.title)}</a>
+ <div class="ids">${e.publisher} · ${e.date} · ${e.doi}</div></div>${citation(e,w.kind)}</div>`).join('')}</details>`;
+}
 const rows=works.map(w=>{
  const doi='https://doi.org/'+w.doi;
  const archive=w.archive?' <a href="https://archive.softwareheritage.org/'+w.archive+'/">Archived code ↗</a>':'';
  const name=w.source?.split('/')[4];
  const tool=FAMILY.find(p=>p.repo==='onerkoray/'+name);
- return `<li data-kind="${w.kind}" id="zenodo-${w.doi.split('.').at(-1)}"><time datetime="${w.date}">${w.date}</time><span class="kind">${w.kind}</span>
+ return `<li data-kind="${w.kind}" id="${anchor(w)}"><time datetime="${w.date}">${w.date}</time><span class="kind">${w.kind}</span>
  <div><h2><a href="${doi}" lang="${w.kind==='Paper'?'tr':'en'}">${esc(w.title)}</a></h2>
- <div class="ids"><a href="${doi}">${w.doi}</a>${w.version?'<span>'+esc(w.version)+'</span>':''}
- ${tool?'<a href="'+tool.url+'">Explore ↗</a> <a href="https://oss.korayoner.dev/#'+tool.id+'">Project ↗</a>':''}${w.source?'<a href="'+w.source+'">Source ↗</a>':''}${archive}${w.download?`<a href="${esc(w.download)}">Download ZIP ↓</a>`:''}${tool?.id==='civilday'?`<a href="${tool.url}Resources.html">Data &amp; methods ↗</a>`:''}</div></div>
- <button class="cite" hidden aria-label="Copy citation for ${esc(w.title)}">Copy citation</button></li>`;
+ <div class="ids">${w.publisher?w.publisher+' · ':''}<a href="${doi}">${w.doi}</a>${w.version?'<span>'+esc(w.version)+'</span>':''}
+ ${tool?'<a href="'+tool.url+'">Explore ↗</a> <a href="https://oss.korayoner.dev/#'+tool.id+'">Project ↗</a>':''}${w.source?'<a href="'+w.source+'">Source ↗</a>':''}${archive}${w.download?`<a href="${esc(w.download)}">Download ZIP ↓</a>`:''}${tool?.id==='civilday'?`<a href="${tool.url}Resources.html">Data &amp; methods ↗</a>`:''}</div>${editions(w)}</div>
+ ${citation(w,w.kind)}</li>`;
 }).join('\n');
 const storm=FAMILY.find(p=>p.id==='stormledger');
 const lab=FAMILY.find(p=>p.id==='trilemma');
@@ -52,15 +78,15 @@ ${head.replace(/<meta property="og:image.*\n/g,'').replace('summary_large_image'
 <div class="ids"><a href="${lab.url}report.pdf">Technical report (PDF) ↗</a><a href="${lab.url}publications/">Related publications ↗</a><a href="${lab.url}studies/">Studies ↗</a><a href="${lab.url}lab/">Lab ↗</a><a href="https://github.com/${lab.repo}">Source ↗</a><a href="https://oss.korayoner.dev/#${lab.id}">Project ↗</a></div></aside>
 <div class="bar"><nav hidden aria-label="Filter by work type">${Object.entries(groups).map(([k,label])=>`<button data-filter="${k}" aria-pressed="${k==='All'}">${label} <small>${count(k)}</small></button>`).join('')}</nav>
 <input hidden type="search" aria-label="Search works" placeholder="Search title or DOI"></div>
-<div class="note"><span role="status">${works.length} selected works</span><a href="/koray-oner.bib" download>Download BibTeX ↓</a></div>
+<div class="note"><span role="status">${works.length} works · ${records.length} DOIs</span><a href="/koray-oner.bib" download>Download BibTeX ↓</a></div>
 <ul>${rows}</ul><p id="empty" hidden>No matches. Try a shorter title or another type.</p>
 </main>${foot}</body></html>`;
 writeFileSync('dist/research.html',page);
 writeFileSync('dist/koray-oner.bib',works.map(w=>`@misc{Oner${w.doi.split('.').at(-1)},
   author = {Öner, Koray},
-  title = {{${w.title.replaceAll('&','\\&').replaceAll('%','\\%')}}},
+  title = {{${bibText(w.title)}}},
   year = {${w.date.slice(0,4)}},
-  publisher = {Zenodo},${w.version?'\n  version = {'+w.version+'},':''}
+  publisher = {${publisher(w)}},${w.editions?'\n  note = {'+w.editions.map(e=>e.publisher+' ('+e.date.slice(0,4)+')'+(e.publisher==='SSRN'?' '+bibText(e.title):'')+' DOI '+e.doi).join(', ')+'},':''}${w.version?'\n  version = {'+w.version+'},':''}
   doi = {${w.doi}},
   url = {https://doi.org/${w.doi}}
 }`).join('\n\n')+'\n');

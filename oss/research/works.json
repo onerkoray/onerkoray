@@ -94,18 +94,64 @@
     "source": "https://github.com/onerkoray/blastmap"
   },
   {
+    "title": "Earth Afterlight: Area-Weighted VIIRS Night-Time Light Statistics by Country and Territory, 2012–2025",
+    "date": "2026-12-02",
+    "version": "1",
+    "doi": "10.6084/m9.figshare.35196664",
+    "publisher": "Figshare",
+    "kind": "Dataset"
+  },
+  {
+    "title": "Gece Atlası: An Interactive Atlas of Night-Time Lights in Türkiye",
+    "date": "2026-12-02",
+    "version": "1",
+    "doi": "10.6084/m9.figshare.35196547",
+    "publisher": "Figshare",
+    "kind": "Resource"
+  },
+  {
     "title": "Faiz Oranı Riski, Mevduat İmtiyazı ve Banka Kırılganlığı: Vade Dönüşümünün Ekonomisi Üzerine Analitik Bir İnceleme",
     "kind": "Paper",
     "date": "2026-11-22",
     "version": "1.0",
-    "doi": "10.5281/zenodo.24446986"
+    "doi": "10.5281/zenodo.24446986",
+    "editions": [
+      {
+        "title": "Faiz Oranı Riski, Mevduat İmtiyazı ve Banka Kırılganlığı: Vade Dönüşümünün Ekonomisi Üzerine Analitik Bir İnceleme",
+        "date": "2026-11-23",
+        "version": "2",
+        "doi": "10.6084/m9.figshare.35089369",
+        "publisher": "Figshare"
+      },
+      {
+        "title": "Interest Rate Risk, the Deposit Franchise and Bank Fragility: An Analytical Examination of the Economics of Maturity Transformation",
+        "date": "2026",
+        "doi": "10.2139/ssrn.7744704",
+        "publisher": "SSRN"
+      }
+    ]
   },
   {
     "title": "Faktör Hayvanat Bahçesi ve Tekrarlanabilirlik Tartışması: Hisse Senedi Getiri Anomalilerinin Güvenilirliği ve Küçük Piyasalar İçin Çıkarımlar",
     "kind": "Paper",
     "date": "2026-11-22",
     "version": "1.0",
-    "doi": "10.5281/zenodo.24446973"
+    "doi": "10.5281/zenodo.24446973",
+    "editions": [
+      {
+        "title": "Faktör Hayvanat Bahçesi ve Tekrarlanabilirlik Tartışması: Hisse Senedi Getiri Anomalilerinin Güvenilirliği ve Küçük Piyasalar İçin Çıkarımlar",
+        "date": "2026-11-23",
+        "version": "1",
+        "doi": "10.6084/m9.figshare.35085097",
+        "publisher": "Figshare"
+      },
+      {
+        "title": "The Factor Zoo and the Replication Debate: The Reliability of Stock Return Anomalies and Implications for Small Markets",
+        "date": "2026",
+        "doi": "10.2139/ssrn.7744680",
+        "publisher": "SSRN"
+      }
+    ]
   },
   {
     "title": "Türkiye'de Hanehalkı Bütçesinin Konuta Kayışı ve Fiyat Şoklarına Duyarlılık",
@@ -127,21 +173,54 @@
     "kind": "Paper",
     "date": "2026-09-26",
     "version": "",
-    "doi": "10.5281/zenodo.22972569"
+    "doi": "10.5281/zenodo.22972569",
+    "editions": [
+      {
+        "title": "Gelişmekte Olan Hisse Senedi Piyasalarında Yatırımcı Duyarlılığı ve Arbitraj Sınırları: Borsa İstanbul İçin Kuramsal Bir Çerçeve ve Sınanabilir Önermeler",
+        "date": "2026-11-10",
+        "version": "1",
+        "doi": "10.6084/m9.figshare.34964413",
+        "publisher": "Figshare"
+      }
+    ]
   },
   {
     "title": "Yüksek Enflasyon Ortamında Sermaye Yapısı Kararları ve Finansal Kaldıracın Ölçümü: TMS 29 Uygulamasının Kuramsal ve Yöntemsel Sonuçları",
     "kind": "Paper",
     "date": "2026-09-26",
     "version": "",
-    "doi": "10.5281/zenodo.22972368"
+    "doi": "10.5281/zenodo.22972368",
+    "editions": [
+      {
+        "title": "Yüksek Enflasyon Ortamında Sermaye Yapısı Kararları ve Finansal Kaldıracın Ölçümü: TMS 29 Uygulamasının Kuramsal ve Yöntemsel Sonuçları",
+        "date": "2026-11-10",
+        "version": "1",
+        "doi": "10.6084/m9.figshare.34964410",
+        "publisher": "Figshare"
+      }
+    ]
   },
   {
     "title": "Faiz Oranı Değişimlerinin Banka Kârlılığı ve Kredi Büyümesine Etkisi: Türkiye'de Fiyat ve Miktar Araçlarının Ayrışması (2021–2026)",
     "kind": "Paper",
     "date": "2026-09-20",
     "version": "",
-    "doi": "10.5281/zenodo.22852342"
+    "doi": "10.5281/zenodo.22852342",
+    "editions": [
+      {
+        "title": "Faiz Oranı Değişimlerinin Banka Kârlılığı ve Kredi Büyümesine Etkisi: Türkiye’de Fiyat ve Miktar Araçlarının Ayrışması (2021–2026)",
+        "date": "2026-11-10",
+        "version": "1",
+        "doi": "10.6084/m9.figshare.34964422",
+        "publisher": "Figshare"
+      },
+      {
+        "title": "The Effect of Interest Rate Changes on Bank Profitability and Credit Growth: The Decoupling of Price and Quantity Instruments in Türkiye (2021-2026)",
+        "date": "2026",
+        "doi": "10.2139/ssrn.7638938",
+        "publisher": "SSRN"
+      }
+    ]
   },
   {
     "title": "Akış ve Stok: BES Devlet Katkısının Efektif Getirisi ve 2026 İndiriminin Ufuk Etkisi (Eşleşme, Hak Ediş ve Fon Giderlerinin Birleşik Bir Ölçümü)",
@@ -155,27 +234,75 @@
     "kind": "Paper",
     "date": "2026-09-15",
     "version": "",
-    "doi": "10.5281/zenodo.22818390"
+    "doi": "10.5281/zenodo.22818390",
+    "editions": [
+      {
+        "title": "Endekslemenin Aritmetiği: Türkiye’de Ücret Vergisi Tarifesinde Dilim Kayması (2022–2026 Dönemi İçin Bir Ölçüm ve Bir Nötrleştirme Önermesi)",
+        "date": "2026-11-06",
+        "version": "2",
+        "doi": "10.6084/m9.figshare.34933182",
+        "publisher": "Figshare"
+      },
+      {
+        "title": "The Arithmetic of Indexation: Bracket Creep in the Turkish Wage Income Tax Schedule — A Measurement for 2022–2026 and a Neutralisation Proposition",
+        "date": "2026",
+        "doi": "10.2139/ssrn.7663939",
+        "publisher": "SSRN"
+      }
+    ]
   },
   {
     "title": "Türkiye'de Emekliliğin Finansal Matematiği: Nüfus yaşlanması, çalışma hayatı, gelir ve tasarruf ilişkileri",
     "kind": "Paper",
     "date": "2026-09-13",
     "version": "",
-    "doi": "10.5281/zenodo.22819909"
+    "doi": "10.5281/zenodo.22819909",
+    "editions": [
+      {
+        "title": "Türkiye’de Emekliliğin Finansal Matematiği: Nüfus yaşlanması, çalışma hayatı, gelir ve tasarruf ilişkileri",
+        "date": "2026-11-10",
+        "version": "1",
+        "doi": "10.6084/m9.figshare.34964401",
+        "publisher": "Figshare"
+      }
+    ]
   },
   {
     "title": "OECD Verileriyle Türkiye Ekonomisinin Finansal Haritası: Tasarruf, Yatırım, Borçluluk ve Sermaye Akımları",
     "kind": "Paper",
     "date": "2026-09-10",
     "version": "",
-    "doi": "10.5281/zenodo.22819842"
+    "doi": "10.5281/zenodo.22819842",
+    "editions": [
+      {
+        "title": "OECD Verileriyle Türkiye Ekonomisinin Finansal Haritası: Tasarruf, Yatırım, Borçluluk ve Sermaye Akımları",
+        "date": "2026-10-29",
+        "version": "1",
+        "doi": "10.6084/m9.figshare.34847334",
+        "publisher": "Figshare"
+      }
+    ]
   },
   {
     "title": "Ücret Üzerindeki Zorunlu Yükün Biçimi: Türkiye'de Vergi Kamasının Prim Tavanında Kırılması (2026 Parametreleriyle Bir Ölçüm ve Kapalı Form Türetme)",
     "kind": "Paper",
     "date": "2026-09-09",
     "version": "",
-    "doi": "10.5281/zenodo.22819021"
+    "doi": "10.5281/zenodo.22819021",
+    "editions": [
+      {
+        "title": "Ücret Üzerindeki Zorunlu Yükün Biçimi: Türkiye’de Vergi Kamasının Prim Tavanında Kırılması (2026 Parametreleriyle Bir Ölçüm ve Kapalı Form Türetme)",
+        "date": "2026-11-01",
+        "version": "1",
+        "doi": "10.6084/m9.figshare.34875939",
+        "publisher": "Figshare"
+      },
+      {
+        "title": "The Shape of the Mandatory Burden on Wages: The Break in the Turkish Tax Wedge at the Social Security Contribution Ceiling — A Measurement and Closed-Form Derivation Using 2026 Parameters",
+        "date": "2026",
+        "doi": "10.2139/ssrn.7664000",
+        "publisher": "SSRN"
+      }
+    ]
   }
 ]

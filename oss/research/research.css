@@ -41,7 +41,12 @@ h2 a{color:inherit}
 .ids{margin-top:6px;flex-wrap:wrap;gap:4px 15px;overflow-wrap:anywhere}
 .ids a:first-child{color:var(--kd-muted)}
 .cite{font-size:13px;border:1px solid var(--kd-line2)}
+summary{cursor:pointer;color:var(--kd-accent);font-size:13px;margin-top:9px}
+.edition{display:flex;gap:12px;align-items:baseline;justify-content:space-between;border-left:2px solid var(--kd-line);padding-left:12px;margin-top:12px;overflow-wrap:anywhere}
+.edition .cite{white-space:nowrap}
 @media(max-width:760px){
+.edition{display:block}
+.edition .cite{margin-top:6px}
 section{display:block;padding:26px 0}
 dl{margin:20px 0 0;padding:0;border:none;gap:6px 15px}
 input{width:100%}

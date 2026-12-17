@@ -381,6 +381,22 @@ test("research profile lists each Zenodo version once, with citations and canoni
   assert(!page.includes("zenodo.25033270"));
 });
 
+test("each research DOI has a single citation and a BibTeX reference", () => {
+  const page = readFileSync("dist/research.html", "utf8");
+  const bib = readFileSync("dist/koray-oner.bib", "utf8");
+  const works = JSON.parse(readFileSync("oss/research/works.json", "utf8"));
+  const records = works.flatMap(w => [w, ...(w.editions || [])]);
+  const ids = [...page.matchAll(/data-doi="([^"]+)"/g)].map(m => m[1]);
+  assert.equal(new Set(ids).size, records.length);
+  assert.equal(ids.length, records.length);
+  assert.equal(bib.split("@misc{").length - 1, works.length);
+  for (const w of records) {
+    assert(ids.includes(w.doi));
+    assert(page.includes("]. " + (w.publisher || "Zenodo") + ". https://doi.org/" + w.doi));
+    assert(bib.includes(w.doi));
+  }
+});
+
 test("directory citations reach the corresponding research records", () => {
   const research = readFileSync("dist/research.html", "utf8");
   const works = JSON.parse(readFileSync("oss/research/works.json", "utf8"));
