@@ -393,6 +393,11 @@ test("directory citations reach the corresponding research records", () => {
     if (!project) continue;
     const card = html.split('<section id="' + project.id + '"')[1].split("</section>")[0];
     assert(card.includes('href="https://research.korayoner.dev/#' + id + '"'));
+    if (w.download) {
+      assert(w.download.startsWith("https://zenodo.org/records/" + w.doi.split(".").at(-1) + "/files/"));
+      assert(card.includes('href="https://doi.org/' + w.doi + '"'));
+      for (const view of [card, row]) assert(view.includes('href="' + w.download + '"'));
+    }
     assert(row.includes('href="https://oss.korayoner.dev/#' + project.id + '"'));
   }
   assert(html.includes('href="https://doi.org/10.5281/zenodo.25235365"'));

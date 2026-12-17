@@ -24,6 +24,9 @@ const functions = projects.map(p=>{
     const label = w.kind==="Dataset" ? (p.id==="blastmap" ? (w.title.includes("100,000")?"100K dataset":"Weekly dataset") : "Dataset") : "Software";
     return `<a href="https://research.korayoner.dev/#zenodo-${w.doi.split(".").at(-1)}">${label} citation ↗</a>`;
   });
+  for (const w of records.filter(w => w.download)) {
+    citations.push(`<a href="https://doi.org/${w.doi}">DOI ${esc(w.version)} ↗</a><a href="${esc(w.download)}">Download ZIP ↓</a>`);
+  }
   if(p.id==="civilday") citations.unshift(`<a href="${p.url}Resources.html">Data &amp; methods ↗</a>`);
   if(["trilemma","stormledger"].includes(p.id)) citations.push(`<a href="https://research.korayoner.dev/#${p.id}">Research project ↗</a>`);
   const pkg = installation(p);

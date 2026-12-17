@@ -28,7 +28,7 @@ const rows=works.map(w=>{
  return `<li data-kind="${w.kind}" id="zenodo-${w.doi.split('.').at(-1)}"><time datetime="${w.date}">${w.date}</time><span class="kind">${w.kind}</span>
  <div><h2><a href="${doi}" lang="${w.kind==='Paper'?'tr':'en'}">${esc(w.title)}</a></h2>
  <div class="ids"><a href="${doi}">${w.doi}</a>${w.version?'<span>'+esc(w.version)+'</span>':''}
- ${tool?'<a href="'+tool.url+'">Explore ↗</a> <a href="https://oss.korayoner.dev/#'+tool.id+'">Project ↗</a>':''}${w.source?'<a href="'+w.source+'">Source ↗</a>':''}${archive}${tool?.id==='civilday'?`<a href="${tool.url}Resources.html">Data &amp; methods ↗</a>`:''}</div></div>
+ ${tool?'<a href="'+tool.url+'">Explore ↗</a> <a href="https://oss.korayoner.dev/#'+tool.id+'">Project ↗</a>':''}${w.source?'<a href="'+w.source+'">Source ↗</a>':''}${archive}${w.download?`<a href="${esc(w.download)}">Download ZIP ↓</a>`:''}${tool?.id==='civilday'?`<a href="${tool.url}Resources.html">Data &amp; methods ↗</a>`:''}</div></div>
  <button class="cite" hidden aria-label="Copy citation for ${esc(w.title)}">Copy citation</button></li>`;
 }).join('\n');
 const storm=FAMILY.find(p=>p.id==='stormledger');
