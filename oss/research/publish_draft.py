@@ -7,10 +7,10 @@ import re
 
 from audit import doi
 
-BRANCH = 'codex/research-citations'
+BRANCH = 'codex/research-removed-draft-1b877ac'
 FILE = 'oss/research/works.json'
 BOT = '41898282+github-actions[bot]@users.noreply.github.com'
-TITLE = 'Update Research with verified publication records'
+TITLE = '[Temporary verification] Update Research with verified publication records'
 MARK = '<!-- research-citations -->'
 
 
@@ -31,7 +31,7 @@ def check_branch(base, tip):
 
 
 def history(repo):
-    query = f'repos/{repo}/pulls?state=all&base=main&per_page=100'
+    query = f'repos/{repo}/pulls?state=all&base=codex/research-removed-1b877ac&per_page=100'
     pages = json.loads(subprocess.check_output(['gh', 'api', '--paginate', '--slurp', query]))
     return [p for page in pages for p in page
             if p['head']['label'] == 'onerkoray:' + p['head']['ref']
@@ -103,10 +103,10 @@ def filter_additions(base, ignored):
 
 def publish():
     repo = os.environ['GITHUB_REPOSITORY']
-    if repo != 'onerkoray/onerkoray' or os.environ['GITHUB_REF'] != 'refs/heads/main':
+    if repo != 'onerkoray/onerkoray' or os.environ['GITHUB_REF'] != 'refs/heads/codex/research-removed-1b877ac':
         raise ValueError('Unexpected repository or ref')
     base = git('rev-parse','HEAD')
-    if git('ls-remote','origin','refs/heads/main').split()[0] != base:
+    if git('ls-remote','origin','refs/heads/codex/research-removed-1b877ac').split()[0] != base:
         raise ValueError('Main moved. Run the audit again.')
     if git('diff','--name-only','HEAD') != FILE:
         raise ValueError('Expected only a catalogue change')
@@ -116,7 +116,7 @@ def publish():
     ref = 'refs/heads/'+branch
     remote = git('ls-remote','origin',ref)
     tip = remote.split()[0] if remote else None
-    if pr and (not pr['draft'] or pr['base']['ref'] != 'main' or
+    if pr and (not pr['draft'] or pr['base']['ref'] != 'codex/research-removed-1b877ac' or
                pr['head']['sha'] != tip or pr['user']['login'] != 'github-actions[bot]' or
                MARK not in (pr['body'] or '')):
         raise ValueError('Existing PR is not an editable automation draft')
@@ -137,7 +137,7 @@ def publish():
         body = MARK + '\n\nReview the new DOIs, translations, versions and author credits in works.json. ' \
             'Only the Research directory is changed. No external registry is edited.\n\n' \
             'Audit: https://github.com/'+repo+'/actions/runs/'+os.environ['GITHUB_RUN_ID']
-        subprocess.run(['gh','pr','create','--repo',repo,'--base','main','--head',branch,
+        subprocess.run(['gh','pr','create','--repo',repo,'--base','codex/research-removed-1b877ac','--head',branch,
                         '--draft','--title',TITLE,'--body',body],check=True)
     else:
         print('Draft already exists:',pr['number'])
