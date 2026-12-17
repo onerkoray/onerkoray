@@ -12,6 +12,8 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
+import licenses
+
 ORCID = '0009-0005-8730-3577'
 SITE = 'https://research.korayoner.dev/'
 TYPES = {'Paper': {'preprint', 'working-paper', 'journal-article'},
@@ -119,19 +121,23 @@ def datacite(fetch):
             resource = {'type': 'publication', 'subtype': 'preprint'}
         elif kind == 'Text' and types['resourceType'] == 'Working paper':
             resource = {'type': 'publication', 'subtype': 'workingpaper'}
-        deposits.append({'doi': key, 'metadata': {
+        deposits.append({'doi': key, 'rightsList': m.get('rightsList', []), 'metadata': {
             'title': m['titles'][0]['title'], 'publication_date': issued,
             'version': m['version'] or '', 'resource_type': resource, 'creators': creators}})
     return deposits
+
+
+def temporary(exc):
+    return (isinstance(exc, (TimeoutError, ConnectionError, urllib.error.URLError))
+            and not isinstance(getattr(exc, 'reason', None), ssl.SSLError)
+            and (not isinstance(exc, urllib.error.HTTPError) or exc.code in (408, 429, 500, 502, 503, 504)))
 
 
 def registry(fetch):
     try:
         return zenodo(fetch), 'Zenodo'
     except (TimeoutError, ConnectionError, urllib.error.URLError) as exc:
-        if isinstance(getattr(exc, 'reason', None), ssl.SSLError):
-            raise
-        if isinstance(exc, urllib.error.HTTPError) and exc.code not in (408, 429, 500, 502, 503, 504):
+        if not temporary(exc):
             raise
         print('Zenodo unavailable. Checking its live DataCite deposits. Drafts disabled.', flush=True)
         return datacite(fetch), 'Zenodo via DataCite'
@@ -272,16 +278,22 @@ def main():
     works = json.loads(Path('oss/research/works.json').read_text(encoding='utf8'))
     records = catalog(works, errors)
     bib = Path('dist/koray-oner.bib').read_text(encoding='utf8')
-    errors.extend(check_output(records, Path('dist/research.html').read_text(encoding='utf8'), bib))
+    datasets = [w for w in works if w['kind'] == 'Dataset']
+    built = Path('dist/research.html').read_text(encoding='utf8')
+    errors.extend(check_output(records, built, bib))
+    errors.extend(licenses.page(datasets, built))
     stats = [f'Research: {len(works)} works, {len(records)} DOIs']
     if not args.offline:
         groups = json.loads(read('https://pub.orcid.org/v3.0/'+ORCID+'/works'))['group']
         deposits, source = registry(lambda url: json.loads(read(url)))
         errors.extend(reconcile(records, groups, deposits))
+        errors.extend(licenses.sources(datasets, deposits, read, temporary, stats))
         stats.append(f'ORCID: {len(groups)} groups. {source}: {len(deposits)} published records.')
     if args.live:
         live_bib = read(SITE+'koray-oner.bib', '*/*')
-        errors.extend('Live: '+e for e in check_output(records, read(SITE, 'text/html'), live_bib))
+        live = read(SITE, 'text/html')
+        errors.extend('Live: '+e for e in check_output(records, live, live_bib))
+        errors.extend('Live: '+e for e in licenses.page(datasets, live))
         if live_bib != bib:
             errors.append('Live BibTeX differs from build')
         stats.append('Live HTML and BibTeX checked.')

@@ -44,3 +44,18 @@ check. The report identifies the source used. No cached catalogue is substituted
 The DOI index can lag behind Zenodo. Draft creation is disabled on fallback runs.
 The next run tries Zenodo first. Check the summary before treating a clean fallback
 as evidence that the Zenodo service has recovered.
+
+## Dataset licences
+
+The citation audit checks each dataset by DOI in the built page and, with
+`--live`, on Research. The disclosure and JSON-LD must agree with works.json.
+Online checks reuse Zenodo search results and compare GIRD R8 against its
+full rights export, including the source terms and copyright notice.
+For Earth Afterlight the versioned Figshare README governs country statistics.
+Only that text file is read. Conflicting API licence metadata fails the audit.
+
+During a temporary Zenodo outage the DataCite check covers standard licences
+and the GIRD rights title and copyright. If the full export is unavailable,
+the run warns that component verification remains pending. Check the next
+online run for a complete comparison. Review discrepancies manually before
+changing any licence.
