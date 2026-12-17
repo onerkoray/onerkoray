@@ -347,5 +347,11 @@
       "destination": "/",
       "permanent": true
     }
-  ]
+  ],
+  "git": {
+    "deploymentEnabled": {
+      "codex/research-check-335a4d1": false,
+      "codex/research-check-draft-335a4d1": false
+    }
+  }
 }
