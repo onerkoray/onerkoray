@@ -1,0 +1,47 @@
+name: Research citation audit
+on:
+  schedule:
+    # Daily at 08:43 Istanbul time.
+    - cron: '43 5 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['oss/research/**', 'oss/build.mjs', '.github/workflows/research.yml']
+  pull_request:
+    paths: ['oss/research/**', 'oss/build.mjs', '.github/workflows/research.yml']
+permissions:
+  contents: read
+concurrency:
+  group: research-audit-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - run: python3 -B -m unittest discover -s oss/research -p 'test_audit.py'
+      - run: node oss/build.mjs
+      - name: Check proposed citations offline
+        if: github.event_name == 'pull_request'
+        run: python3 -B oss/research/audit.py --offline
+      - name: Compare main with ORCID and Zenodo
+        if: github.event_name == 'push'
+        run: python3 -B oss/research/audit.py
+      - name: Verify deployment after main updates
+        if: github.event_name == 'push'
+        run: |
+          for delay in 10 20 40 60; do
+            sleep "$delay"
+            python3 -B oss/research/audit.py --offline --live && exit 0
+          done
+          exit 1
+      - name: Check public registries, deployed citations and BibTeX
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: python3 -B oss/research/audit.py --live

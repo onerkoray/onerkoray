@@ -129,7 +129,8 @@
         "doi": "10.2139/ssrn.7744704",
         "publisher": "SSRN"
       }
-    ]
+    ],
+    "citationType": "Preprint"
   },
   {
     "title": "Faktör Hayvanat Bahçesi ve Tekrarlanabilirlik Tartışması: Hisse Senedi Getiri Anomalilerinin Güvenilirliği ve Küçük Piyasalar İçin Çıkarımlar",
@@ -151,14 +152,16 @@
         "doi": "10.2139/ssrn.7744680",
         "publisher": "SSRN"
       }
-    ]
+    ],
+    "citationType": "Preprint"
   },
   {
     "title": "Türkiye'de Hanehalkı Bütçesinin Konuta Kayışı ve Fiyat Şoklarına Duyarlılık",
     "kind": "Paper",
     "date": "2026-10-29",
     "version": "v1.1",
-    "doi": "10.5281/zenodo.23771234"
+    "doi": "10.5281/zenodo.23771234",
+    "citationType": "Working paper"
   },
   {
     "title": "Hesap Çekirdeği: Payroll, Tax and Financial Calculation Software for Türkiye (v1.3.0)",
@@ -182,7 +185,8 @@
         "doi": "10.6084/m9.figshare.34964413",
         "publisher": "Figshare"
       }
-    ]
+    ],
+    "citationType": "Working paper"
   },
   {
     "title": "Yüksek Enflasyon Ortamında Sermaye Yapısı Kararları ve Finansal Kaldıracın Ölçümü: TMS 29 Uygulamasının Kuramsal ve Yöntemsel Sonuçları",
@@ -198,7 +202,8 @@
         "doi": "10.6084/m9.figshare.34964410",
         "publisher": "Figshare"
       }
-    ]
+    ],
+    "citationType": "Working paper"
   },
   {
     "title": "Faiz Oranı Değişimlerinin Banka Kârlılığı ve Kredi Büyümesine Etkisi: Türkiye'de Fiyat ve Miktar Araçlarının Ayrışması (2021–2026)",
@@ -220,14 +225,16 @@
         "doi": "10.2139/ssrn.7638938",
         "publisher": "SSRN"
       }
-    ]
+    ],
+    "citationType": "Working paper"
   },
   {
     "title": "Akış ve Stok: BES Devlet Katkısının Efektif Getirisi ve 2026 İndiriminin Ufuk Etkisi (Eşleşme, Hak Ediş ve Fon Giderlerinin Birleşik Bir Ölçümü)",
     "kind": "Paper",
     "date": "2026-09-20",
     "version": "",
-    "doi": "10.5281/zenodo.22852165"
+    "doi": "10.5281/zenodo.22852165",
+    "citationType": "Working paper"
   },
   {
     "title": "Endekslemenin Aritmetiği: Türkiye'de Ücret Vergisi Tarifesinde Dilim Kayması (2022–2026 Dönemi İçin Bir Ölçüm ve Bir Nötrleştirme Önermesi)",
@@ -249,7 +256,8 @@
         "doi": "10.2139/ssrn.7663939",
         "publisher": "SSRN"
       }
-    ]
+    ],
+    "citationType": "Working paper"
   },
   {
     "title": "Türkiye'de Emekliliğin Finansal Matematiği: Nüfus yaşlanması, çalışma hayatı, gelir ve tasarruf ilişkileri",
@@ -265,7 +273,8 @@
         "doi": "10.6084/m9.figshare.34964401",
         "publisher": "Figshare"
       }
-    ]
+    ],
+    "citationType": "Working paper"
   },
   {
     "title": "OECD Verileriyle Türkiye Ekonomisinin Finansal Haritası: Tasarruf, Yatırım, Borçluluk ve Sermaye Akımları",
@@ -281,7 +290,8 @@
         "doi": "10.6084/m9.figshare.34847334",
         "publisher": "Figshare"
       }
-    ]
+    ],
+    "citationType": "Working paper"
   },
   {
     "title": "Ücret Üzerindeki Zorunlu Yükün Biçimi: Türkiye'de Vergi Kamasının Prim Tavanında Kırılması (2026 Parametreleriyle Bir Ölçüm ve Kapalı Form Türetme)",
@@ -303,6 +313,7 @@
         "doi": "10.2139/ssrn.7664000",
         "publisher": "SSRN"
       }
-    ]
+    ],
+    "citationType": "Working paper"
   }
 ]

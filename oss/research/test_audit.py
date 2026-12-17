@@ -1,0 +1,68 @@
+import unittest
+from audit import ORCID, catalog, check_output, doi, reconcile, zenodo
+
+KEY = '10.5281/zenodo.123'
+WORK = dict(title='Test', date='2026-01-01', kind='Software', version='1', doi=KEY, parent=KEY)
+
+
+def group(key=KEY):
+    return {'work-summary': [{'put-code': 1, 'type': 'software',
+            'title': {'title': {'value': 'Test'}, 'subtitle': {'value': 'A study'}},
+            'publication-date': {'year': {'value': '2026'}},
+            'external-ids': {'external-id': [{'external-id-type': 'doi',
+                'external-id-value': key, 'external-id-relationship': 'self'}]}}]}
+
+
+def record(key=KEY):
+    return {'id': key, 'doi': key, 'metadata': {'title': 'Test', 'publication_date': WORK['date'],
+            'version': '1', 'resource_type': {'type': 'software'}, 'creators': [{'orcid': ORCID}]}}
+
+
+class Audit(unittest.TestCase):
+    def test_subtitle_and_grouped_sources(self):
+        g = group()
+        g['work-summary'] *= 2
+        self.assertEqual(reconcile({KEY: WORK}, [g], [record()]), [])
+        self.assertEqual(reconcile({KEY: WORK}, [group('https://doi.org/'+KEY.upper())], [record()]), [])
+
+    def test_duplicate(self):
+        errors = []
+        catalog([WORK, WORK], errors)
+        self.assertEqual(len(errors), 2)
+        self.assertEqual(doi('10.6084/m9.figshare.123.v2'), '10.6084/m9.figshare.123')
+        self.assertTrue(reconcile({KEY: WORK}, [group(), group()], [record()]))
+
+    def test_new_records_in_either_registry(self):
+        self.assertTrue(reconcile({KEY: WORK}, [group(), group('10.2139/ssrn.999')], [record()]))
+        self.assertTrue(reconcile({KEY: WORK}, [group()], [record(), record(KEY+'4')]))
+
+    def test_missing_and_changed(self):
+        self.assertTrue(reconcile({KEY: WORK}, [group('10.2139/ssrn.999')], [record()]))
+        for field in ('title', 'version', 'kind', 'date'):
+            changed = dict(WORK, **{field: 'Dataset' if field == 'kind' else '2025-01-01'})
+            self.assertTrue(reconcile({KEY: changed}, [group()], [record()]))
+        r = record()
+        r['metadata']['creators'] = []
+        self.assertTrue(reconcile({KEY: WORK}, [group()], [r]))
+
+    def test_missing_output(self):
+        self.assertTrue(check_output({KEY: WORK}, '', ''))
+
+    def test_pagination_and_partial_response(self):
+        pages = iter([[record()], [record(KEY+'4')]])
+        self.assertEqual(len(zenodo(lambda _: {'hits': {'total': 2, 'hits': next(pages)}})), 2)
+        with self.assertRaises(ValueError):
+            zenodo(lambda _: {'hits': {'total': 2, 'hits': []}})
+
+    def test_group_contains_two_primary_records(self):
+        key = KEY+'4'
+        g = group()
+        g['work-summary'] += group(key)['work-summary']
+        records = {KEY: WORK, key: dict(WORK, doi=key, parent=key)}
+        self.assertTrue(reconcile(records, [g], [record(), record(key)]))
+
+    def test_duplicate_button_and_bad_citation(self):
+        html = f'<button data-doi="{KEY}" data-citation="wrong"></button>'
+        errors = check_output({KEY: WORK}, html*2, '')
+        self.assertTrue(any('repeated' in e for e in errors))
+        self.assertTrue(any('Citation or link' in e for e in errors))

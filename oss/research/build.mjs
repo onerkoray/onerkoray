@@ -35,7 +35,7 @@ const graph={'@context':'https://schema.org','@type':'ProfilePage','@id':url+'#p
  ...(w.editions?{workExample:w.editions.map(e=>({'@type':types[w.kind],name:e.title,datePublished:e.date,identifier:e.doi,url:'https://doi.org/'+e.doi,inLanguage:e.publisher==='SSRN'?'en':'tr'}))}:{}),...(w.version?{version:w.version}:{}),...(w.source?{[w.kind==='Software'?'codeRepository':'isBasedOn']:w.source}:{})}))};
 const count=k=>works.filter(w=>k==='All'||w.kind===k).length;
 function citation(w,kind){
- const type=kind==='Resource'?'Online resource':kind==='Paper'?'Preprint':kind;
+ const type=w.citationType || (kind==='Resource'?'Online resource':kind==='Paper'?'Preprint':kind);
  const version=w.version?' (version '+w.version+')':'';
  const value='Öner, K. ('+w.date.slice(0,4)+'). '+w.title+version+' ['+type+']. '+publisher(w)+'. https://doi.org/'+w.doi;
  return `<button class="cite" hidden data-citation="${esc(value)}" data-doi="${w.doi}" aria-label="Copy citation for ${esc(w.title)} on ${publisher(w)}">Copy citation</button>`;
