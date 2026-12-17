@@ -1,5 +1,12 @@
 [
   {
+    "title": "StormLedger: matched tropical cyclone wind, pressure and centre comparisons across archive releases",
+    "kind": "Software",
+    "doi": "10.5281/zenodo.25315259",
+    "version": "0.12.1",
+    "date": "2026-12-16"
+  },
+  {
     "title": "Civil Day Atlas. Local date duration, sampling coverage and historical revisions",
     "kind": "Dataset",
     "date": "2026-12-15",
@@ -50,6 +57,13 @@
     "doi": "10.5281/zenodo.25193447",
     "source": "https://github.com/onerkoray/translationum/tree/0015025541e77fe3a03a4e80eb9e41f43fb062e0",
     "archive": "swh:1:rev:0015025541e77fe3a03a4e80eb9e41f43fb062e0"
+  },
+  {
+    "title": "Wordtrail — etymology graph software",
+    "kind": "Software",
+    "doi": "10.5281/zenodo.25193492",
+    "version": "0.1.0+git.6929aee2f9cc",
+    "date": "2026-12-14"
   },
   {
     "title": "blastmap: large snapshots (top 100,000) of the web's DNS, CDN, hosting and certificate dependencies",
