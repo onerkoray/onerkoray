@@ -4,7 +4,8 @@
     "kind": "Software",
     "doi": "10.5281/zenodo.25315259",
     "version": "0.12.1",
-    "date": "2026-12-16"
+    "date": "2026-12-16",
+    "source": "https://github.com/onerkoray/stormledger/tree/526968d70d95bc6316ec8b49841e7baae05fce1e"
   },
   {
     "title": "Civil Day Atlas. Local date duration, sampling coverage and historical revisions",
