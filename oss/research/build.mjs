@@ -31,8 +31,16 @@ const bibText=value=>value.replaceAll('&','\\&').replaceAll('%','\\%');
 const cfg={...config('oss'),url,name:'Research',tagline:'by Koray Öner',licence:'MIT · site code',title:'Koray Öner — Research, papers, datasets and software',description:'Research by Koray Öner on social security, household finance, economic data revisions and digital history. Find papers, datasets, software and citations.'};
 const {head,brand,foot}=regions({...cfg,profilePage:true});
 const person={...AUTHOR,mainEntityOfPage:{'@id':url+'#profile'}};
-const graph={'@context':'https://schema.org','@type':'ProfilePage','@id':url+'#profile',url,name:cfg.title,inLanguage:'en',description:cfg.description,mainEntity:person,hasPart:works.map(w=>({'@type':types[w.kind],name:w.title,url:'https://doi.org/'+w.doi,datePublished:w.date,identifier:w.doi,author:{'@id':person['@id']},publisher:{'@type':'Organization',name:publisher(w)},
- ...(w.editions?{workExample:w.editions.map(e=>({'@type':types[w.kind],name:e.title,datePublished:e.date,identifier:e.doi,url:'https://doi.org/'+e.doi,inLanguage:e.publisher==='SSRN'?'en':'tr'}))}:{}),...(w.version?{version:w.version}:{}),...(w.source?{[w.kind==='Software'?'codeRepository':'isBasedOn']:w.source}:{})}))};
+function datasetFields(w,kind){
+ if(kind!=='Dataset') return {};
+ const description=w.description?.trim();
+ assert(description && description.length>=50 && description.length<=5000,
+   'A dataset needs a 50–5000 character summary: '+w.doi);
+ assert(person['@id'] && person.name && person.identifier);
+ return {description,creator:{'@id':person['@id']}};
+}
+const graph={'@context':'https://schema.org','@type':'ProfilePage','@id':url+'#profile',url,name:cfg.title,inLanguage:'en',description:cfg.description,mainEntity:person,hasPart:works.map(w=>({'@type':types[w.kind],...datasetFields(w,w.kind),name:w.title,url:'https://doi.org/'+w.doi,datePublished:w.date,identifier:w.doi,author:{'@id':person['@id']},publisher:{'@type':'Organization',name:publisher(w)},
+ ...(w.editions?{workExample:w.editions.map(e=>({'@type':types[w.kind],...datasetFields(e,w.kind),name:e.title,datePublished:e.date,identifier:e.doi,url:'https://doi.org/'+e.doi,inLanguage:e.publisher==='SSRN'?'en':'tr'}))}:{}),...(w.version?{version:w.version}:{}),...(w.source?{[w.kind==='Software'?'codeRepository':'isBasedOn']:w.source}:{})}))};
 const count=k=>works.filter(w=>k==='All'||w.kind===k).length;
 function citation(w,kind){
  const type=w.citationType || (kind==='Resource'?'Online resource':kind==='Paper'?'Preprint':kind);
@@ -54,7 +62,7 @@ const rows=works.map(w=>{
  return `<li data-kind="${w.kind}" id="${anchor(w)}"><time datetime="${w.date}">${w.date}</time><span class="kind">${w.kind}</span>
  <div><h2><a href="${doi}" lang="${w.kind==='Paper' && w.publisher!=='SSRN'?'tr':'en'}">${esc(w.title)}</a></h2>
  <div class="ids">${w.publisher?w.publisher+' · ':''}<a href="${doi}">${w.doi}</a>${w.version?'<span>'+esc(w.version)+'</span>':''}
- ${tool?'<a href="'+tool.url+'">Explore ↗</a> <a href="https://oss.korayoner.dev/#'+tool.id+'">Project ↗</a>':''}${w.source?'<a href="'+w.source+'">Source ↗</a>':''}${archive}${w.download?`<a href="${esc(w.download)}">Download ZIP ↓</a>`:''}${tool?.id==='civilday'?`<a href="${tool.url}Resources.html">Data &amp; methods ↗</a>`:''}</div>${editions(w)}</div>
+ ${tool?'<a href="'+tool.url+'">Explore ↗</a> <a href="https://oss.korayoner.dev/#'+tool.id+'">Project ↗</a>':''}${w.source?'<a href="'+w.source+'">Source ↗</a>':''}${archive}${w.download?`<a href="${esc(w.download)}">Download ZIP ↓</a>`:''}${tool?.id==='civilday'?`<a href="${tool.url}Resources.html">Data &amp; methods ↗</a>`:''}</div>${w.kind==='Dataset'?'<details><summary>Dataset description</summary><p>'+esc(w.description)+'</p></details>':''}${editions(w)}</div>
  ${citation(w,w.kind)}</li>`;
 }).join('\n');
 const chrono=FAMILY.find(p=>p.id==='chronorule');
