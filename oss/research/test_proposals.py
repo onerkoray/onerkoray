@@ -52,7 +52,7 @@ class Suggestions(unittest.TestCase):
 
 class Draft(unittest.TestCase):
     @patch.dict('os.environ', GITHUB_REPOSITORY='onerkoray/onerkoray',
-                GITHUB_REF='refs/heads/main', GITHUB_RUN_ID='1')
+                GITHUB_REF='refs/heads/codex/research-ready-335a4d1', GITHUB_RUN_ID='1')
     @patch('publish_draft.subprocess.run')
     @patch('publish_draft.subprocess.check_output')
     @patch('publish_draft.git')
@@ -63,7 +63,7 @@ class Draft(unittest.TestCase):
         self.assertIn('--draft', run.call_args.args[0])
         self.assertEqual(git.call_args.args, ('push', 'origin', 'commit:refs/heads/'+draft.BRANCH))
         query.return_value = json.dumps([dict(state='open', draft=True, number=1,
-            base=dict(ref='main'), head=dict(sha='tip'), body=draft.MARK,
+            base=dict(ref='codex/research-ready-335a4d1'), head=dict(sha='tip'), body=draft.MARK,
             user=dict(login='github-actions[bot]'))])
         prefix = ['base', 'base', draft.FILE, 'tip', '', 'tip', 'base', draft.FILE]
         git.side_effect = prefix + [draft.BOT, '[]', '', '']
