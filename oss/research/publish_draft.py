@@ -4,10 +4,10 @@ import os
 from pathlib import Path
 import subprocess
 
-BRANCH = 'codex/research-citations'
+BRANCH = 'codex/research-extend-draft-335a4d1'
 FILE = 'oss/research/works.json'
 BOT = '41898282+github-actions[bot]@users.noreply.github.com'
-TITLE = 'Update Research with verified publication records'
+TITLE = '[Temporary verification] Update Research with verified publication records'
 MARK = '<!-- research-citations -->'
 
 
@@ -29,10 +29,10 @@ def check_branch(base, tip):
 
 def publish():
     repo = os.environ['GITHUB_REPOSITORY']
-    if repo != 'onerkoray/onerkoray' or os.environ['GITHUB_REF'] != 'refs/heads/main':
+    if repo != 'onerkoray/onerkoray' or os.environ['GITHUB_REF'] != 'refs/heads/codex/research-extend-335a4d1':
         raise ValueError('Unexpected repository or ref')
     base = git('rev-parse','HEAD')
-    if git('ls-remote','origin','refs/heads/main').split()[0] != base:
+    if git('ls-remote','origin','refs/heads/codex/research-extend-335a4d1').split()[0] != base:
         raise ValueError('Main moved. Run the audit again.')
     if git('diff','--name-only','HEAD') != FILE:
         raise ValueError('Expected only a catalogue change')
@@ -46,7 +46,7 @@ def publish():
         if not pr['merged_at']:
             raise ValueError('Draft closed without merging. Review before reusing the branch.')
         pr = None
-    if pr and (not pr['draft'] or pr['base']['ref'] != 'main' or
+    if pr and (not pr['draft'] or pr['base']['ref'] != 'codex/research-extend-335a4d1' or
                pr['head']['sha'] != tip or pr['user']['login'] != 'github-actions[bot]' or
                MARK not in (pr['body'] or '')):
         raise ValueError('Existing PR is not an editable automation draft')
@@ -67,7 +67,7 @@ def publish():
         body = MARK + '\n\nReview the new DOIs, translations, versions and author credits in works.json. ' \
             'Only the Research directory is changed. No external registry is edited.\n\n' \
             'Audit: https://github.com/'+repo+'/actions/runs/'+os.environ['GITHUB_RUN_ID']
-        subprocess.run(['gh','pr','create','--repo',repo,'--base','main','--head',BRANCH,
+        subprocess.run(['gh','pr','create','--repo',repo,'--base','codex/research-extend-335a4d1','--head',BRANCH,
                         '--draft','--title',TITLE,'--body',body],check=True)
     else:
         print('Draft already exists:',pr['number'])
