@@ -57,6 +57,7 @@ const rows=works.map(w=>{
  ${tool?'<a href="'+tool.url+'">Explore ↗</a> <a href="https://oss.korayoner.dev/#'+tool.id+'">Project ↗</a>':''}${w.source?'<a href="'+w.source+'">Source ↗</a>':''}${archive}${w.download?`<a href="${esc(w.download)}">Download ZIP ↓</a>`:''}${tool?.id==='civilday'?`<a href="${tool.url}Resources.html">Data &amp; methods ↗</a>`:''}</div>${editions(w)}</div>
  ${citation(w,w.kind)}</li>`;
 }).join('\n');
+const chrono=FAMILY.find(p=>p.id==='chronorule');
 const storm=FAMILY.find(p=>p.id==='stormledger');
 const lab=FAMILY.find(p=>p.id==='trilemma');
 const page=`<!doctype html><html lang="en"><head>
@@ -70,6 +71,9 @@ ${head.replace(/<meta property="og:image.*\n/g,'').replace('summary_large_image'
 <dl><dt>ORCID</dt><dd><a href="${orcid}">0009-0005-8730-3577 ↗</a></dd>
 <dt>OpenAlex</dt><dd><a href="${alex}">A5001113375 ↗</a></dd>
 <dt>GitHub</dt><dd><a href="https://github.com/onerkoray">onerkoray ↗</a></dd></dl></section>
+<aside id="${chrono.id}" aria-label="Decision replay research"><strong>Research preview · <a href="${chrono.url}">${chrono.name}</a></strong>
+<span>What changes when a revised rate offsets a correction in usage? Compare the original calculation with the revision, then change one input at a time.</span>
+<div class="ids"><a href="${chrono.url}replay.html">Replay a decision ↗</a><a href="${chrono.url}effects.html">Compare effects ↗</a><a href="${chrono.url}verify.html">Verification ↗</a><a href="https://github.com/${chrono.repo}/releases/tag/v0.16.0-preview.1">v0.16.0-preview.1 ↗</a><a href="https://github.com/${chrono.repo}">Source ↗</a><a href="https://oss.korayoner.dev/#${chrono.id}">Project ↗</a></div></aside>
 <aside id="${storm.id}" aria-label="Cyclone research"><strong>Interactive atlas · <a href="${storm.url}">${storm.name}</a></strong>
 <span>How far apart are agencies’ estimates of the same cyclone’s pressure, winds and position at the same time?</span>
 <div class="ids"><a href="${storm.url}atlas.pdf">Atlas (PDF) ↗</a><a href="https://github.com/${storm.repo}/blob/main/docs/STUDIES.md">12 studies ↗</a><a href="https://github.com/${storm.repo}/blob/main/docs/RIGHTS.md">Sources and reuse ↗</a><a href="https://github.com/${storm.repo}">Source ↗</a><a href="https://oss.korayoner.dev/#${storm.id}">Project ↗</a></div></aside>

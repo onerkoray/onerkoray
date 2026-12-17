@@ -418,6 +418,13 @@ test("directory citations reach the corresponding research records", () => {
   }
   assert(html.includes('href="https://doi.org/10.5281/zenodo.25235365"'));
   assert(html.includes('href="https://research.korayoner.dev/#stormledger"'));
+  assert(html.includes('href="https://research.korayoner.dev/#chronorule"'));
+  assert.equal(research.split('id="chronorule"').length, 2);
+  assert(research.includes('href="https://oss.korayoner.dev/#chronorule"'));
+  for (const path of ['', 'replay.html', 'effects.html', 'verify.html']) {
+    assert(research.includes('href="https://chronorule.korayoner.dev/' + path + '"'));
+  }
+  assert(research.includes('href="https://github.com/onerkoray/chronorule/releases/tag/v0.16.0-preview.1"'));
   assert(research.includes('id="stormledger"'));
   assert(research.includes('href="https://oss.korayoner.dev/#stormledger"'));
   assert(research.includes('href="https://stormledger.korayoner.dev/atlas.pdf"'));
