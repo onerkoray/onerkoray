@@ -1,12 +1,12 @@
 import {readFileSync, writeFileSync, cpSync} from 'node:fs';
 import assert from 'node:assert/strict';
-import {config, regions, esc, FAMILY} from '../../site-kit/kit.mjs';
+import {AUTHOR, BIO, config, regions, esc, FAMILY} from '../../site-kit/kit.mjs';
 
 const works = JSON.parse(readFileSync('oss/research/works.json','utf8'));
 const url = 'https://research.korayoner.dev/';
 const orcid = 'https://orcid.org/0009-0005-8730-3577';
 const alex = 'https://openalex.org/A5001113375';
-const bio = 'https://korayoner.dev/koray-oner/';
+const bio = BIO;
 const types = {Paper:'ScholarlyArticle',Dataset:'Dataset',Software:'SoftwareSourceCode',Resource:'WebApplication'};
 const groups = {All:'All works',Paper:'Papers',Dataset:'Datasets',Software:'Software',Resource:'Online resources'};
 const records=works.flatMap(w=>[w,...(w.editions||[])]);
@@ -29,8 +29,8 @@ for(const w of works){
 }
 const bibText=value=>value.replaceAll('&','\\&').replaceAll('%','\\%');
 const cfg={...config('oss'),url,name:'Research',tagline:'by Koray Öner',licence:'MIT · site code',title:'Koray Öner — Research, papers, datasets and software',description:'Research by Koray Öner on social security, household finance, economic data revisions and digital history. Find papers, datasets, software and citations.'};
-const {head,brand,foot}=regions(cfg);
-const person={'@type':'Person','@id':url+'#author',name:'Koray Öner',alternateName:'Koray Oner',url,mainEntityOfPage:{'@id':url+'#profile'},identifier:orcid,sameAs:[orcid,alex,bio,'https://github.com/onerkoray']};
+const {head,brand,foot}=regions({...cfg,profilePage:true});
+const person={...AUTHOR,mainEntityOfPage:{'@id':url+'#profile'}};
 const graph={'@context':'https://schema.org','@type':'ProfilePage','@id':url+'#profile',url,name:cfg.title,inLanguage:'en',description:cfg.description,mainEntity:person,hasPart:works.map(w=>({'@type':types[w.kind],name:w.title,url:'https://doi.org/'+w.doi,datePublished:w.date,identifier:w.doi,author:{'@id':person['@id']},publisher:{'@type':'Organization',name:publisher(w)},
  ...(w.editions?{workExample:w.editions.map(e=>({'@type':types[w.kind],name:e.title,datePublished:e.date,identifier:e.doi,url:'https://doi.org/'+e.doi,inLanguage:e.publisher==='SSRN'?'en':'tr'}))}:{}),...(w.version?{version:w.version}:{}),...(w.source?{[w.kind==='Software'?'codeRepository':'isBasedOn']:w.source}:{})}))};
 const count=k=>works.filter(w=>k==='All'||w.kind===k).length;
