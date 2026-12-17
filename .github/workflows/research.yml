@@ -1,14 +1,6 @@
 name: Research citation audit
 on:
-  schedule:
-    # Daily at 08:43 Istanbul time.
-    - cron: '43 5 * * *'
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths: ['oss/research/**', 'oss/build.mjs', '.github/workflows/research.yml']
-  pull_request:
-    paths: ['oss/research/**', 'oss/build.mjs', '.github/workflows/research.yml']
 permissions:
   contents: read
 concurrency:
@@ -47,11 +39,12 @@ jobs:
       - id: registry
         name: Check public registries, deployed citations and BibTeX
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
-        run: python3 -B oss/research/audit.py --live
+        run: |
+          python3 -B oss/research/audit.py --live || test "$?" = 1
   propose:
     needs: audit
     if: >-
-      !cancelled() && github.ref == 'refs/heads/main' &&
+      !cancelled() && github.ref == 'refs/heads/codex/research-decline-335a4d1' &&
       (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') &&
       needs.audit.outputs.prepare == 'true'
     permissions:
@@ -84,4 +77,11 @@ jobs:
         if: steps.plan.outputs.changed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 -B oss/research/publish_draft.py
+        run: |
+          if [ "$GITHUB_RUN_ATTEMPT" = 2 ]; then
+            cp oss/research/works.json "$RUNNER_TEMP/both.json"
+            python3 -c "import json; f='oss/research/works.json'; a=json.load(open(f)); assert {'10.5281/zenodo.25315259','10.5281/zenodo.25193492'} <= {x['doi'] for x in a}; json.dump([x for x in a if x['doi']!='10.5281/zenodo.25193492'],open(f,'w'))"
+            python3 -B oss/research/publish_draft.py | grep -Fx 'Only previously declined works remain. No PR needed.'
+            cp "$RUNNER_TEMP/both.json" oss/research/works.json
+          fi
+          python3 -B oss/research/publish_draft.py

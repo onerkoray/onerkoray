@@ -52,7 +52,7 @@ class Suggestions(unittest.TestCase):
 
 class Draft(unittest.TestCase):
     @patch.dict('os.environ', GITHUB_REPOSITORY='onerkoray/onerkoray',
-                GITHUB_REF='refs/heads/main', GITHUB_RUN_ID='1')
+                GITHUB_REF='refs/heads/codex/research-decline-335a4d1', GITHUB_RUN_ID='1')
     @patch('publish_draft.subprocess.run')
     @patch('publish_draft.subprocess.check_output')
     @patch('publish_draft.git')
@@ -62,9 +62,9 @@ class Draft(unittest.TestCase):
         draft.publish()
         self.assertIn('--draft', run.call_args.args[0])
         self.assertEqual(git.call_args.args, ('push', 'origin', 'commit:refs/heads/'+draft.BRANCH))
-        query.return_value = json.dumps([dict(state='open', draft=True, number=1,
-            base=dict(ref='main'), head=dict(sha='tip'), body=draft.MARK,
-            user=dict(login='github-actions[bot]'))])
+        query.return_value = json.dumps([[dict(state='open', draft=True, number=1,
+            base=dict(ref='codex/research-decline-335a4d1'), head=dict(sha='tip', ref=draft.BRANCH, label='onerkoray:'+draft.BRANCH), body=draft.MARK,
+            user=dict(login='github-actions[bot]'))]])
         prefix = ['base', 'base', draft.FILE, 'tip', '', 'tip', 'base', draft.FILE]
         git.side_effect = prefix + [draft.BOT, '[]', '', '']
         draft.publish()
@@ -73,3 +73,25 @@ class Draft(unittest.TestCase):
         git.side_effect = prefix + ['editor']
         with self.assertRaisesRegex(ValueError, 'Manual commits'):
             draft.publish()
+
+    @patch('publish_draft.rejected', return_value={'10.1234/old'})
+    def test_declined_and_merged(self, rejected):
+        old = dict(state='closed', merged_at=None, number=8, body=draft.MARK,
+                   user=dict(login='github-actions[bot]'))
+        merged = dict(old, number=9, merged_at='2026-01-01')
+        self.assertEqual(draft.route([merged, old]), (None, draft.BRANCH+'-9', {'10.1234/old'}))
+        rejected.assert_called_once_with(old)
+        active = dict(old, state='open', number=10, head=dict(ref=draft.BRANCH+'-9'))
+        self.assertEqual(draft.route([active, old])[1], draft.BRANCH+'-9')
+        with self.assertRaises(ValueError):
+            draft.route([active, active])
+
+    @patch('publish_draft.git_has_commit', return_value=True)
+    @patch('publish_draft.git', return_value='ancestor')
+    @patch('publish_draft.records_at')
+    def test_only_new_identifiers(self, records, git, exists):
+        current = dict(doi='10.1234/keep')
+        records.side_effect = [[current, dict(doi='https://doi.org/10.1234/OLD')],
+                               [current, dict(doi='10.1234/later')]]
+        self.assertEqual(draft.rejected(dict(head=dict(sha='tip'), base=dict(sha='base'))),
+                         {'10.1234/old'})
