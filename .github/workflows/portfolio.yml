@@ -1,0 +1,49 @@
+name: Weekly repository audit
+on:
+  schedule:
+    - cron: '17 6 * * 1' # Monday 09:17 in Istanbul
+  workflow_dispatch:
+
+permissions: {}
+concurrency:
+  group: weekly-repository-audit
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    if: github.repository == 'onerkoray/onerkoray' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      contents: read
+      actions: read
+      checks: read
+      statuses: read
+      issues: read
+      pull-requests: read
+    outputs:
+      report: ${{ steps.scan.outputs.report }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: python3 -B -m unittest discover -s .github/audit
+      - id: scan
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -B .github/audit/portfolio.py scan
+  reconcile:
+    needs: audit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          REPORT: ${{ needs.audit.outputs.report }}
+        run: python3 -B .github/audit/portfolio.py reconcile
