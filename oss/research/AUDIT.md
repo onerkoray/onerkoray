@@ -28,4 +28,8 @@ Only distinct single-author first deposits with matching creator ORCID or verifi
 Figshare and SSRN records are proposed. Review translations, similar titles,
 grouped identifiers, later Zenodo versions and unsupported records in the summary.
 Check language, links and author credit before merging. A manually edited or
-non-draft PR stops automation. Reopen a rejected draft to resume updates.
+non-draft PR stops automation. Closing an unmerged draft excludes its added DOIs from future proposals.
+The publisher reads the closed pull ref and compares it with its merge base.
+A distinct work starts a fresh draft on a branch suffixed with the previous PR number.
+Keep the automation marker in the PR body. To include a declined DOI later, add it
+manually to the catalogue. The audit still reports omissions independently.
