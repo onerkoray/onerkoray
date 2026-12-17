@@ -33,3 +33,14 @@ The publisher reads the closed pull ref and compares it with its merge base.
 A distinct work starts a fresh draft on a branch suffixed with the previous PR number.
 Keep the automation marker in the PR body. To include a declined DOI later, add it
 manually to the catalogue. The audit still reports omissions independently.
+
+### Registry availability
+
+If Zenodo times out or returns a transient service error after retries, the audit queries
+DataCite for the creator ORCID under the Zenodo client. It requires a complete listing
+and reciprocal concept/version DOI pairs. Ambiguous versions require a direct Zenodo
+check. The report identifies the source used. No cached catalogue is substituted.
+
+The DOI index can lag behind Zenodo. Draft creation is disabled on fallback runs.
+The next run tries Zenodo first. Check the summary before treating a clean fallback
+as evidence that the Zenodo service has recovered.
