@@ -70,6 +70,15 @@ function editions(w){
  ${w.editions.map(e=>`<div class="edition"><div><a href="https://doi.org/${e.doi}" lang="${e.publisher==='SSRN'?'en':'tr'}">${esc(e.title)}</a>
  <div class="ids">${e.publisher} · ${e.date} · ${e.doi}</div></div>${citation(e,w.kind)}</div>`).join('')}</details>`;
 }
+function componentRights(w,doi){
+ assert(w.rightsScope?.trim() && w.componentTerms?.length===3);
+ const terms=w.componentTerms.map(({label,url,text})=>{
+  assert(label && text.includes(label) && new URL(url).protocol==='https:');
+  return '<p>'+esc(text).replace(esc(label),()=>'<a href="'+esc(url)+'">'+esc(label)+'</a>')+'</p>';
+ }).join('');
+ return '<div id="gird-r8-rights"><p><strong>'+esc(w.licenseLabel)+'.</strong> '+esc(w.rightsScope)+'</p>'+
+  terms+'<p>'+esc(w.rightsNote)+' <a href="'+doi+'">Zenodo record</a></p></div>';
+}
 const rows=works.map(w=>{
  const doi='https://doi.org/'+w.doi;
  const archive=w.archive?' <a href="https://archive.softwareheritage.org/'+w.archive+'/">Archived code ↗</a>':'';
@@ -78,7 +87,7 @@ const rows=works.map(w=>{
  return `<li data-kind="${w.kind}" id="${anchor(w)}"><time datetime="${w.date}">${w.date}</time><span class="kind">${w.kind}</span>
  <div><h2><a href="${doi}" lang="${w.kind==='Paper' && w.publisher!=='SSRN'?'tr':'en'}">${esc(w.title)}</a></h2>
  <div class="ids">${w.publisher?w.publisher+' · ':''}<a href="${doi}">${w.doi}</a>${w.version?'<span>'+esc(w.version)+'</span>':''}
- ${tool?'<a href="'+tool.url+'">Explore ↗</a> <a href="https://oss.korayoner.dev/#'+tool.id+'">Project ↗</a>':''}${w.source?'<a href="'+w.source+'">Source ↗</a>':''}${archive}${w.download?`<a href="${esc(w.download)}">Download ZIP ↓</a>`:''}${tool?.id==='civilday'?`<a href="${tool.url}Resources.html">Data &amp; methods ↗</a>`:''}</div>${w.kind==='Dataset'?'<details><summary>Dataset description</summary><p>'+esc(w.description)+'</p>'+(w.rightsNote?'<p id="gird-r8-rights"><strong>'+esc(w.licenseLabel)+'.</strong> '+esc(w.rightsNote)+' <a href="'+doi+'">Zenodo record</a></p>':w.license?'<p>Data licence: <a href="'+esc(w.license)+'">'+esc(w.licenseLabel)+'</a></p>':'')+'</details>':''}${editions(w)}</div>
+ ${tool?'<a href="'+tool.url+'">Explore ↗</a> <a href="https://oss.korayoner.dev/#'+tool.id+'">Project ↗</a>':''}${w.source?'<a href="'+w.source+'">Source ↗</a>':''}${archive}${w.download?`<a href="${esc(w.download)}">Download ZIP ↓</a>`:''}${tool?.id==='civilday'?`<a href="${tool.url}Resources.html">Data &amp; methods ↗</a>`:''}</div>${w.kind==='Dataset'?'<details><summary>Dataset description'+(w.rightsNote?' and usage rights':'')+'</summary><p>'+esc(w.description)+'</p>'+(w.rightsNote?componentRights(w,doi):w.license?'<p>Data licence: <a href="'+esc(w.license)+'">'+esc(w.licenseLabel)+'</a></p>':'')+'</details>':''}${editions(w)}</div>
  ${citation(w,w.kind)}</li>`;
 }).join('\n');
 const chrono=FAMILY.find(p=>p.id==='chronorule');
