@@ -16,6 +16,7 @@
     "version": "0.12.1",
     "doi": "10.5281/zenodo.25315259",
     "source": "https://github.com/onerkoray/stormledger/tree/526968d70d95bc6316ec8b49841e7baae05fce1e",
+    "archive": "swh:1:rev:526968d70d95bc6316ec8b49841e7baae05fce1e",
     "download": "https://zenodo.org/records/25315259/files/StormLedger-0.12.1.zip?download=1"
   },
   {
@@ -24,7 +25,8 @@
     "date": "2026-12-15",
     "version": "1.2.0",
     "doi": "10.5281/zenodo.25235365",
-    "source": "https://github.com/onerkoray/civil-day-atlas"
+    "source": "https://github.com/onerkoray/civil-day-atlas/tree/64ee4517e5d95a953bd904cb525f9a95c38275d1",
+    "archive": "swh:1:rev:64ee4517e5d95a953bd904cb525f9a95c38275d1"
   },
   {
     "title": "Global Indicator Revision Database (GIRD) — selected series, 0.9.0 revision 8",
@@ -179,7 +181,8 @@
     "date": "2026-10-20",
     "version": "1.3.0",
     "doi": "10.5281/zenodo.23718278",
-    "source": "https://github.com/onerkoray/hesap-cekirdegi"
+    "source": "https://github.com/onerkoray/hesap-cekirdegi/tree/cb55d7c96093dcf70167e1ffd3b84a5be27efdb8",
+    "archive": "swh:1:rev:cb55d7c96093dcf70167e1ffd3b84a5be27efdb8"
   },
   {
     "title": "Gelişmekte Olan Hisse Senedi Piyasalarında Yatırımcı Duyarlılığı ve Arbitraj Sınırları: Borsa İstanbul İçin Kuramsal Bir Çerçeve ve Sınanabilir Önermeler",
