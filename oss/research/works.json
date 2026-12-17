@@ -41,7 +41,25 @@
     "description": "Selected releases of global indicator series let researchers compare estimates for the same country and period across successive publications.",
     "license": "https://research.korayoner.dev/#gird-r8-rights",
     "licenseLabel": "Component-specific rights and mandatory source terms",
-    "rightsNote": "© 2026 Koray Öner, original selection and documentation where protected. Source rights remain with the respective providers. See component notices and sources.csv."
+    "rightsNote": "© 2026 Koray Öner, original selection and documentation where protected. Source rights remain with the respective providers. See component notices and sources.csv.",
+    "rightsScope": "No blanket licence is granted for the archive.",
+    "componentTerms": [
+      {
+        "label": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "text": "CC BY 4.0 covers the compiler’s original selection and documentation where protected, core data and the ten specified PRIMAP-hist releases, subject to upstream attribution."
+      },
+      {
+        "label": "CC0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "text": "SWIID estimates retain CC0."
+      },
+      {
+        "label": "mandatory dataset terms",
+        "url": "https://www.worldbank.org/ext/en/legal/terms-conditions/datasets",
+        "text": "World Bank data carry CC BY 4.0 plus mandatory dataset terms, including downstream attribution and dispute provisions."
+      }
+    ]
   },
   {
     "title": "Archive of Global Communications (AGC) — SQLite reader",
