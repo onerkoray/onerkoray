@@ -1,10 +1,13 @@
 # Koray Öner
 
-I build open-source tools in Rust and TypeScript for database reliability, test data, and reproducible research. I also publish Turkish-language work on payroll, social security, and finance.
+I build open-source tools in Rust and TypeScript for working with databases and checking published research.
 
-[Open source directory](https://oss.korayoner.dev/) · Browse projects by task and try them in the browser.
+[Open source directory](https://oss.korayoner.dev/) · [Research and datasets](https://research.korayoner.dev/) · [ORCID](https://orcid.org/0009-0005-8730-3577) · [BibTeX](https://research.korayoner.dev/koray-oner.bib) · [Türkçe yayınlar](https://korayoner.dev/yayinlar/)
 
-[Research by Koray Öner](https://research.korayoner.dev/) · Papers, datasets, archived software and citations. [ORCID](https://orcid.org/0009-0005-8730-3577) · [BibTeX](https://research.korayoner.dev/koray-oner.bib)
+## Try a project in your browser
+
+- **Database changes** — [Compare two SQLite files](https://trueup.korayoner.dev/) or [make a masked test dataset](https://stunt.korayoner.dev/).
+- **Reproducible research** — [Check a claim against newer data](https://veribind.korayoner.dev/) or [replay a decision using earlier records](https://chronorule.korayoner.dev/).
 
 ## Developer Infrastructure
 
@@ -59,3 +62,7 @@ I build open-source tools in Rust and TypeScript for database reliability, test 
 - [Hesap Çekirdeği](https://github.com/onerkoray/hesap-cekirdegi) — bordro, tazminat, emeklilik, kira geliri ve kredi hesapları için JavaScript kütüphanesi. [Bordro Motoru metodolojisi](https://korayoner.dev/bordro/)
 
 [Hakkımda](https://korayoner.dev/hakkimda/) · [Yayınlar](https://korayoner.dev/yayinlar/) · [site-kit](https://github.com/onerkoray/onerkoray/tree/main/site-kit)
+
+## Security
+
+Found a security issue? Please use the affected project's security policy. For this profile or shared site assets, [report it privately](https://github.com/onerkoray/onerkoray/blob/main/SECURITY.md).
