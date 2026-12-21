@@ -20,6 +20,7 @@ I build open-source tools in Rust and TypeScript for working with databases and 
 | [Config Replay](https://github.com/onerkoray/config-replay) | Compare effective PostgreSQL, MySQL or MariaDB settings across upgrades. Export the settings you want to keep. | [Compare settings](https://config-replay.korayoner.dev/) · [CLI and examples](https://github.com/onerkoray/config-replay#readme) |
 | [ClaimTrace](https://github.com/onerkoray/claimtrace) | Check figures in Markdown against JSON or CSV. Find every page that cites a stale value and preview the fix. | [Browser demo](https://claimtrace.korayoner.dev/) |
 | [Locale Cases](https://github.com/onerkoray/locale-cases) | Test case mapping, search and sorting with locale-specific examples. Compare browser results with Python and database outputs. | [Run cases](https://locale-cases.korayoner.dev/) · [Test packs](https://github.com/onerkoray/locale-cases#readme) |
+| [OriginDAG](https://github.com/onerkoray/OriginDAG) | Compare suppliers across four industries. Trace how a component changes origin, duty, cost and delivery. The demo uses recorded examples. The engine stays private. | [Run the demo](https://origindag.korayoner.dev/) |
 | [Veribind](https://github.com/onerkoray/veribind) | Replay published claims against dated releases and see whether their conclusions changed. Explore 50 examples, then check your own files in Studio. | [Open dashboard](https://veribind.korayoner.dev/) |
 
 ## Open Data & Research
