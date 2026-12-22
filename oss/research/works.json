@@ -1,5 +1,15 @@
 [
   {
+    "title": "When duty changes the supplier choice",
+    "kind": "Paper",
+    "citationType": "Working paper",
+    "language": "en",
+    "date": "2026-12-22",
+    "version": "0.3",
+    "doi": "10.5281/zenodo.25530469",
+    "source": "https://github.com/onerkoray/OriginDAG/releases/tag/showcase-v0.15.1-rc.2"
+  },
+  {
     "title": "ChronoRule. Bitemporal decision replay and verification",
     "kind": "Software",
     "date": "2026-12-17",

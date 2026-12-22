@@ -55,7 +55,7 @@ function datasetFields(w,kind){
  }
  return fields;
 }
-const graph={'@context':'https://schema.org','@type':'ProfilePage','@id':url+'#profile',url,name:cfg.title,inLanguage:'en',description:cfg.description,mainEntity:person,hasPart:works.map(w=>({'@type':types[w.kind],...datasetFields(w,w.kind),name:w.title,url:'https://doi.org/'+w.doi,datePublished:w.date,identifier:w.doi,author:{'@id':person['@id']},publisher:{'@type':'Organization',name:publisher(w)},
+const graph={'@context':'https://schema.org','@type':'ProfilePage','@id':url+'#profile',url,name:cfg.title,inLanguage:'en',description:cfg.description,mainEntity:person,hasPart:works.map(w=>({'@type':types[w.kind],...datasetFields(w,w.kind),...(w.language?{inLanguage:w.language}:{}),name:w.title,url:'https://doi.org/'+w.doi,datePublished:w.date,identifier:w.doi,author:{'@id':person['@id']},publisher:{'@type':'Organization',name:publisher(w)},
  ...(w.editions?{workExample:w.editions.map(e=>({'@type':types[w.kind],...datasetFields(e,w.kind),name:e.title,datePublished:e.date,identifier:e.doi,url:'https://doi.org/'+e.doi,inLanguage:e.publisher==='SSRN'?'en':'tr'}))}:{}),...(w.version?{version:w.version}:{}),...(w.source?{[w.kind==='Software'?'codeRepository':'isBasedOn']:w.source}:{})}))};
 const count=k=>works.filter(w=>k==='All'||w.kind===k).length;
 function citation(w,kind){
@@ -85,7 +85,7 @@ const rows=works.map(w=>{
  const name=w.source?.split('/')[4];
  const tool=FAMILY.find(p=>p.repo==='onerkoray/'+name);
  return `<li data-kind="${w.kind}" id="${anchor(w)}"><time datetime="${w.date}">${w.date}</time><span class="kind">${w.kind}</span>
- <div><h2><a href="${doi}" lang="${w.kind==='Paper' && w.publisher!=='SSRN'?'tr':'en'}">${esc(w.title)}</a></h2>
+ <div><h2><a href="${doi}" lang="${w.language || (w.kind==='Paper' && w.publisher!=='SSRN'?'tr':'en')}">${esc(w.title)}</a></h2>
  <div class="ids">${w.publisher?w.publisher+' · ':''}<a href="${doi}">${w.doi}</a>${w.version?'<span>'+esc(w.version)+'</span>':''}
  ${tool?'<a href="'+tool.url+'">Explore ↗</a> <a href="https://oss.korayoner.dev/#'+tool.id+'">Project ↗</a>':''}${w.source?'<a href="'+w.source+'">Source ↗</a>':''}${archive}${w.download?`<a href="${esc(w.download)}">Download ZIP ↓</a>`:''}${tool?.id==='civilday'?`<a href="${tool.url}Resources.html">Data &amp; methods ↗</a>`:''}</div>${w.kind==='Dataset'?'<details><summary>Dataset description'+(w.rightsNote?' and usage rights':'')+'</summary><p>'+esc(w.description)+'</p>'+(w.rightsNote?componentRights(w,doi):w.license?'<p>Data licence: <a href="'+esc(w.license)+'">'+esc(w.licenseLabel)+'</a></p>':'')+'</details>':''}${editions(w)}</div>
  ${citation(w,w.kind)}</li>`;

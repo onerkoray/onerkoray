@@ -21,6 +21,9 @@ const works = JSON.parse(readFileSync("oss/research/works.json","utf8"));
 const functions = projects.map(p=>{
   const records = works.filter(w=>w.source?.split("/").slice(0,5).join("/")===source(p));
   const citations = records.map(w=>{
+    if (w.kind === "Paper") {
+      return `<a href="https://doi.org/${w.doi}">${esc(w.citationType || 'Paper')} DOI ↗</a><a href="https://research.korayoner.dev/#zenodo-${w.doi.split(".").at(-1)}">Cite paper ↗</a>`;
+    }
     const label = w.kind==="Dataset" ? (p.id==="blastmap" ? (w.title.includes("100,000")?"100K dataset":"Weekly dataset") : "Dataset") : "Software";
     return `<a href="https://research.korayoner.dev/#zenodo-${w.doi.split(".").at(-1)}">${label} citation ↗</a>`;
   });
@@ -44,7 +47,7 @@ const functions = projects.map(p=>{
     : p.id==="trilemma" ? `<a href="${p.url}report.pdf">Report PDF ${arrow}</a>`
     : p.datasets ? `<a href="${source(p)}/releases">Data releases ${arrow}</a>` : "";
   const sql = p.sql ? `<pre id="${p.id}-sql" hidden><code>${esc(p.sql)}</code></pre>` : "";
-  return `<section id="${p.id}" data-group="${p.group}" data-keywords="${esc([p.name,p.line,p.tags,p.detail,p.repo,p.action,downloadTag(p),p.sample,p.insight,p.sql,pkg?.registry,pkg?.command].join(' '))}">
+  return `<section id="${p.id}" data-group="${p.group}" data-keywords="${esc([p.name,p.line,p.tags,p.detail,p.repo,p.action,downloadTag(p),p.sample,p.insight,p.sql,...records.flatMap(w=>[w.title,w.doi]),pkg?.registry,pkg?.command].join(' '))}">
   <h2><a class="item" href="#${p.id}">${icon(p,"list")}<span>${esc(p.name)}<small>${esc(p.line)}</small></span><span class="chev" aria-hidden="true"></span></a></h2>
   <article aria-label="${esc(p.name)} overview">
     <div class="kicker">${groups[p.group]}<span>${esc(p.licence)}</span></div>

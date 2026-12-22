@@ -397,6 +397,18 @@ test("each research DOI has a single citation and a BibTeX reference", () => {
   }
 });
 
+test("OriginDAG links to the English working paper and the exact study version", () => {
+  const doi = "10.5281/zenodo.25530469";
+  const card = html.split('<section id="origindag"')[1].split("</section>")[0];
+  assert(card.includes('href="https://doi.org/' + doi + '">Working paper DOI'));
+  assert(!card.includes('Software citation'));
+  const page = readFileSync("dist/research.html", "utf8");
+  const row = page.split('id="zenodo-25530469"')[1].split("</li>")[0];
+  assert(row.includes('lang="en">When duty changes the supplier choice'));
+  assert(row.includes('version 0.3) [Working paper]'));
+  assert(row.includes('OriginDAG/releases/tag/showcase-v0.15.1-rc.2'));
+});
+
 test("directory citations reach the corresponding research records", () => {
   const research = readFileSync("dist/research.html", "utf8");
   const works = JSON.parse(readFileSync("oss/research/works.json", "utf8"));
