@@ -16,10 +16,12 @@ const readme = read("README.md");
 let next = readme.replace(/\[Open source directory\]\([^)]+\)/,"[Open source directory]("+HUB.url+")");
 for(const p of FAMILY){
   const lines=next.split("\n");
-  const i=lines.findIndex(s=>s.startsWith("| [") && s.includes("](https://github.com/"+p.repo+")"));
+  const repo="https://github.com/"+p.repo;
+  const project=p.privateRepo ? HUB.url+"#"+p.id : repo;
+  const i=lines.findIndex(s=>s.startsWith("| [") && [repo,project].some(url=>s.includes("]("+url+") |")));
   if(i<0) throw new Error("Missing profile row: "+p.repo);
   const cells=lines[i].split("|");
-  cells[1]=" ["+(p.id==="asof"?p.repo.split("/")[1]:p.name)+"](https://github.com/"+p.repo+") ";
+  cells[1]=" ["+(p.id==="asof"?p.repo.split("/")[1]:p.name)+"]("+project+") ";
   cells[2]=" "+p.detail+" ";
   cells[3]=cells[3].replace(/\]\(https:\/\/[^)]+\)/,"]("+p.url+")");
   lines[i]=cells.join("|");

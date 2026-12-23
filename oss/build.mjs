@@ -14,7 +14,9 @@ for (const p of projects) {
   assert(projects.some(x=>x.id===p.related && x!==p));
 }
 const source = p => "https://github.com/"+p.repo;
-const link = (p, label) => `<a href="${source(p)}">${label}</a>`;
+const projectLink = p => p.privateRepo
+  ? `<a href="${p.url}report.html">Sample report ${arrow}</a>`
+  : `<a href="${source(p)}">GitHub ${arrow}</a>`;
 const arrow = '<svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg>';
 const icon = (project, slot) => tile(project.mark.replaceAll("kd-tr", "kd-tr-"+slot));
 const works = JSON.parse(readFileSync("oss/research/works.json","utf8"));
@@ -47,13 +49,13 @@ const functions = projects.map(p=>{
     : p.id==="trilemma" ? `<a href="${p.url}report.pdf">Report PDF ${arrow}</a>`
     : p.datasets ? `<a href="${source(p)}/releases">Data releases ${arrow}</a>` : "";
   const sql = p.sql ? `<pre id="${p.id}-sql" hidden><code>${esc(p.sql)}</code></pre>` : "";
-  return `<section id="${p.id}" data-group="${p.group}" data-keywords="${esc([p.name,p.line,p.tags,p.detail,p.repo,p.action,downloadTag(p),p.sample,p.insight,p.sql,...records.flatMap(w=>[w.title,w.doi]),pkg?.registry,pkg?.command].join(' '))}">
+  return `<section id="${p.id}" data-group="${p.group}" data-keywords="${esc([p.name,p.line,p.tags,p.detail,p.privateRepo ? "Sample report" : p.repo,p.action,downloadTag(p),p.sample,p.insight,p.sql,...records.flatMap(w=>[w.title,w.doi]),pkg?.registry,pkg?.command].join(' '))}">
   <h2><a class="item" href="#${p.id}">${icon(p,"list")}<span>${esc(p.name)}<small>${esc(p.line)}</small></span><span class="chev" aria-hidden="true"></span></a></h2>
   <article aria-label="${esc(p.name)} overview">
     <div class="kicker">${groups[p.group]}<span>${esc(p.licence)}</span></div>
     <h3>${icon(p,"preview")}${esc(p.name)}</h3>
     <p>${esc(p.detail)}</p>
-    <div class="actions"><a class="primary" href="${p.url}">${esc(p.action)} ${arrow}</a>${link(p,'GitHub '+arrow)}${download}</div>
+    <div class="actions"><a class="primary" href="${p.url}">${esc(p.action)} ${arrow}</a>${projectLink(p)}${download}</div>
     ${install}
     <div class="demo">
     <h4>${esc(p.sample)}<span>Example</span></h4>
