@@ -160,7 +160,7 @@ export const FAMILY = [
     rows: [["Factory","€748.97","€766.92"],["Duty","€50.00","€0.00"],["Total","€798.97","€766.92"]], related: "chronorule",
     mark: `<path d="M8 8 24 16 8 24Z" stroke="#94aafd" stroke-width="1.7"/><circle cx="8" cy="8" r="3.8" fill="#93aaff"/><circle cx="8" cy="24" r="3.8" fill="#e5ebff"/><circle cx="24" cy="16" r="4" fill="#e9aa51"/>` },
   { id: "margindag", name: "MarginDAG", url: "https://margindag.korayoner.dev/", line: "at which usage does a deal lose money?",
-    repo: "onerkoray/MarginDAG", licence: "Public demo · Private engine", group: "Verification",
+    repo: "onerkoray/MarginDAG", privateRepo: true, licence: "Public demo · Private engine", group: "Verification",
     detail: "Test usage-based prices against how customers use the product. See where a contract loses money and which price change restores the margin. The demo uses recorded examples. The engine stays private.",
     action: "Run the demo",
     insight: "At 2.5 model calls per step, the flat seat loses money from 447 tasks a month.", highlight: [0],
@@ -168,7 +168,7 @@ export const FAMILY = [
     rows: [["Flat seat","5.9%","36"],["Credits","68.9%","0"],["Credits with cap","63.9%","0"]], related: "origindag",
     mark: `<path fill="none" d="M7 22 16 13 25 9" stroke="#94aafd" stroke-width="1.9"/><path fill="none" d="M7 11 16 13 25 24" stroke="#e5ebff" stroke-width="1.9"/><circle cx="7" cy="22" r="3.2" fill="#93aaff"/><circle cx="7" cy="11" r="3.2" fill="#e5ebff"/><circle cx="16" cy="13" r="4" fill="#e9aa51"/><circle cx="25" cy="9" r="3.2" fill="#93aaff"/><circle cx="25" cy="24" r="3.2" fill="#e5ebff"/>` },
   { id: "resildag", name: "ResilDAG", url: "https://resildag.korayoner.dev/", line: "what stops when one part is missing?",
-    repo: "onerkoray/ResilDAG", licence: "Public demo · Private engine", group: "Verification",
+    repo: "onerkoray/ResilDAG", privateRepo: true, licence: "Public demo · Private engine", group: "Verification",
     detail: "Fail one supplier and follow the shortage through the network. Compare extra stock and contracts within a budget. The demo uses recorded examples. The engine stays private.",
     action: "Run the demo",
     insight: "All four module makers buy the same chip. No direct supplier shows that risk.", highlight: [1],
@@ -284,7 +284,9 @@ export function regions(c) {
     `<span class="kd-by"><span${t("built_by")}>Built by</span> <a href="${BIO}">Koray Öner</a></span>`,
     c.note ? `<span class="kd-grow">${c.note}</span>` : "",
     `<span>${esc(c.licence)}</span>`,
-    `<a href="https://github.com/${esc(c.repo)}"${t("source")}>Source</a>`,
+    markOf(c.id).privateRepo
+      ? `<a href="${esc(c.url)}report.html">Sample report</a>`
+      : `<a href="https://github.com/${esc(c.repo)}"${t("source")}>Source</a>`,
     c.id !== HUB.id ? `<a class="kd-directory" href="${HUB.url}">Open source</a>` : "",
     `<details class="kd-family"><summary${t("projects")}>More projects</summary><nav aria-label="Projects on korayoner.dev">`,
     ...family,

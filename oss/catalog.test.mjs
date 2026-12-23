@@ -7,16 +7,32 @@ import {tmpdir} from "node:os";
 import {config, FAMILY, HUB, regions} from "../site-kit/kit.mjs";
 
 const html = readFileSync("dist/directory.html", "utf8");
-test("every entry has a detail section, site, repository and return path",()=>{
+test("every entry has a detail section, site, public resource and return path",()=>{
   for(const p of FAMILY){
     assert.equal(html.split('<section id="'+p.id+'"').length,2);
     assert(html.includes('class="primary" href="'+p.url+'"'));
-    assert(html.includes('href="https://github.com/'+p.repo+'"'));
-    assert(regions({...p, tagline:p.line, title:p.name, description:p.detail}).foot.includes('href="'+HUB.url+'"'));
+    const {foot}=regions({...p, tagline:p.line, title:p.name, description:p.detail});
+    const repo="https://github.com/"+p.repo;
+    const section=html.split('<section id="'+p.id+'"')[1].split('</section>')[0];
+    const resource=p.privateRepo ? p.url+"report.html" : repo;
+    for(const markup of [section,foot]) assert(markup.includes('href="'+resource+'"'), p.id);
+    assert(foot.includes('href="'+HUB.url+'"'));
   }
   assert(html.includes('<link rel="canonical" href="'+HUB.url+'">'));
   const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]);
   assert.equal(new Set(ids).size,ids.length);
+});
+test("private showcases expose only public destinations",()=>{
+  const profile=readFileSync("README.md","utf8");
+  for(const id of ["margindag","resildag"]){
+    const p=FAMILY.find(entry=>entry.id===id);
+    assert.equal(p.privateRepo,true);
+    const {foot}=regions({...p, tagline:p.line, title:p.name, description:p.detail});
+    const forbidden="github.com/"+p.repo.toLowerCase();
+    for(const text of [html,foot,profile]) assert(!text.toLowerCase().includes(forbidden),id);
+    assert(profile.includes("["+p.name+"]("+HUB.url+"#"+id+")"));
+    assert(profile.includes("[Sample report]("+p.url+"report.html)"));
+  }
 });
 test("local identity drift fails before stamping",()=>{
   const dir=mkdtempSync(join(tmpdir(),'kit-test-'));
