@@ -1,45 +1,73 @@
 # Koray Öner
 
-I build open-source tools in Rust and TypeScript for working with databases and checking published research.
+I build open-source tools for database reliability, data privacy and reproducible research. I use Rust for data processing, WebAssembly for local computation in the browser and TypeScript for interactive tools.
 
 [Open source directory](https://oss.korayoner.dev/) · [Research and datasets](https://research.korayoner.dev/) · [ORCID](https://orcid.org/0009-0005-8730-3577) · [BibTeX](https://research.korayoner.dev/koray-oner.bib) · [Türkçe yayınlar](https://korayoner.dev/yayinlar/)
 
-## Try a project in your browser
+## Start with a question
 
-- **Database changes** — [Compare two SQLite files](https://trueup.korayoner.dev/) or [make a masked test dataset](https://stunt.korayoner.dev/).
-- **Reproducible research** — [Check a claim against newer data](https://veribind.korayoner.dev/) or [replay a decision using earlier records](https://chronorule.korayoner.dev/).
+| What do you need to check? | Try it in the browser |
+| --- | --- |
+| Could linking four releases reveal smaller groups? | [CohortFold · Compare synthetic releases](https://cohortfold.korayoner.dev/) |
+| Which rows changed between two database snapshots? | [trueup · Review a SQL plan](https://trueup.korayoner.dev/) |
+| Would revised data change a published conclusion? | [Veribind · Replay a claim](https://veribind.korayoner.dev/) |
+| How would a different supplier affect origin and cost? | [OriginDAG · Compare suppliers](https://origindag.korayoner.dev/) |
 
-## Developer Infrastructure
+## Featured project · CohortFold
 
-| Project | What it does | Try it |
+In a synthetic cohort of 108 people, the fourth release puts six people in groups smaller than five. Combining all four releases puts 49 people in such groups. Explore the comparison, then open the workspace to inspect the grouping rules.
+
+[Open Studio](https://cohortfold.korayoner.dev/studio.html#history) · [Source code](https://github.com/onerkoray/CohortFold) · [Download the release candidate](https://github.com/onerkoray/CohortFold/releases/tag/v1.0.0-rc.1)
+
+## Project directory
+
+<details>
+<summary><strong>Databases and privacy</strong> · 5 projects</summary>
+
+| Project | What it does | Explore |
 | --- | --- | --- |
 | [trueup](https://github.com/onerkoray/trueup) | Compare SQLite or CSV files in your browser. Review changed rows, choose which fixes to keep and download the SQL plan. | [Browser demo](https://trueup.korayoner.dev/) · [Releases](https://github.com/onerkoray/trueup/releases) |
+| [Config Replay](https://github.com/onerkoray/config-replay) | Compare effective PostgreSQL, MySQL or MariaDB settings across upgrades. Export the settings you want to keep. | [Compare settings](https://config-replay.korayoner.dev/) · [CLI and examples](https://github.com/onerkoray/config-replay#readme) |
 | [Stunt](https://github.com/onerkoray/stuntdb) | Copy a subset of related rows across five database engines. Verify the masked copy before writing, then refresh only what changed. | [SQLite demo](https://stunt.korayoner.dev/) |
 | [CloakDB](https://github.com/onerkoray/cloakdb) | Preview masking rules in Studio. On your own server, approve runs, generate synthetic data from a schema and verify signed reports. | [Policy studio](https://cloakdb.korayoner.dev/) |
-| [asof-contract](https://github.com/onerkoray/asof-contract) | Look up a rule by effective date and recording date. Explain the result, chart its history and catch retroactive edits in CI. | [asof explorer](https://asof.korayoner.dev/) |
-| [Config Replay](https://github.com/onerkoray/config-replay) | Compare effective PostgreSQL, MySQL or MariaDB settings across upgrades. Export the settings you want to keep. | [Compare settings](https://config-replay.korayoner.dev/) · [CLI and examples](https://github.com/onerkoray/config-replay#readme) |
+| [CohortFold](https://github.com/onerkoray/CohortFold) | Compare small groups across successive data releases. Inspect links, simulate privacy and utility trade-offs and verify evidence locally with synthetic data. | [Explore releases](https://cohortfold.korayoner.dev/) |
+
+</details>
+
+<details>
+<summary><strong>Verification and decision tools</strong> · 8 projects</summary>
+
+| Project | What it does | Explore |
+| --- | --- | --- |
 | [ClaimTrace](https://github.com/onerkoray/claimtrace) | Check figures in Markdown against JSON or CSV. Find every page that cites a stale value and preview the fix. | [Browser demo](https://claimtrace.korayoner.dev/) |
+| [Veribind](https://github.com/onerkoray/veribind) | Replay published claims against dated releases and see whether their conclusions changed. Explore 50 examples, then check your own files in Studio. | [Open dashboard](https://veribind.korayoner.dev/) |
+| [asof-contract](https://github.com/onerkoray/asof-contract) | Look up a rule by effective date and recording date. Explain the result, chart its history and catch retroactive edits in CI. | [asof explorer](https://asof.korayoner.dev/) |
+| [ChronoRule](https://github.com/onerkoray/chronorule) | Replay a decision using the records available on two dates. See which revisions cancel out and verify the result in your browser. | [Open dashboard](https://chronorule.korayoner.dev/) · [Research preview](https://research.korayoner.dev/#chronorule) |
 | [Locale Cases](https://github.com/onerkoray/locale-cases) | Test case mapping, search and sorting with locale-specific examples. Compare browser results with Python and database outputs. | [Run cases](https://locale-cases.korayoner.dev/) · [Test packs](https://github.com/onerkoray/locale-cases#readme) |
 | [OriginDAG](https://github.com/onerkoray/OriginDAG) | Compare suppliers across four industries. Trace how a component changes origin, duty, cost and delivery. The demo uses recorded examples. The engine stays private. | [Run the demo](https://origindag.korayoner.dev/) · [Working paper](https://doi.org/10.5281/zenodo.25530469) |
 | [MarginDAG](https://oss.korayoner.dev/#margindag) | Test usage-based prices against how customers use the product. See where a contract loses money and which price change restores the margin. The demo uses recorded examples. The engine stays private. | [Run the demo](https://margindag.korayoner.dev/) · [Sample report](https://margindag.korayoner.dev/report.html) |
 | [ResilDAG](https://oss.korayoner.dev/#resildag) | Fail one supplier and follow the shortage through the network. Compare extra stock and contracts within a budget. The demo uses recorded examples. The engine stays private. | [Run the demo](https://resildag.korayoner.dev/) · [Sample report](https://resildag.korayoner.dev/report.html) |
-| [CohortFold](https://github.com/onerkoray/CohortFold) | Compare small groups across successive data releases. Inspect links, simulate privacy and utility trade-offs and verify evidence locally with synthetic data. | [Explore releases](https://cohortfold.korayoner.dev/) |
-| [Veribind](https://github.com/onerkoray/veribind) | Replay published claims against dated releases and see whether their conclusions changed. Explore 50 examples, then check your own files in Studio. | [Open dashboard](https://veribind.korayoner.dev/) |
 
-## Open Data & Research
+</details>
+
+<details>
+<summary><strong>Open data and research</strong> · 9 projects</summary>
 
 | Project | What it does | Explore |
 | --- | --- | --- |
 | [blastmap](https://github.com/onerkoray/blastmap) | Trace shared DNS, hosting and CDN dependencies. Compare snapshots to see which sites changed providers. | [Explorer](https://blastmap.korayoner.dev/) · [Data releases](https://github.com/onerkoray/blastmap/releases) |
-| [wordtrail](https://github.com/onerkoray/wordtrail) | Trace a word back through Wiktionary, find a shared ancestor and distinguish recorded links from inferred ones. | [Explorer](https://wordtrail.korayoner.dev/) · [Data releases](https://github.com/onerkoray/wordtrail/releases) |
-| [AGC](https://github.com/onerkoray/agc) | Compare 1912 cable rates with weekly wages or decode printed telegram counts in a fictional ledger. | [Try the reader](https://agc.korayoner.dev/) |
 | [GIRD](https://github.com/onerkoray/gird) | Explore 81 indicator series online, compare revisions across editions and open a local GIRD archive. | [Explore](https://gird.korayoner.dev/) |
-| [Translationum](https://github.com/onerkoray/translationum) | Compare translated works in the French and German national library catalogues. Follow the evidence from a proposed match to the original records. | [Catalogue explorer](https://translationum.korayoner.dev/) |
+| [AGC](https://github.com/onerkoray/agc) | Compare 1912 cable rates with weekly wages or decode printed telegram counts in a fictional ledger. | [Try the reader](https://agc.korayoner.dev/) |
 | [Civil Day Atlas](https://github.com/onerkoray/civil-day-atlas) | Explore 6,381,648 local dates in 312 time zones. See how clock changes and time zone revisions affect daily weather statistics. | [Open atlas](https://civilday.korayoner.dev/) · [Data and methods](https://civilday.korayoner.dev/Resources.html) |
-| [ChronoRule](https://github.com/onerkoray/chronorule) | Replay a decision using the records available on two dates. See which revisions cancel out and verify the result in your browser. | [Open dashboard](https://chronorule.korayoner.dev/) · [Research preview](https://research.korayoner.dev/#chronorule) |
+| [Translationum](https://github.com/onerkoray/translationum) | Compare translated works in the French and German national library catalogues. Follow the evidence from a proposed match to the original records. | [Catalogue explorer](https://translationum.korayoner.dev/) |
+| [wordtrail](https://github.com/onerkoray/wordtrail) | Trace a word back through Wiktionary, find a shared ancestor and distinguish recorded links from inferred ones. | [Explorer](https://wordtrail.korayoner.dev/) · [Data releases](https://github.com/onerkoray/wordtrail/releases) |
 | [StormLedger](https://github.com/onerkoray/stormledger) | Compare pressure, wind and centre position estimates from different agencies for the same tropical cyclone at the same time. | [Open explorer](https://stormledger.korayoner.dev/) · [Atlas PDF](https://stormledger.korayoner.dev/atlas.pdf) |
 | [Trilemma](https://github.com/onerkoray/trilemma) | Work through Bostrom's simulation argument with your own estimates. Compare SSA and SIA, the 2011 patch and Kipping's model, with every source cited. | [Open site](https://trilemma.korayoner.dev/) · [Publications](https://trilemma.korayoner.dev/publications/) · [Report](https://trilemma.korayoner.dev/report.pdf) |
 | [Türkiye Verisi](https://github.com/onerkoray/veri-korayoner) | Compare Türkiye with peer countries. In the Data Explorer, check the first archived value against the latest revision and follow the source. | [Veri gezgini](https://veri.korayoner.dev/) |
+
+</details>
+
+## Published packages
 
 <details>
 <summary>Install from crates.io or npm</summary>
