@@ -17,7 +17,7 @@ I build open-source tools for database reliability, data privacy and reproducibl
 
 In a synthetic cohort of 108 people, the fourth release puts six people in groups smaller than five. Combining all four releases puts 49 people in such groups. Explore the comparison, then open the workspace to inspect the grouping rules.
 
-[Open Studio](https://cohortfold.korayoner.dev/studio.html#history) · [Source code](https://github.com/onerkoray/CohortFold) · [Download the release candidate](https://github.com/onerkoray/CohortFold/releases/tag/v1.0.0-rc.1)
+[Open Studio](https://cohortfold.korayoner.dev/studio.html#history) · [Source code](https://github.com/onerkoray/CohortFold) · [View releases and downloads](https://github.com/onerkoray/CohortFold/releases)
 
 ## Project directory
 
