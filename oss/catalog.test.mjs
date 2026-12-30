@@ -34,6 +34,17 @@ test("private showcases expose only public destinations",()=>{
     assert(profile.includes("[Sample report]("+p.url+"report.html)"));
   }
 });
+test("Atelier is searchable and links only to the public art site",()=>{
+  const id='<section id="atelier"';
+  assert.equal(html.split(id).length,2);
+  const entry=html.split(id)[1].split('</section>')[0];
+  assert.match(entry,/data-group="Creative" data-keywords="[^"]*ebru/);
+  assert(html.includes('data-id="Creative"'));
+  assert(entry.includes('class="primary" href="https://atelier.korayoner.dev/"'));
+  assert(entry.includes('href="https://atelier.korayoner.dev/en/works/"'));
+  assert.doesNotMatch(entry,/github|report\.html|download/i);
+  assert(html.includes('id="count">'+html.split('<section id=').slice(1).length+' projects'));
+});
 test("local identity drift fails before stamping",()=>{
   const dir=mkdtempSync(join(tmpdir(),'kit-test-'));
   try {
