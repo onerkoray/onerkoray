@@ -22,10 +22,11 @@ In a synthetic cohort of 108 people, the fourth release puts six people in group
 ## Project directory
 
 <details>
-<summary><strong>Databases and privacy</strong> · 6 projects</summary>
+<summary><strong>Databases and privacy</strong> · 7 projects</summary>
 
 | Project | What it does | Explore |
 | --- | --- | --- |
+| [PgChangeProof](https://github.com/onerkoray/pgchangeproof) | Rehearse a migration on PostgreSQL 16, 17 and 18. Compare statement order, reader latency and signed lab evidence in the interactive preview. | [Try the demo](https://pgchangeproof.korayoner.dev/) · [Preview 2](https://github.com/onerkoray/pgchangeproof/releases/tag/v2.4.0-preview.2) |
 | [SQL Witness](https://github.com/onerkoray/sql-witness) | Compare two SQL queries in SQLite or PostgreSQL. Trace a result to its source records and find the smallest set of selected records that explains a difference. | [Browser demo](https://sqlwitness.korayoner.dev/) · [Releases](https://github.com/onerkoray/sql-witness/releases) |
 | [trueup](https://github.com/onerkoray/trueup) | Compare SQLite or CSV files in your browser. Review changed rows, choose which fixes to keep and download the SQL plan. | [Browser demo](https://trueup.korayoner.dev/) · [Releases](https://github.com/onerkoray/trueup/releases) |
 | [Config Replay](https://github.com/onerkoray/config-replay) | Compare effective PostgreSQL, MySQL or MariaDB settings across upgrades. Export the settings you want to keep. | [Compare settings](https://config-replay.korayoner.dev/) · [CLI and examples](https://github.com/onerkoray/config-replay#readme) |
