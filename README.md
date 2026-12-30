@@ -22,10 +22,11 @@ In a synthetic cohort of 108 people, the fourth release puts six people in group
 ## Project directory
 
 <details>
-<summary><strong>Databases and privacy</strong> · 5 projects</summary>
+<summary><strong>Databases and privacy</strong> · 6 projects</summary>
 
 | Project | What it does | Explore |
 | --- | --- | --- |
+| [SQL Witness](https://github.com/onerkoray/sql-witness) | Compare two SQL queries in SQLite or PostgreSQL. Trace a result to its source records and find the smallest set of selected records that explains a difference. | [Browser demo](https://sqlwitness.korayoner.dev/) · [Releases](https://github.com/onerkoray/sql-witness/releases) |
 | [trueup](https://github.com/onerkoray/trueup) | Compare SQLite or CSV files in your browser. Review changed rows, choose which fixes to keep and download the SQL plan. | [Browser demo](https://trueup.korayoner.dev/) · [Releases](https://github.com/onerkoray/trueup/releases) |
 | [Config Replay](https://github.com/onerkoray/config-replay) | Compare effective PostgreSQL, MySQL or MariaDB settings across upgrades. Export the settings you want to keep. | [Compare settings](https://config-replay.korayoner.dev/) · [CLI and examples](https://github.com/onerkoray/config-replay#readme) |
 | [Stunt](https://github.com/onerkoray/stuntdb) | Copy a subset of related rows across five database engines. Verify the masked copy before writing, then refresh only what changed. | [SQLite demo](https://stunt.korayoner.dev/) |

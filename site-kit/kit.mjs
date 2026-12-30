@@ -142,6 +142,14 @@ export const FAMILY = [
     tags: "Simulation argument · Anthropics · Bayesian model", sample: "Simulated share", columns: ["fP·fI","NI","fsim"],
     rows: [["10^-4","10^12","1 − 10^-8"],["10^-12","10^12","50%"],["10^-16","10^12","10^-4"]], related: "gird",
     mark: `<path d="M16 5.5 26 24H6Z" fill="none" stroke="#7d93f0" stroke-width="2.25" stroke-linejoin="round"/><circle cx="16" cy="17.5" r="3" fill="#c88626"/>` },
+  { id: "sqlwitness", name: "SQL Witness", url: "https://sqlwitness.korayoner.dev/", line: "compare the rows behind a total",
+    repo: "onerkoray/sql-witness", licence: "MIT", binaryTag: "v0.13.0", group: "Databases",
+    detail: "Compare two SQL queries in SQLite or PostgreSQL. Trace a result to its source records and find the smallest set of selected records that explains a difference.",
+    action: "Try the demo", insight: "The join counts order 101 twice and skips 102. Raise 101 by one unit and the totals split.", highlight: [0, 1],
+    tags: "SQLite · Data lineage · Row impact · Finite search · PostgreSQL 16–19 · Rust", sample: "Order counts after a join", columns: ["Order", "Before", "After"],
+    rows: [["101", "1", "2"], ["102", "1", "0"], ["103", "1", "1"]], related: "trueup",
+    sql: "SELECT o.id, o.amount\nFROM orders o\nJOIN labels l ON l.order_id = o.id;",
+    mark: `<path d="M6 8H12M6 16H12M6 24H12M21 24H26" stroke="#e7e9ee" stroke-width="2.8" stroke-linecap="round"/><path d="M9 8H25M10 24H21" fill="none" stroke="#7d93f0" stroke-width="2.8" stroke-linecap="round"/><path d="M12 8C18 8 16 16 22 16H26" fill="none" stroke="#c88626" stroke-width="2.8" stroke-linecap="round"/>` },
   { id: "trueup", name: "trueup", url: "https://trueup.korayoner.dev/", line: "compare two databases, keep the fixes you choose",
     repo: "onerkoray/trueup", licence: "Apache-2.0", group: "Databases",
     detail: "Compare SQLite or CSV files in your browser. Review changed rows, choose which fixes to keep and download the SQL plan.",
@@ -281,7 +289,7 @@ export function regions(c) {
     `<meta property="og:image:height" content="630">`,
     `<meta property="og:image:alt" content="${esc(`${c.name}: ${c.tagline}`)}">`,
     `<meta name="twitter:card" content="summary_large_image">`,
-    `<link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>`,
+    ...(c.offline ? [] : [`<link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>`]),
     `<link rel="stylesheet" href="kit.css">`,
   ].filter(Boolean);
   const brand = `<a class="brand kd-brand" href="${esc(c.brand_href)}" aria-label="${esc(c.name)}">${tile(c.mark)}<span>${esc(c.name)}</span><small${t("tagline")}>${esc(c.tagline)}</small></a>`;
