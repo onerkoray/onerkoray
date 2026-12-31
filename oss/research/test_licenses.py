@@ -43,6 +43,23 @@ class LicenceTests(unittest.TestCase):
         article.update(license=None, version=2)
         self.assertFalse(check(line))
 
+    def test_release_inventory(self):
+        w = self.data[lic.INVENTORY]
+        meta = dict(doi=lic.INVENTORY+'.v1', state='findable',
+                    rightsList=[dict(rightsIdentifier='cc-by-4.0', rightsUri=w['license']+'legalcode')])
+
+        def check():
+            read = Mock(return_value=json.dumps(dict(data=dict(attributes=meta))))
+            result = lic.sources([w], [], read, temporary, [])
+            read.assert_called_once_with('https://api.datacite.org/dois/'+lic.INVENTORY+'.v1')
+            return result
+
+        self.assertEqual([], check())
+        meta['doi'] = lic.INVENTORY+'.v2'
+        self.assertTrue(check())
+        meta.update(doi=lic.INVENTORY+'.v1', rightsList=[])
+        self.assertTrue(check())
+
     def test_components(self):
         w = self.gird
         terms = w['componentTerms']

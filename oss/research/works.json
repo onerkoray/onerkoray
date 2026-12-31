@@ -1,5 +1,117 @@
 [
   {
+    "title": "SQL Witness. Source record attribution for SQLite and PostgreSQL query results",
+    "kind": "Software",
+    "language": "en",
+    "date": "2026-12-31",
+    "version": "0.17.0",
+    "doi": "10.5281/zenodo.25832222",
+    "source": "https://github.com/onerkoray/sql-witness/releases/tag/v0.17.0",
+    "download": "https://zenodo.org/records/25832222/files/SQL-Witness-0.17.0-source.zip?download=1"
+  },
+  {
+    "title": "Source archives for ten open-source software releases, December 2026",
+    "date": "2026-12-31",
+    "version": "1",
+    "doi": "10.6084/m9.figshare.35527894",
+    "publisher": "Figshare",
+    "kind": "Dataset",
+    "language": "en",
+    "description": "Release tags, commit identifiers, file sizes and SHA-256 checksums for eight stable releases and two prereleases. The licence below covers the inventory. Each software archive retains its own licence.",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "licenseLabel": "CC BY 4.0"
+  },
+  {
+    "title": "PgChangeProof. PostgreSQL migration rehearsals on synthetic data",
+    "kind": "Software",
+    "language": "en",
+    "date": "2026-12-30",
+    "version": "2.4.0-preview.2",
+    "doi": "10.5281/zenodo.25832558",
+    "source": "https://github.com/onerkoray/pgchangeproof/releases/tag/v2.4.0-preview.2",
+    "download": "https://zenodo.org/records/25832558/files/pgchangeproof-2.4.0-preview2-source.zip?download=1"
+  },
+  {
+    "title": "CohortFold. Privacy risk across linked data releases",
+    "kind": "Software",
+    "language": "en",
+    "date": "2026-12-29",
+    "version": "1.0.0-rc.2",
+    "doi": "10.5281/zenodo.25832524",
+    "source": "https://github.com/onerkoray/CohortFold/releases/tag/v1.0.0-rc.2",
+    "download": "https://zenodo.org/records/25832524/files/CohortFold-Source-1.0.0-rc.2.zip?download=1"
+  },
+  {
+    "title": "trueup. Row comparison and reversible SQL synchronization",
+    "kind": "Software",
+    "language": "en",
+    "date": "2026-12-12",
+    "version": "0.8.2",
+    "doi": "10.5281/zenodo.25832373",
+    "source": "https://github.com/onerkoray/trueup/releases/tag/v0.8.2",
+    "download": "https://zenodo.org/records/25832373/files/trueup-0.8.2-source.zip?download=1"
+  },
+  {
+    "title": "CloakDB. Masked test data with consistent foreign keys",
+    "kind": "Software",
+    "language": "en",
+    "date": "2026-12-12",
+    "version": "0.8.2",
+    "doi": "10.5281/zenodo.25832490",
+    "source": "https://github.com/onerkoray/cloakdb/releases/tag/v0.8.2",
+    "download": "https://zenodo.org/records/25832490/files/cloakdb-0.8.2-source.zip?download=1"
+  },
+  {
+    "title": "asof-contract. Regression tests for effective-dated rules and bitemporal queries",
+    "kind": "Software",
+    "language": "en",
+    "date": "2026-12-09",
+    "version": "0.4.0",
+    "doi": "10.5281/zenodo.25832402",
+    "source": "https://github.com/onerkoray/asof-contract/releases/tag/v0.4.0",
+    "download": "https://zenodo.org/records/25832402/files/asof-contract-0.4.0-source.zip?download=1"
+  },
+  {
+    "title": "Stunt. Reproducible database subsets with deterministic masking",
+    "kind": "Software",
+    "language": "en",
+    "date": "2026-12-09",
+    "version": "0.6.0",
+    "doi": "10.5281/zenodo.25832455",
+    "source": "https://github.com/onerkoray/stuntdb/releases/tag/v0.6.0",
+    "download": "https://zenodo.org/records/25832455/files/stuntdb-0.6.0-source.zip?download=1"
+  },
+  {
+    "title": "ClaimTrace. Checking published Markdown claims against source data",
+    "kind": "Software",
+    "language": "en",
+    "date": "2026-12-06",
+    "version": "0.1.0",
+    "doi": "10.5281/zenodo.25832290",
+    "source": "https://github.com/onerkoray/claimtrace/releases/tag/v0.1.0",
+    "download": "https://zenodo.org/records/25832290/files/claimtrace-0.1.0-source.zip?download=1"
+  },
+  {
+    "title": "Config Replay. Comparing inherited application settings across versions",
+    "kind": "Software",
+    "language": "en",
+    "date": "2026-12-06",
+    "version": "0.1.0",
+    "doi": "10.5281/zenodo.25832318",
+    "source": "https://github.com/onerkoray/config-replay/releases/tag/v0.1.0",
+    "download": "https://zenodo.org/records/25832318/files/config-replay-0.1.0-source.zip?download=1"
+  },
+  {
+    "title": "Locale Cases. Portable tests for locale-sensitive text processing",
+    "kind": "Software",
+    "language": "en",
+    "date": "2026-12-06",
+    "version": "0.1.0",
+    "doi": "10.5281/zenodo.25832343",
+    "source": "https://github.com/onerkoray/locale-cases/releases/tag/v0.1.0",
+    "download": "https://zenodo.org/records/25832343/files/locale-cases-0.1.0-source.zip?download=1"
+  },
+  {
     "title": "When duty changes the supplier choice",
     "kind": "Paper",
     "citationType": "Working paper",

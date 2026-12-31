@@ -6,6 +6,7 @@ import re
 
 GIRD = '10.5281/zenodo.25162320'
 FIG = '10.6084/m9.figshare.35196664'
+INVENTORY = '10.6084/m9.figshare.35527894'
 STANDARD = {
     'cc-by-4.0': ('CC BY 4.0', 'https://creativecommons.org/licenses/by/4.0/'),
     'cc-by-sa-4.0': ('CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0/'),
@@ -100,6 +101,12 @@ def sources(datasets, deposits, read, temporary, stats):
         key = w['doi']
         if key == FIG:
             valid = figshare(w, read)
+        elif key == INVENTORY:
+            # The Figshare article omits the licence. DataCite records it per version.
+            version_doi = key + '.v' + w['version']
+            info = json.loads(read('https://api.datacite.org/dois/' + version_doi))['data']['attributes']
+            valid = (info['doi'] == version_doi and info['state'] == 'findable'
+                     and deposited(w, info['rightsList']))
         elif key not in records:
             valid = False
         else:
