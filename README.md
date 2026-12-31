@@ -26,6 +26,7 @@ In a synthetic cohort of 108 people, the fourth release puts six people in group
 
 | Project | What it does | Explore |
 | --- | --- | --- |
+| [BatchRift](https://github.com/onerkoray/batchrift) | Replay the same events in different batches. Find where an incremental dbt model diverges from a full refresh on DuckDB or PostgreSQL. | [Try the demo](https://batchrift.korayoner.dev/) · [24-hour report](https://github.com/onerkoray/batchrift/blob/main/evidence/v10/day/BatchRift-1.0.0-24h-Verification.md) |
 | [PgChangeProof](https://github.com/onerkoray/pgchangeproof) | Rehearse a migration on PostgreSQL 16, 17 and 18. Compare statement order, reader latency and signed lab evidence in the interactive preview. | [Try the demo](https://pgchangeproof.korayoner.dev/) · [Preview 2](https://github.com/onerkoray/pgchangeproof/releases/tag/v2.4.0-preview.2) |
 | [SQL Witness](https://github.com/onerkoray/sql-witness) | Trace changes across SQLite and PostgreSQL queries. Monitor PostgreSQL WAL across databases, review historical impact and export Prometheus metrics. | [Browser demo](https://sqlwitness.korayoner.dev/) · [Releases](https://github.com/onerkoray/sql-witness/releases) |
 | [trueup](https://github.com/onerkoray/trueup) | Compare SQLite or CSV files in your browser. Review changed rows, choose which fixes to keep and download the SQL plan. | [Browser demo](https://trueup.korayoner.dev/) · [Releases](https://github.com/onerkoray/trueup/releases) |
