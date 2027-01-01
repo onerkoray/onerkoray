@@ -20,6 +20,11 @@ Use `--offline` alone to check the build without network access. The audit needs
 
 ## Draft updates
 
+The scheduled job first reads Blastmap's public weekly index. It adds missing
+weekly snapshots only after independent Zenodo and DataCite checks. The job
+commits just the catalogue and checks the deployed citations. An existing
+date or DOI conflict stops the update. The normal public ORCID audit follows.
+
 A scheduled audit with missing DOIs or a manual run on main starts a second job.
 The audit stays red while findings remain. Only the final publishing step receives
 the repository token. It can push the catalogue to `codex/research-citations`
