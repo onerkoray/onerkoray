@@ -269,7 +269,7 @@ export const AUTHOR = {
     "https://figshare.com/authors/Koray_ner/26062677",
     "https://independent.academia.edu/Koray%C3%96ner3",
     "https://github.com/onerkoray",
-    "https://www.linkedin.com/in/korayoner/",
+    "https://www.linkedin.com/in/koray-oner-software/",
     "https://www.xing.com/profile/Koray_Oener015108",
     "https://osf.io/7y3tn/",
     "https://www.webofscience.com/wos/author/record/RJD-0222-2026",
