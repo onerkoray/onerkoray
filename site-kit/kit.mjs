@@ -259,8 +259,11 @@ export const AUTHOR = {
   "name": "Koray Öner",
   "alternateName": "Koray Oner",
   "url": "https://korayoner.dev/",
+  "image": "https://korayoner.dev/images/koray-oner-portre.jpg",
   "sameAs": [
     "https://orcid.org/0009-0005-8730-3577",
+    "https://openalex.org/A5001113375",
+    "https://huggingface.co/korayonerdev",
     "https://ssrn.com/author=13261728",
     "https://ideas.repec.org/f/pko1242.html",
     "https://figshare.com/authors/Koray_ner/26062677",
