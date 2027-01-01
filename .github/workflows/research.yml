@@ -3,6 +3,8 @@ on:
   schedule:
     # Daily at 08:43 Istanbul time.
     - cron: '43 5 * * *'
+    # Retry only the verified weekly catalogue after Monday's citation sync.
+    - cron: '43 15 * * 1'
   workflow_dispatch:
   push:
     branches: [main]
@@ -62,7 +64,9 @@ jobs:
 
   audit:
     needs: weekly
-    if: "!cancelled() && (needs.weekly.result == 'success' || needs.weekly.result == 'skipped')"
+    if: >-
+      !cancelled() && github.event.schedule != '43 15 * * 1' &&
+      (needs.weekly.result == 'success' || needs.weekly.result == 'skipped')
     outputs:
       prepare: ${{ steps.registry.outputs.prepare }}
     runs-on: ubuntu-24.04
