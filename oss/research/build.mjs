@@ -29,7 +29,8 @@ for(const w of works){
 }
 const bibText=value=>value.replaceAll('&','\\&').replaceAll('%','\\%');
 const cfg={...config('oss'),url,name:'Research',tagline:'by Koray Öner',licence:'MIT · site code',title:'Koray Öner — Research, papers, datasets and software',description:'Research by Koray Öner on social security, household finance, economic data revisions and digital history. Find papers, datasets, software and citations.'};
-const {head,brand,foot}=regions({...cfg,profilePage:true});
+const portrait = AUTHOR.image;
+const {head,brand,foot}=regions({...cfg,profilePage:true,csp:cfg.csp.replace("img-src 'self'", `img-src 'self' ${portrait}`)});
 const person={...AUTHOR,mainEntityOfPage:{'@id':url+'#profile'}};
 function datasetFields(w,kind){
  if(kind!=='Dataset') return {};
@@ -98,7 +99,7 @@ ${head.replace(/<meta property="og:image.*\n/g,'').replace('summary_large_image'
 <link rel="stylesheet" href="/research.css"><script defer src="/research.js"></script>
 <script type="application/ld+json">${JSON.stringify(graph).replaceAll('<','\\u003c')}</script></head>
 <body><header>${brand}<a href="https://oss.korayoner.dev/">Open source ↗</a><button id="theme" hidden aria-label="Switch theme">◐</button></header>
-<main><section><div><h1>Koray Öner</h1>
+<main><section><div><img src="${esc(portrait)}" width="96" height="96" alt="Koray Öner, independent researcher" decoding="async"><h1>Koray Öner</h1>
 <p>I study how changes in tax rules and social security affect households in Türkiye. I also build research software to trace revisions in economic data and explore historical networks. Civil Day Atlas shows how changes to local clocks affect daily weather measurements.</p>
 <a href="${bio}" hreflang="tr">Biography in Turkish ↗</a></div>
 <dl><dt>ORCID</dt><dd><a href="${orcid}">0009-0005-8730-3577 ↗</a></dd>
@@ -128,5 +129,5 @@ writeFileSync('dist/koray-oner.bib',works.map(w=>`@misc{Oner${w.doi.split('.').a
   url = {https://doi.org/${w.doi}}
 }`).join('\n\n')+'\n');
 for(const ext of ['css','js'])cpSync('oss/research/research.'+ext,'dist/research.'+ext);
-writeFileSync('dist/research-sitemap.xml','<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>'+url+'</loc></url></urlset>');
+writeFileSync('dist/research-sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n  <url><loc>${esc(url)}</loc><image:image><image:loc>${esc(portrait)}</image:loc></image:image></url>\n</urlset>\n`);
 writeFileSync('dist/research-robots.txt','User-agent: *\nAllow: /\nSitemap: '+url+'sitemap.xml\n');
