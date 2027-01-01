@@ -58,6 +58,27 @@ class Audit(unittest.TestCase):
         errors = reconcile({KEY: first}, [group()], [dict(record(), conceptdoi=KEY+'2')])
         self.assertIn('Zenodo series mismatch: ' + KEY, errors)
 
+    def test_grouped_dataset_versions_still_require_each_doi(self):
+        first, second, series = KEY, KEY + '1', KEY + '0'
+        works, deposits, summaries = {}, [], []
+        for n, key in enumerate((first, second), 1):
+            works[key] = dict(WORK, doi=key, parent=key, kind='Dataset', version=str(n), seriesDoi=series)
+            item = dict(record(key), conceptdoi=series)
+            item['metadata'].update(resource_type={'type': 'dataset'}, version=str(n))
+            deposits.append(item)
+            summaries.append(dict(group(key)['work-summary'][0], type='data-set'))
+        concept = dict(group(series)['work-summary'][0], type='data-set')
+
+        def check(rows):
+            return reconcile(works, [{'work-summary': rows}], deposits)
+
+        self.assertEqual(check(summaries), [])
+        self.assertEqual(check([concept, *summaries]), [])
+        self.assertIn('Missing from public ORCID: ' + second, check([concept, summaries[0]]))
+        self.assertTrue(check([dict(concept, type='software'), *summaries]))
+        deposits[1]['conceptdoi'] = KEY + '9'
+        self.assertIn('Zenodo series mismatch: ' + second, check(summaries))
+
     def test_missing_output(self):
         self.assertTrue(check_output({KEY: WORK}, '', ''))
 

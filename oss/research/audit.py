@@ -183,6 +183,16 @@ def reconcile(records, groups, deposits):
     errors, owners, summaries = [], {}, defaultdict(list)
     if not groups or not deposits:
         raise ValueError('Empty registry response')
+    # ORCID can group multiple version DOIs with the series DOI. Only trust
+    # relationships confirmed by the registry and keep checking every version.
+    series = {}
+    for deposit in deposits:
+        key = doi(deposit['doi'])
+        item = records.get(key, {})
+        concept = item.get('seriesDoi')
+        if item.get('kind') == 'Dataset' and concept and concept == deposit.get('conceptdoi'):
+            series[key] = concept
+    concepts = set(series.values())
     for i, group in enumerate(groups):
         related = set()
         for s in group['work-summary']:
@@ -190,8 +200,10 @@ def reconcile(records, groups, deposits):
                     if e['external-id-type'] == 'doi' and e['external-id-relationship'] == 'self'}
             for key in keys:
                 summaries[key].append(s)
-                if key in records:
-                    related.add(records[key]['parent'])
+                if key in concepts:
+                    related.add(key)
+                elif key in records:
+                    related.add(series.get(key, records[key]['parent']))
                 if owners.setdefault(key, i) != i:
                     errors.append('DOI in multiple ORCID groups: ' + key)
         if i not in owners.values():
@@ -199,8 +211,13 @@ def reconcile(records, groups, deposits):
         if len(related) > 1:
             errors.append('One ORCID group split across Research rows: ' + ', '.join(sorted(related)))
 
-    for key in sorted(summaries.keys() - records.keys()):
+    for key in sorted(summaries.keys() - records.keys() - concepts):
         errors.append('Missing from Research (ORCID): ' + key)
+    for concept in concepts & summaries.keys():
+        titles = {words(records[k]['title']) for k, parent in series.items() if parent == concept}
+        if not all(s['type'] in TYPES['Dataset'] and words(s['title']['title']['value']) in titles
+                   for s in summaries[concept]):
+            errors.append('Check ORCID series title or type: ' + concept)
     for key in sorted(records.keys() - summaries.keys()):
         errors.append('Missing from public ORCID: ' + key)
     for key in records.keys() & summaries.keys():
