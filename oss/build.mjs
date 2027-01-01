@@ -22,13 +22,20 @@ const icon = (project, slot) => tile(project.mark.replaceAll("kd-tr", "kd-tr-"+s
 const works = JSON.parse(readFileSync("oss/research/works.json","utf8"));
 const functions = projects.map(p=>{
   const records = works.filter(w=>w.source?.split("/").slice(0,5).join("/")===source(p));
-  const citations = records.map(w=>{
+  const isWeekly = w=>p.id==="blastmap" && w.seriesDoi==="10.5281/zenodo.25034197";
+  const snapshots = records.filter(isWeekly).sort((a,b)=>b.version.localeCompare(a.version));
+  const citations = records.filter(w=>!isWeekly(w)).map(w=>{
     if (w.kind === "Paper") {
       return `<a href="https://doi.org/${w.doi}">${esc(w.citationType || 'Paper')} DOI ↗</a><a href="https://research.korayoner.dev/#zenodo-${w.doi.split(".").at(-1)}">Cite paper ↗</a>`;
     }
-    const label = w.kind==="Dataset" ? (p.id==="blastmap" ? (w.title.includes("100,000")?"100K dataset":"Weekly dataset") : "Dataset") : "Software";
+    const label = w.kind==="Dataset" ? (p.id==="blastmap" && w.title.includes("100,000") ? "100K dataset" : "Dataset") : "Software";
     return `<a href="https://research.korayoner.dev/#zenodo-${w.doi.split(".").at(-1)}">${label} citation ↗</a>`;
   });
+  const weekly = snapshots.length ? `<div class="weekly">
+      <a href="https://doi.org/${snapshots[0].seriesDoi}" rel="noreferrer">All weekly snapshots ↗</a>
+      ${snapshots.map(w=>`<span><a href="https://doi.org/${w.doi}" rel="noreferrer">${esc(w.version)} DOI ↗</a>
+        <a href="https://research.korayoner.dev/#zenodo-${w.doi.split(".").at(-1)}" aria-label="Cite the ${esc(w.version)} snapshot">Cite</a></span>`).join("")}
+    </div>` : "";
   for (const w of records.filter(w => w.download)) {
     citations.push(`<a href="https://doi.org/${w.doi}">DOI ${esc(w.version)} ↗</a><a href="${esc(w.download)}">Download ZIP ↓</a>`);
   }
@@ -64,7 +71,7 @@ const functions = projects.map(p=>{
     ${sql}
     <div class="insight">${esc(p.insight)}${sql ? `<button type="button" hidden aria-controls="${p.id}-sql" aria-expanded="false">View SQL</button>` : ""}</div>
     </div>
-    <div class="resources">${esc(p.tags)}${citations.length?`<div class="citations">${citations.join("")}</div>`:""}</div>
+    <div class="resources">${esc(p.tags)}${citations.length?`<div class="citations">${citations.join("")}</div>`:""}${weekly}</div>
     <div class="related">Related project <a href="#${related.id}">${icon(related,"related-"+p.id)}${related.name} →</a></div>
   </article></section>`;
 });

@@ -66,6 +66,19 @@ class RegistryTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             datacite(lambda _: self.result)
 
+    def test_all_versions_require_reciprocal_links(self):
+        other = record(3, 'IsVersionOf', 1)
+        result = dict(meta=dict(total=3), data=[self.concept, self.version, other])
+        with self.assertRaises(ValueError):
+            datacite(lambda _: result)
+        links = self.concept['attributes']['relatedIdentifiers']
+        links.append(dict(links[0], relatedIdentifier=other['id']))
+        rows = datacite(lambda _: result)
+        self.assertEqual({r['doi'] for r in rows}, {self.version['id'], other['id']})
+        self.assertEqual({r['conceptdoi'] for r in rows}, {self.concept['id']})
+        with self.assertRaises(ValueError):
+            datacite(lambda _: self.result)
+
     def test_review_extra_authors(self):
         self.version['attributes']['creators'].append(dict(nameIdentifiers=[]))
         rows, _ = registry(Mock(side_effect=[self.http_error(504), self.result]))

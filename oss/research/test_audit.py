@@ -45,12 +45,29 @@ class Audit(unittest.TestCase):
         r['metadata']['creators'] = []
         self.assertTrue(reconcile({KEY: WORK}, [group()], [r]))
 
+    def test_weekly_datasets_require_one_series_and_distinct_versions(self):
+        first = dict(WORK, kind='Dataset', seriesDoi=KEY+'0')
+        second = dict(first, doi=KEY+'1', version='2')
+        errors = []
+        catalog([first, second], errors)
+        self.assertEqual(errors, [])
+        for change in (dict(seriesDoi=KEY+'2'), dict(version='1'), dict(kind='Software'), dict(doi=KEY)):
+            errors = []
+            catalog([first, dict(second, **change)], errors)
+            self.assertTrue(errors)
+        errors = reconcile({KEY: first}, [group()], [dict(record(), conceptdoi=KEY+'2')])
+        self.assertIn('Zenodo series mismatch: ' + KEY, errors)
+
     def test_missing_output(self):
         self.assertTrue(check_output({KEY: WORK}, '', ''))
 
     def test_pagination_and_partial_response(self):
+        def fetch(url):
+            self.assertIn('allversions=true', url)
+            return {'hits': {'total': 2, 'hits': next(pages)}}
+
         pages = iter([[record()], [record(KEY+'4')]])
-        self.assertEqual(len(zenodo(lambda _: {'hits': {'total': 2, 'hits': next(pages)}})), 2)
+        self.assertEqual(len(zenodo(fetch)), 2)
         with self.assertRaises(ValueError):
             zenodo(lambda _: {'hits': {'total': 2, 'hits': []}})
 

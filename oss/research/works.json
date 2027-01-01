@@ -42,6 +42,42 @@
     "download": "https://zenodo.org/records/25832524/files/CohortFold-Source-1.0.0-rc.2.zip?download=1"
   },
   {
+    "title": "blastmap: weekly snapshots of the web's DNS, CDN, hosting and certificate dependencies",
+    "kind": "Dataset",
+    "date": "2026-12-28",
+    "version": "2026-12-28",
+    "doi": "10.5281/zenodo.25862754",
+    "seriesDoi": "10.5281/zenodo.25034197",
+    "source": "https://github.com/onerkoray/blastmap/releases/tag/snapshot-2026-12-28",
+    "description": "Weekly Blastmap snapshot for 2026-12-28. The archive contains the observations and measurement manifest. A separate SHA-256 file verifies the archive.",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "licenseLabel": "CC BY 4.0"
+  },
+  {
+    "title": "blastmap: weekly snapshots of the web's DNS, CDN, hosting and certificate dependencies",
+    "kind": "Dataset",
+    "date": "2026-12-21",
+    "version": "2026-12-21",
+    "doi": "10.5281/zenodo.25862738",
+    "seriesDoi": "10.5281/zenodo.25034197",
+    "source": "https://github.com/onerkoray/blastmap/releases/tag/snapshot-2026-12-21",
+    "description": "Weekly Blastmap snapshot for 2026-12-21. The archive contains the observations and measurement manifest. A separate SHA-256 file verifies the archive.",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "licenseLabel": "CC BY 4.0"
+  },
+  {
+    "title": "blastmap: weekly snapshots of the web's DNS, CDN, hosting and certificate dependencies",
+    "kind": "Dataset",
+    "date": "2026-12-14",
+    "version": "2026-12-14",
+    "doi": "10.5281/zenodo.25208423",
+    "seriesDoi": "10.5281/zenodo.25034197",
+    "source": "https://github.com/onerkoray/blastmap/releases/tag/snapshot-2026-12-14",
+    "description": "Weekly Blastmap snapshot for 2026-12-14. The archive contains the observations and measurement manifest. A separate SHA-256 file verifies the archive.",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "licenseLabel": "CC BY 4.0"
+  },
+  {
     "title": "trueup. Row comparison and reversible SQL synchronization",
     "kind": "Software",
     "language": "en",
@@ -256,6 +292,7 @@
     "date": "2026-12-10",
     "version": "2026-12-09",
     "doi": "10.5281/zenodo.25034198",
+    "seriesDoi": "10.5281/zenodo.25034197",
     "source": "https://github.com/onerkoray/blastmap",
     "description": "Weekly observations track how websites depend on DNS, content delivery, hosting and certificate providers, allowing comparisons across collection dates.",
     "license": "https://creativecommons.org/licenses/by/4.0/",

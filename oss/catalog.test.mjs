@@ -436,6 +436,18 @@ test("OriginDAG links to the English working paper and the exact study version",
   assert(row.includes('OriginDAG/releases/tag/showcase-v0.15.1-rc.2'));
 });
 
+test("Blastmap links each weekly snapshot to its own DOI and citation", () => {
+  const card = html.split('<section id="blastmap"')[1].split('</section>')[0];
+  assert(card.includes('href="https://doi.org/10.5281/zenodo.25034197"'));
+  for (const [day, id] of [["09",25034198], ["14",25208423], ["21",25862738], ["28",25862754]]) {
+    const href = 'href="https://doi.org/10.5281/zenodo.' + id + '"';
+    const parts = card.split(href);
+    assert.equal(parts.length, 2);
+    assert(parts[1].split('</a>')[0].includes('2026-12-' + day));
+    assert(parts[1].split('</span>')[0].includes('href="https://research.korayoner.dev/#zenodo-' + id + '"'));
+  }
+});
+
 test("directory citations reach the corresponding research records", () => {
   const research = readFileSync("dist/research.html", "utf8");
   const works = JSON.parse(readFileSync("oss/research/works.json", "utf8"));

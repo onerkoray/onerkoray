@@ -47,9 +47,10 @@ def read(url, accept='application/json'):
 
 
 def zenodo(fetch):
-    # Search by creator ORCID, independently of works.json. Zenodo returns latest versions.
+    # Weekly snapshots have separate citations, including earlier versions.
     results = []
-    query = {'q': f'metadata.creators.person_or_org.identifiers.identifier:"{ORCID}"', 'size': 25}
+    query = {'q': f'metadata.creators.person_or_org.identifiers.identifier:"{ORCID}"',
+             'size': 25, 'allversions': 'true'}
     for page in range(1, 101):
         query['page'] = page
         data = fetch('https://zenodo.org/api/records?' + urllib.parse.urlencode(query))['hits']
@@ -93,20 +94,24 @@ def datacite(fetch):
         raise ValueError('Incomplete DataCite search')
 
     # Do not guess which version is current from dates or DOI ordering.
-    concepts, versions = {}, {}
+    concepts, versions = set(), set()
     for key, m in records.items():
         links = [(x['relationType'], x['relatedIdentifier']) for x in m['relatedIdentifiers']
                  if x['relationType'] in ('HasVersion', 'IsVersionOf')
                  and x['relatedIdentifierType'] == 'DOI']
-        if len(links) != 1:
+        if not links or len(links) != len(set(links)):
             raise ValueError('Ambiguous version history, verify on Zenodo: ' + key)
-        relation, target = links[0]
-        (concepts if relation == 'HasVersion' else versions)[key] = target
-    if len(concepts) != len(versions) or any(concepts.get(c) != v for v, c in versions.items()):
+        if all(rel == 'HasVersion' for rel, _ in links):
+            concepts.update((key, target) for _, target in links)
+        elif len(links) == 1:
+            versions.add((links[0][1], key))
+        else:
+            raise ValueError('Ambiguous parent for Zenodo version: ' + key)
+    if concepts != versions:
         raise ValueError('Incomplete Zenodo concept/version pairs in DataCite')
 
     deposits = []
-    for key in versions:
+    for concept, key in sorted(versions):
         m = records[key]
         issued, = [d['date'] for d in m['dates'] if d['dateType'] == 'Issued']
         creators = []
@@ -121,7 +126,7 @@ def datacite(fetch):
             resource = {'type': 'publication', 'subtype': 'preprint'}
         elif kind == 'Text' and types['resourceType'] == 'Working paper':
             resource = {'type': 'publication', 'subtype': 'workingpaper'}
-        deposits.append({'doi': key, 'rightsList': m.get('rightsList', []), 'metadata': {
+        deposits.append({'doi': key, 'conceptdoi': concept, 'rightsList': m.get('rightsList', []), 'metadata': {
             'title': m['titles'][0]['title'], 'publication_date': issued,
             'version': m['version'] or '', 'resource_type': resource, 'creators': creators}})
     return deposits
@@ -145,11 +150,19 @@ def registry(fetch):
 
 def catalog(works, errors):
     records, titles = {}, {}
+    snapshots = set()
     for w in works:
         title = words(w['title'])
-        if title in titles:
-            errors.append(f"Repeated primary title: {titles[title]} and {w['doi']}")
-        titles[title] = w['doi']
+        series = w.get('seriesDoi')
+        if series:
+            pair = (series, w.get('version'))
+            if (w['kind'] != 'Dataset' or not re.fullmatch(r'10\.5281/zenodo\.\d+', series)
+                    or not pair[1] or pair in snapshots or series == w['doi']):
+                errors.append('Invalid or repeated dataset version: ' + w['doi'])
+            snapshots.add(pair)
+        if title in titles and (not series or series != titles[title].get('seriesDoi')):
+            errors.append(f"Repeated primary title: {titles[title]['doi']} and {w['doi']}")
+        titles[title] = w
         for item in [w, *w.get('editions', [])]:
             key = doi(item['doi'])
             if key in records:
@@ -204,6 +217,8 @@ def reconcile(records, groups, deposits):
         if key not in records:
             errors.append('New Zenodo record or version: ' + key)
         else:
+            if records[key].get('seriesDoi') and records[key]['seriesDoi'] != r.get('conceptdoi'):
+                errors.append('Zenodo series mismatch: ' + key)
             expected = dict(title=m['title'], date=m['publication_date'], version=m.get('version',''),
                             kind=ZEN.get(m['resource_type']['type'], 'unknown'))
             if expected['kind'] == 'Paper':
