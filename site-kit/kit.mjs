@@ -258,6 +258,8 @@ export const AUTHOR = {
   "@id": "https://korayoner.dev/#oner-koray",
   "name": "Koray Öner",
   "alternateName": "Koray Oner",
+  "jobTitle": "Independent Software Developer and Researcher",
+  "description": "Builds open-source software for database reliability, data verification and reproducible research; studies public finance and economic data.",
   "url": "https://korayoner.dev/",
   "image": "https://korayoner.dev/images/koray-oner-portre.jpg",
   "sameAs": [
