@@ -486,3 +486,27 @@ test("directory citations reach the corresponding research records", () => {
   assert(readFileSync('dist/research-robots.txt','utf8').includes('Sitemap: https://research.korayoner.dev/sitemap.xml'));
   assert(readFileSync('dist/research-sitemap.xml','utf8').includes('<loc>https://research.korayoner.dev/</loc>'));
 });
+
+test("Research and OSS preserve one public identity and preferred portrait",()=>{
+  const directory=readFileSync("dist/directory.html","utf8");
+  const research=readFileSync("dist/research.html","utf8");
+  const readSchema=page=>JSON.parse(page.match(/<script type="application\/ld\+json">([\s\S]+?)<\/script>/)[1]);
+  const d=readSchema(directory), r=readSchema(research);
+  assert.equal(d["@type"],"CollectionPage");
+  assert.equal(r["@type"],"ProfilePage");
+  for(const person of [d.author,r.mainEntity]){
+    assert.equal(person["@id"],"https://korayoner.dev/#oner-koray");
+    assert.equal(person.jobTitle,"Independent Software Developer and Researcher");
+    assert.equal(person.image,"https://korayoner.dev/images/koray-oner-portre.jpg");
+    assert.equal(new Set(person.sameAs).size,14);
+  }
+  assert.deepEqual(d.author.sameAs,r.mainEntity.sameAs);
+  for(const [page,schema] of [[directory,d],[research,r]]){
+    assert.equal(schema.primaryImageOfPage,d.author.image);
+    assert(page.includes('max-image-preview:large'));
+    assert(page.includes('href="https://korayoner.dev/en/"'));
+    assert(page.includes('href="https://huggingface.co/korayonerdev"'));
+    assert(page.includes('src="'+d.author.image+'"'));
+  }
+  assert(research.includes('property="og:image" content="'+d.author.image+'"'));
+});

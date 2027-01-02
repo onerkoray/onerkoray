@@ -56,7 +56,7 @@ function datasetFields(w,kind){
  }
  return fields;
 }
-const graph={'@context':'https://schema.org','@type':'ProfilePage','@id':url+'#profile',url,name:cfg.title,inLanguage:'en',description:cfg.description,mainEntity:person,hasPart:works.map(w=>({'@type':types[w.kind],...datasetFields(w,w.kind),...(w.language?{inLanguage:w.language}:{}),name:w.title,url:'https://doi.org/'+w.doi,datePublished:w.date,identifier:w.doi,author:{'@id':person['@id']},publisher:{'@type':'Organization',name:publisher(w)},
+const graph={'@context':'https://schema.org','@type':'ProfilePage','@id':url+'#profile',url,name:cfg.title,inLanguage:'en',description:cfg.description,primaryImageOfPage:portrait,mainEntity:person,hasPart:works.map(w=>({'@type':types[w.kind],...datasetFields(w,w.kind),...(w.language?{inLanguage:w.language}:{}),name:w.title,url:'https://doi.org/'+w.doi,datePublished:w.date,identifier:w.doi,author:{'@id':person['@id']},publisher:{'@type':'Organization',name:publisher(w)},
  ...(w.editions?{workExample:w.editions.map(e=>({'@type':types[w.kind],...datasetFields(e,w.kind),name:e.title,datePublished:e.date,identifier:e.doi,url:'https://doi.org/'+e.doi,inLanguage:e.publisher==='SSRN'?'en':'tr'}))}:{}),...(w.version?{version:w.version}:{}),...(w.source?{[w.kind==='Software'?'codeRepository':'isBasedOn']:w.source}:{})}))};
 const count=k=>works.filter(w=>k==='All'||w.kind===k).length;
 function citation(w,kind){
@@ -96,15 +96,22 @@ const storm=FAMILY.find(p=>p.id==='stormledger');
 const lab=FAMILY.find(p=>p.id==='trilemma');
 const page=`<!doctype html><html lang="en"><head>
 ${head.replace(/<meta property="og:image.*\n/g,'').replace('summary_large_image','summary')}
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:image" content="${esc(portrait)}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="1200">
+<meta property="og:image:alt" content="Koray Öner, independent software developer and researcher">
+<meta name="twitter:image" content="${esc(portrait)}">
 <link rel="stylesheet" href="/research.css"><script defer src="/research.js"></script>
 <script type="application/ld+json">${JSON.stringify(graph).replaceAll('<','\\u003c')}</script></head>
 <body><header>${brand}<a href="https://oss.korayoner.dev/">Open source ↗</a><button id="theme" hidden aria-label="Switch theme">◐</button></header>
 <main><section><div><img src="${esc(portrait)}" width="96" height="96" alt="Koray Öner, independent researcher" decoding="async"><h1>Koray Öner</h1>
-<p>I study how changes in tax rules and social security affect households in Türkiye. I also build research software to trace revisions in economic data and explore historical networks. Civil Day Atlas shows how changes to local clocks affect daily weather measurements.</p>
-<a href="${bio}" hreflang="tr">Biography in Turkish ↗</a></div>
+<p>Independent software developer and researcher. I study how changes in tax rules and social security affect households in Türkiye. I also build research software to trace revisions in economic data and explore historical networks. Civil Day Atlas shows how changes to local clocks affect daily weather measurements.</p>
+<a href="${bio}" hreflang="tr">Biography in Turkish ↗</a> · <a href="https://korayoner.dev/en/" hreflang="en">Biography in English ↗</a></div>
 <dl><dt>ORCID</dt><dd><a href="${orcid}">0009-0005-8730-3577 ↗</a></dd>
 <dt>OpenAlex</dt><dd><a href="${alex}">A5001113375 ↗</a></dd>
-<dt>GitHub</dt><dd><a href="https://github.com/onerkoray">onerkoray ↗</a></dd></dl></section>
+<dt>GitHub</dt><dd><a href="https://github.com/onerkoray" rel="me">onerkoray ↗</a></dd>
+<dt>Hugging Face</dt><dd><a href="https://huggingface.co/korayonerdev" rel="me">korayonerdev ↗</a></dd></dl></section>
 <aside id="${chrono.id}" aria-label="Decision replay research"><strong>Research preview · <a href="${chrono.url}">${chrono.name}</a></strong>
 <span>What changes when a revised rate offsets a correction in usage? Compare the original calculation with the revision, then change one input at a time.</span>
 <div class="ids"><a href="${chrono.url}replay.html">Replay a decision ↗</a><a href="${chrono.url}effects.html">Compare effects ↗</a><a href="${chrono.url}verify.html">Verification ↗</a><a href="https://github.com/${chrono.repo}/releases/tag/v0.16.0-preview.1">v0.16.0-preview.1 ↗</a><a href="https://github.com/${chrono.repo}">Source ↗</a><a href="https://oss.korayoner.dev/#${chrono.id}">Project ↗</a></div></aside>
